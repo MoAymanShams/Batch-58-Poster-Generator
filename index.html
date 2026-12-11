@@ -1,0 +1,1929 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Batch 58 — The Graduation Archive Studio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@700&family=Aref+Ruqaa:wght@700&family=Cairo:wght@400;600;700;800&family=Caveat:wght@700&family=Permanent+Marker&family=Playfair+Display:ital,wght@0,700;1,700&family=Rakkas&family=Roboto+Mono:wght@700&family=Special+Elite&display=swap" rel="stylesheet">
+  <style>
+    /* فعّل هذا الجزء إذا وضعت ملف الخط بجانب index.html لضمان عمله على كل الأجهزة */
+    /*
+    @font-face {
+      font-family: 'Viner Hand ITC';
+      src: url('VinerHandITC.woff2') format('woff2'),
+           url('VinerHandITC.ttf') format('truetype');
+      font-weight: 400;
+      font-style: normal;
+      font-display: swap;
+    }
+    */
+
+    :root {
+      --bg: #110f0d;
+      --panel: #1b1814;
+      --card: #24201b;
+      --card-hover: #2f2a23;
+      --border: #383128;
+      --accent: #d4a359;
+      --accent-hover: #e5b76e;
+      --accent-soft: rgba(212, 163, 89, 0.14);
+      --text: #f3ede2;
+      --muted: #a39a8b;
+      --success: #68b684;
+      --danger: #e07a5f;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Cairo', sans-serif;
+      background: radial-gradient(circle at top center, #1d1914 0%, var(--bg) 65%);
+      color: var(--text);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 18px 14px 48px;
+    }
+
+    header {
+      text-align: center;
+      margin-bottom: 18px;
+      max-width: 720px;
+    }
+
+    header .badge {
+      display: inline-block;
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 1.5px;
+      color: var(--accent);
+      background: var(--accent-soft);
+      border: 1px solid rgba(212, 163, 89, 0.3);
+      padding: 3px 10px;
+      border-radius: 999px;
+      margin-bottom: 6px;
+    }
+
+    header h1 {
+      font-size: 1.5rem;
+      color: var(--text);
+      letter-spacing: 0.5px;
+      font-weight: 800;
+    }
+
+    header p {
+      font-size: 0.86rem;
+      color: var(--muted);
+      margin-top: 4px;
+    }
+
+    .workspace {
+      display: grid;
+      grid-template-columns: 1fr 400px;
+      gap: 22px;
+      width: 100%;
+      max-width: 1160px;
+      align-items: start;
+    }
+
+    @media (max-width: 940px) {
+      .workspace {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .canvas-wrapper {
+      background: #0b0a08;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      position: sticky;
+      top: 14px;
+      box-shadow: 0 16px 40px rgba(0, 0, 0, 0.55);
+      transition: border-color 0.2s, box-shadow 0.2s;
+    }
+
+    .canvas-wrapper.drag-over {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px var(--accent-soft), 0 16px 40px rgba(0, 0, 0, 0.55);
+    }
+
+    @media (max-width: 940px) {
+      .canvas-wrapper {
+        position: static;
+        padding: 10px;
+      }
+    }
+
+    .canvas-stage {
+      position: relative;
+      width: 100%;
+      max-width: 540px;
+      display: flex;
+      justify-content: center;
+    }
+
+    canvas {
+      width: 100%;
+      height: auto;
+      border-radius: 8px;
+      cursor: grab;
+      touch-action: none;
+      background: #221f1b;
+      display: block;
+    }
+
+    canvas:active { cursor: grabbing; }
+    canvas.mode-name { cursor: move; }
+
+    .drop-overlay {
+      position: absolute;
+      inset: 0;
+      border-radius: 8px;
+      background: rgba(17, 15, 13, 0.82);
+      border: 2px dashed var(--accent);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      color: var(--accent);
+      font-weight: 700;
+      font-size: 1.05rem;
+      pointer-events: none;
+      z-index: 5;
+    }
+
+    .canvas-wrapper.drag-over .drop-overlay {
+      display: flex;
+    }
+
+    .canvas-toolbar {
+      display: flex;
+      gap: 6px;
+      margin-top: 12px;
+      flex-wrap: wrap;
+      justify-content: center;
+      width: 100%;
+    }
+
+    .mode-switch {
+      display: inline-flex;
+      background: #14120f;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 3px;
+      gap: 3px;
+    }
+
+    .mode-btn {
+      background: transparent;
+      color: var(--muted);
+      padding: 5px 10px;
+      font-size: 0.78rem;
+      border-radius: 6px;
+      font-weight: 700;
+    }
+
+    .mode-btn.active {
+      background: var(--accent);
+      color: #12100e;
+    }
+
+    .hint {
+      font-size: 0.76rem;
+      color: var(--muted);
+      margin-top: 8px;
+      text-align: center;
+      line-height: 1.5;
+    }
+
+    .controls {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.35);
+    }
+
+    .upload-row {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 8px;
+      align-items: stretch;
+    }
+
+    .upload-btn {
+      background: var(--card);
+      border: 1.5px dashed var(--accent);
+      color: var(--accent);
+      padding: 11px 12px;
+      border-radius: 9px;
+      text-align: center;
+      font-weight: 700;
+      cursor: pointer;
+      transition: 0.2s;
+      font-size: 0.9rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+    }
+
+    .upload-btn:hover { background: var(--card-hover); }
+    input[type="file"] { display: none; }
+
+    .tabs {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 5px;
+      background: #12100e;
+      padding: 5px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+    }
+
+    .tab-btn {
+      background: transparent;
+      color: var(--muted);
+      padding: 8px 4px;
+      font-size: 0.78rem;
+      border-radius: 7px;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+
+    .tab-btn:hover { color: var(--text); }
+
+    .tab-btn.active {
+      background: var(--accent);
+      color: #12100e;
+    }
+
+    .tab-content {
+      display: none;
+      flex-direction: column;
+      gap: 13px;
+    }
+
+    .tab-content.active {
+      display: flex;
+    }
+
+    .control-group {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    label {
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--text);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    label span {
+      color: var(--accent);
+      font-weight: 600;
+      font-size: 0.78rem;
+      font-family: 'Roboto Mono', monospace;
+    }
+
+    input[type="text"], input[type="number"], select, textarea {
+      width: 100%;
+      padding: 9px 11px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: #12100e;
+      color: var(--text);
+      font-family: inherit;
+      font-size: 0.88rem;
+      transition: border-color 0.2s;
+    }
+
+    textarea {
+      resize: vertical;
+      min-height: 92px;
+      line-height: 1.5;
+    }
+
+    input[type="text"]:focus, input[type="number"]:focus, select:focus, textarea:focus {
+      outline: none;
+      border-color: var(--accent);
+    }
+
+    input[type="color"] {
+      width: 100%;
+      height: 38px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      background: #12100e;
+      cursor: pointer;
+      padding: 2px;
+    }
+
+    input[type="range"] {
+      width: 100%;
+      accent-color: var(--accent);
+      cursor: pointer;
+    }
+
+    .checkbox-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.82rem;
+      color: var(--text);
+      cursor: pointer;
+      user-select: none;
+    }
+
+    .checkbox-row input[type="checkbox"] {
+      width: 16px;
+      height: 16px;
+      accent-color: var(--accent);
+      cursor: pointer;
+    }
+
+    button {
+      font-family: inherit;
+      border: none;
+      border-radius: 8px;
+      padding: 8px 11px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+
+    .btn-secondary {
+      background: var(--card);
+      color: var(--text);
+      border: 1px solid var(--border);
+      font-size: 0.8rem;
+    }
+
+    .btn-secondary:hover { background: var(--card-hover); }
+
+    .btn-secondary.active-state {
+      border-color: var(--accent);
+      color: var(--accent);
+      background: var(--accent-soft);
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      color: #12100e;
+      font-size: 0.96rem;
+      padding: 12px;
+      width: 100%;
+    }
+
+    .btn-primary:hover { background: var(--accent-hover); }
+
+    .btn-sm {
+      padding: 6px 9px;
+      font-size: 0.78rem;
+    }
+
+    .divider {
+      height: 1px;
+      background: var(--border);
+      margin: 2px 0;
+    }
+
+    details {
+      background: #15120f;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 8px 10px;
+    }
+
+    summary {
+      font-size: 0.8rem;
+      color: var(--muted);
+      cursor: pointer;
+      font-weight: 600;
+    }
+
+    details .inner {
+      margin-top: 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    /* Student Search */
+    .student-search-box {
+      background: #15120f;
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      padding: 9px;
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+    }
+
+    .student-results {
+      max-height: 150px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .student-results:empty { display: none; }
+
+    /* Batch Queue */
+    .batch-list {
+      max-height: 185px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 6px;
+      background: #12100e;
+    }
+
+    .batch-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 6px 9px;
+      border-radius: 6px;
+      background: var(--card);
+      border: 1px solid transparent;
+      font-size: 0.82rem;
+      cursor: pointer;
+      transition: 0.15s;
+    }
+
+    .batch-item:hover { background: var(--card-hover); }
+
+    .batch-item.active {
+      border-color: var(--accent);
+      background: var(--accent-soft);
+    }
+
+    .batch-item.done {
+      opacity: 0.65;
+    }
+
+    .batch-item .serial-pill {
+      font-family: 'Roboto Mono', monospace;
+      font-size: 0.75rem;
+      color: var(--accent);
+      background: rgba(0, 0, 0, 0.35);
+      padding: 2px 6px;
+      border-radius: 4px;
+    }
+
+    .batch-empty {
+      font-size: 0.78rem;
+      color: var(--muted);
+      text-align: center;
+      padding: 14px 6px;
+    }
+
+    .status {
+      font-size: 0.8rem;
+      text-align: center;
+      min-height: 20px;
+      padding: 4px 8px;
+      border-radius: 6px;
+      transition: 0.2s;
+    }
+
+    .status.error { color: var(--danger); background: rgba(224, 122, 95, 0.1); }
+    .status.success { color: var(--success); background: rgba(104, 182, 132, 0.12); }
+    .status.info { color: var(--accent); }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="badge">BATCH 58 • 2027</div>
+    <h1>THE GRADUATION ARCHIVE STUDIO</h1>
+    <p>أداة تجهيز بوستر الدفعة • ارفع صورتك أو اسحبها، عدّل الإضاءة والاسم، وحمّل نسختك بأعلى جودة</p>
+  </header>
+
+  <div class="workspace">
+    <!-- منطقة المعاينة -->
+    <div class="canvas-wrapper" id="dropZone">
+      <div class="canvas-stage">
+        <canvas id="editorCanvas" width="960" height="1280"></canvas>
+        <div class="drop-overlay">أفلت الصورة هنا لوضعها في القالب</div>
+      </div>
+
+      <div class="canvas-toolbar">
+        <div class="mode-switch" title="اختر ما تريد تحريكه بالسحب على الصورة">
+          <button type="button" class="mode-btn active" id="modePhotoBtn">تحريك الصورة</button>
+          <button type="button" class="mode-btn" id="modeNameBtn">تحريك الاسم</button>
+        </div>
+
+        <button type="button" class="btn-secondary btn-sm" id="zoomInBtn" title="تكبير">+</button>
+        <button type="button" class="btn-secondary btn-sm" id="zoomOutBtn" title="تصغير">-</button>
+        <button type="button" class="btn-secondary btn-sm" id="flipBtn">عكس أفقياً</button>
+        <button type="button" class="btn-secondary btn-sm" id="centerBtn">توسيط</button>
+        <button type="button" class="btn-secondary btn-sm" id="compareBtn">بدون فلاتر</button>
+        <button type="button" class="btn-secondary btn-sm" id="resetBtn">إعادة ضبط</button>
+      </div>
+      <div class="hint" id="canvasHint">اسحب الصورة للتحريك • البكرة أو إصبعين للتكبير • نقر مزدوج للتوسيط</div>
+    </div>
+
+    <!-- لوحة التحكم -->
+    <div class="controls">
+      <div class="upload-row">
+        <label class="upload-btn" for="photoInput">رفع الصورة الشخصية (أو اسحبها هنا)</label>
+        <label class="btn-secondary" for="frameInput" title="استبدال القالب بصورة أخرى" style="display:flex;align-items:center;cursor:pointer;">قالب مخصص</label>
+        <input type="file" id="photoInput" accept="image/*" />
+        <input type="file" id="frameInput" accept="image/*" />
+      </div>
+
+      <!-- التبويبات -->
+      <div class="tabs">
+        <button type="button" class="tab-btn active" data-tab="tab-photo">1. الصورة</button>
+        <button type="button" class="tab-btn" data-tab="tab-filters">2. الألوان</button>
+        <button type="button" class="tab-btn" data-tab="tab-name">3. الاسم</button>
+        <button type="button" class="tab-btn" data-tab="tab-batch">4. جماعي</button>
+      </div>
+
+      <!-- تبويب 1: الصورة -->
+      <div class="tab-content active" id="tab-photo">
+        <div class="control-group">
+          <label>التكبير والتصغير (Zoom) <span id="zoomVal">100%</span></label>
+          <input type="range" id="zoomRange" min="0.15" max="3.5" step="0.01" value="1" />
+        </div>
+
+        <div class="control-group">
+          <label>تدوير الصورة (Rotation) <span id="rotateVal">0°</span></label>
+          <input type="range" id="rotateRange" min="-180" max="180" step="1" value="0" />
+        </div>
+
+        <div class="control-group">
+          <label>شفافية الملمس الورقي (Paper Texture) <span id="texOpacityVal">25%</span></label>
+          <input type="range" id="texOpacityRange" min="0" max="100" step="5" value="25" />
+        </div>
+
+        <button type="button" class="btn-secondary" id="fitBtn">ملء الإطار تلقائياً (Fit)</button>
+      </div>
+
+      <!-- تبويب 2: الألوان والإضاءة -->
+      <div class="tab-content" id="tab-filters">
+        <div class="control-group">
+          <label for="filterSelect">النمط اللوني الجاهز</label>
+          <select id="filterSelect">
+            <option value="vintage" selected>عتيق دافئ (Vintage Archive)</option>
+            <option value="warm_film">فيلم دافئ (Warm Film)</option>
+            <option value="archive_high">أرشيف تباين عالي (Editorial)</option>
+            <option value="bw">أبيض وأسود كلاسيكي (B&W)</option>
+            <option value="sepia">بني أرشيفي (Sepia Tone)</option>
+            <option value="soft">هادئ منخفض التشبع (Muted)</option>
+            <option value="none">بدون فلتر جاهز</option>
+          </select>
+        </div>
+
+        <div class="grid-2">
+          <div class="control-group">
+            <label>السطوع <span id="brightVal">100%</span></label>
+            <input type="range" id="brightRange" min="50" max="150" step="1" value="100" />
+          </div>
+          <div class="control-group">
+            <label>التباين <span id="contrastVal">100%</span></label>
+            <input type="range" id="contrastRange" min="50" max="160" step="1" value="100" />
+          </div>
+        </div>
+
+        <div class="grid-2">
+          <div class="control-group">
+            <label>تشبع الألوان <span id="satVal">100%</span></label>
+            <input type="range" id="satRange" min="0" max="160" step="1" value="100" />
+          </div>
+          <div class="control-group">
+            <label>دفء اللون <span id="warmthVal">0%</span></label>
+            <input type="range" id="warmthRange" min="0" max="60" step="1" value="0" />
+          </div>
+        </div>
+
+        <div class="control-group">
+          <label>تعتيم الحواف (Vignette) <span id="vignetteVal">0%</span></label>
+          <input type="range" id="vignetteRange" min="0" max="80" step="1" value="0" />
+        </div>
+
+        <button type="button" class="btn-secondary" id="resetFiltersBtn">إعادة ضبط الألوان</button>
+      </div>
+
+      <!-- تبويب 3: الاسم والرقم التسلسلي -->
+      <div class="tab-content" id="tab-name">
+        <div class="student-search-box">
+          <label for="studentSearchInput">ابحث عن اسمك أو رقمك في الدفعة (75 طالب)</label>
+          <input type="text" id="studentSearchInput" placeholder="اكتب اسمك بالعربي أو الإنجليزي أو رقمك (مثال: 001 أو Ahmed)..." />
+          <div class="grid-2" style="gap:6px;">
+            <label class="checkbox-row" style="font-size:0.75rem; color:var(--muted);">
+              <input type="checkbox" id="useEnglishNameChk" checked />
+              <span>كتابة الاسم بالإنجليزية</span>
+            </label>
+            <label class="checkbox-row" style="font-size:0.75rem; color:var(--muted);">
+              <input type="checkbox" id="shortNameChk" checked />
+              <span>أول اسمين فقط</span>
+            </label>
+          </div>
+          <div class="student-results" id="studentResults"></div>
+        </div>
+
+        <div class="grid-2">
+          <div class="control-group">
+            <label for="serialInput">الرقم التسلسلي</label>
+            <input type="text" id="serialInput" value="001" placeholder="001" maxlength="6" dir="ltr" />
+          </div>
+          <div class="control-group">
+            <label for="prefixSelect">اللقب</label>
+            <select id="prefixSelect">
+              <option value="">بدون لقب</option>
+              <option value="Eng. ">Eng.</option>
+              <option value="م. ">م.</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="control-group">
+          <label for="nameInput">الاسم</label>
+          <input type="text" id="nameInput" placeholder="اكتب اسمك هنا..." maxlength="40" />
+        </div>
+
+        <div class="grid-2">
+          <div class="control-group">
+            <label for="fontSelect">نوع الخط</label>
+            <select id="fontSelect">
+              <option value="auto" selected>تلقائي حسب اللغة</option>
+              <option value="Viner Hand ITC">Viner Hand ITC</option>
+              <option value="Caveat">يدوي إنجليزي (Caveat)</option>
+              <option value="Special Elite">آلة كاتبة عتيقة (Special Elite)</option>
+              <option value="Permanent Marker">توقيع جريء (Permanent Marker)</option>
+              <option value="Playfair Display">كلاسيكي (Playfair)</option>
+              <option value="Cairo">عربي حديث (Cairo)</option>
+              <option value="Rakkas">أفيشات عربي (Rakkas)</option>
+              <option value="Amiri">أرشيفي كلاسيكي (Amiri)</option>
+              <option value="Aref Ruqaa">رقعة عربي (Aref Ruqaa)</option>
+            </select>
+          </div>
+          <div class="control-group">
+            <label for="nameColor">لون الاسم</label>
+            <input type="color" id="nameColor" value="#1a1612" />
+          </div>
+        </div>
+
+        <div class="grid-2">
+          <div class="control-group">
+            <label>حجم الاسم <span id="fontSizeVal">100%</span></label>
+            <input type="range" id="fontSizeRange" min="60" max="150" step="2" value="100" />
+          </div>
+          <div class="control-group">
+            <label>ميلان الاسم <span id="nameRotVal">-1.5°</span></label>
+            <input type="range" id="nameRotRange" min="-10" max="10" step="0.5" value="-1.5" />
+          </div>
+        </div>
+
+        <div class="grid-2">
+          <div class="control-group">
+            <label>موضع الاسم أفقياً <span id="nameXVal">54%</span></label>
+            <input type="range" id="nameXRange" min="30" max="75" step="0.5" value="54" />
+          </div>
+          <div class="control-group">
+            <label>موضع الاسم عمودياً <span id="nameYVal">76.8%</span></label>
+            <input type="range" id="nameYRange" min="68" max="85" step="0.5" value="76.8" />
+          </div>
+        </div>
+
+        <label class="checkbox-row">
+          <input type="checkbox" id="collageChk" />
+          <span>تأثير قصاصات الكولاج (حروف / كلمات متقطعة)</span>
+        </label>
+
+        <label class="checkbox-row">
+          <input type="checkbox" id="patchSerialChk" checked />
+          <span>تغطية الرقم المدمج في القالب تلقائياً (لمنع التداخل)</span>
+        </label>
+
+        <!-- معايرة دقيقة لموضعي الرقم التسلسلي -->
+        <details>
+          <summary>ضبط دقيق لموضع الرقم التسلسلي (اختياري)</summary>
+          <div class="inner">
+            <div class="grid-2">
+              <div class="control-group">
+                <label>الباركود X <span id="barXVal">13.8%</span></label>
+                <input type="range" id="barXRange" min="5" max="25" step="0.2" value="13.8" />
+              </div>
+              <div class="control-group">
+                <label>الباركود Y <span id="barYVal">96.0%</span></label>
+                <input type="range" id="barYRange" min="90" max="99" step="0.2" value="96.0" />
+              </div>
+            </div>
+            <div class="grid-2">
+              <div class="control-group">
+                <label>البطاقة الحمراء X <span id="tagXVal">92.0%</span></label>
+                <input type="range" id="tagXRange" min="82" max="98" step="0.2" value="92.0" />
+              </div>
+              <div class="control-group">
+                <label>البطاقة الحمراء Y <span id="tagYVal">97.2%</span></label>
+                <input type="range" id="tagYRange" min="90" max="99" step="0.2" value="97.2" />
+              </div>
+            </div>
+          </div>
+        </details>
+      </div>
+
+      <!-- تبويب 4: الوضع الجماعي -->
+      <div class="tab-content" id="tab-batch">
+        <div class="control-group">
+          <label for="batchStartSerial">بداية الترقيم التلقائي</label>
+          <input type="number" id="batchStartSerial" value="1" min="1" max="9999" dir="ltr" />
+        </div>
+
+        <div class="control-group">
+          <label for="batchTextarea">قائمة الأسماء (اسم في كل سطر، أو: الرقم, الاسم)</label>
+          <textarea id="batchTextarea" placeholder="مثال:&#10;Ahmed Mohamed&#10;Sara Ali&#10;045, Omar Khaled"></textarea>
+        </div>
+
+        <div class="grid-2">
+          <button type="button" class="btn-secondary" id="loadBatchBtn">تجهيز القائمة</button>
+          <button type="button" class="btn-secondary" id="clearBatchBtn">مسح القائمة</button>
+        </div>
+        <button type="button" class="btn-secondary" id="loadAll75Btn" style="border-color: var(--accent); color: var(--accent);">
+          تحميل قائمة الدفعة كاملة (75 طالب)
+        </button>
+
+        <div class="batch-list" id="batchList">
+          <div class="batch-empty">أضف أسماء بالأعلى ثم اضغط "تجهيز القائمة" للتبديل السريع بين الطلاب.</div>
+        </div>
+
+        <button type="button" class="btn-secondary" id="downloadNextBtn" style="border-color: var(--accent); color: var(--accent);">
+          تحميل الحالي والانتقال للتالي ⏭
+        </button>
+      </div>
+
+      <div class="divider"></div>
+
+      <!-- صيغة التحميل -->
+      <div class="control-group">
+        <label for="formatSelect">صيغة الملف عند التحميل</label>
+        <select id="formatSelect">
+          <option value="png" selected>PNG (أعلى جودة بدون ضغط)</option>
+          <option value="jpeg">JPG (حجم خفيف للرفع السريع)</option>
+        </select>
+      </div>
+
+      <button type="button" class="btn-primary" id="downloadBtn">تحميل الصورة النهائية</button>
+      <div class="status" id="statusMsg"></div>
+    </div>
+  </div>
+
+  <script>
+    const STORAGE_KEY = 'batch58_studio_settings_v2';
+
+    const canvas = document.getElementById('editorCanvas');
+    const ctx = canvas.getContext('2d');
+    const dropZone = document.getElementById('dropZone');
+
+    const photoInput = document.getElementById('photoInput');
+    const frameInput = document.getElementById('frameInput');
+    const zoomRange = document.getElementById('zoomRange');
+    const rotateRange = document.getElementById('rotateRange');
+    const texOpacityRange = document.getElementById('texOpacityRange');
+    const zoomVal = document.getElementById('zoomVal');
+    const rotateVal = document.getElementById('rotateVal');
+    const texOpacityVal = document.getElementById('texOpacityVal');
+
+    const filterSelect = document.getElementById('filterSelect');
+    const brightRange = document.getElementById('brightRange');
+    const contrastRange = document.getElementById('contrastRange');
+    const satRange = document.getElementById('satRange');
+    const warmthRange = document.getElementById('warmthRange');
+    const vignetteRange = document.getElementById('vignetteRange');
+    const brightVal = document.getElementById('brightVal');
+    const contrastVal = document.getElementById('contrastVal');
+    const satVal = document.getElementById('satVal');
+    const warmthVal = document.getElementById('warmthVal');
+    const vignetteVal = document.getElementById('vignetteVal');
+
+    const serialInput = document.getElementById('serialInput');
+    const prefixSelect = document.getElementById('prefixSelect');
+    const fontSelect = document.getElementById('fontSelect');
+    const nameInput = document.getElementById('nameInput');
+    const fontSizeRange = document.getElementById('fontSizeRange');
+    const nameColor = document.getElementById('nameColor');
+    const nameXRange = document.getElementById('nameXRange');
+    const nameYRange = document.getElementById('nameYRange');
+    const nameRotRange = document.getElementById('nameRotRange');
+    const collageChk = document.getElementById('collageChk');
+    const patchSerialChk = document.getElementById('patchSerialChk');
+    const fontSizeVal = document.getElementById('fontSizeVal');
+    const nameXVal = document.getElementById('nameXVal');
+    const nameYVal = document.getElementById('nameYVal');
+    const nameRotVal = document.getElementById('nameRotVal');
+
+    const barXRange = document.getElementById('barXRange');
+    const barYRange = document.getElementById('barYRange');
+    const tagXRange = document.getElementById('tagXRange');
+    const tagYRange = document.getElementById('tagYRange');
+    const barXVal = document.getElementById('barXVal');
+    const barYVal = document.getElementById('barYVal');
+    const tagXVal = document.getElementById('tagXVal');
+    const tagYVal = document.getElementById('tagYVal');
+
+    const batchStartSerial = document.getElementById('batchStartSerial');
+    const batchTextarea = document.getElementById('batchTextarea');
+    const batchListEl = document.getElementById('batchList');
+    const loadBatchBtn = document.getElementById('loadBatchBtn');
+    const clearBatchBtn = document.getElementById('clearBatchBtn');
+    const downloadNextBtn = document.getElementById('downloadNextBtn');
+
+    const formatSelect = document.getElementById('formatSelect');
+    const downloadBtn = document.getElementById('downloadBtn');
+    const statusMsg = document.getElementById('statusMsg');
+
+    const modePhotoBtn = document.getElementById('modePhotoBtn');
+    const modeNameBtn = document.getElementById('modeNameBtn');
+    const canvasHint = document.getElementById('canvasHint');
+
+    let statusTimer = null;
+    function showStatus(msg, type = 'info', duration = 3500) {
+      clearTimeout(statusTimer);
+      statusMsg.textContent = msg;
+      statusMsg.className = `status ${type}`;
+      if (duration > 0) {
+        statusTimer = setTimeout(() => {
+          statusMsg.textContent = '';
+          statusMsg.className = 'status';
+        }, duration);
+      }
+    }
+
+    // Tabs
+    document.querySelectorAll('.tab-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+        document.querySelectorAll('.tab-content').forEach(c => c.classList.remove('active'));
+        btn.classList.add('active');
+        document.getElementById(btn.dataset.tab).classList.add('active');
+      });
+    });
+
+    // Procedural paper texture fallback
+    function createProceduralTexture(width = 600, height = 800) {
+      const tCanvas = document.createElement('canvas');
+      tCanvas.width = width;
+      tCanvas.height = height;
+      const tCtx = tCanvas.getContext('2d');
+
+      tCtx.fillStyle = '#f6f0e4';
+      tCtx.fillRect(0, 0, width, height);
+
+      const imgData = tCtx.getImageData(0, 0, width, height);
+      const data = imgData.data;
+      for (let i = 0; i < data.length; i += 4) {
+        const noise = (Math.random() - 0.5) * 26;
+        data[i] = Math.min(255, Math.max(0, data[i] + noise));
+        data[i + 1] = Math.min(255, Math.max(0, data[i + 1] + noise - 2));
+        data[i + 2] = Math.min(255, Math.max(0, data[i + 2] + noise - 5));
+      }
+      tCtx.putImageData(imgData, 0, 0);
+
+      // Subtle paper fibers
+      tCtx.strokeStyle = 'rgba(130, 105, 75, 0.08)';
+      tCtx.lineWidth = 1;
+      for (let i = 0; i < 160; i++) {
+        const x = Math.random() * width;
+        const y = Math.random() * height;
+        const len = 8 + Math.random() * 24;
+        const ang = Math.random() * Math.PI * 2;
+        tCtx.beginPath();
+        tCtx.moveTo(x, y);
+        tCtx.lineTo(x + Math.cos(ang) * len, y + Math.sin(ang) * len);
+        tCtx.stroke();
+      }
+      return tCanvas;
+    }
+
+    const proceduralTex = createProceduralTexture();
+
+    const frameImg = new Image();
+    let frameLoaded = false;
+    frameImg.onload = () => {
+      frameLoaded = true;
+      canvas.width = frameImg.naturalWidth || 960;
+      canvas.height = frameImg.naturalHeight || 1280;
+      if (userImg) fitImageToWindow();
+      render();
+    };
+    frameImg.onerror = () => {
+      frameLoaded = false;
+      showStatus('تنبيه: ضع ملف frame.png في نفس مجلد الصفحة أو اختر "قالب مخصص".', 'error', 0);
+      render();
+    };
+    frameImg.src = 'frame.png';
+
+    const textureImg = new Image();
+    let hasExternalTexture = false;
+    textureImg.onload = () => { hasExternalTexture = true; render(); };
+    textureImg.onerror = () => { hasExternalTexture = false; };
+    textureImg.src = 'texture.png';
+
+    let userImg = null;
+    let isComparing = false;
+    let dragMode = 'photo'; // 'photo' | 'name'
+
+    let imgState = {
+      x: canvas.width / 2,
+      y: canvas.height * 0.40,
+      scale: 1,
+      rotation: 0,
+      flipX: 1
+    };
+
+    const PHOTO_WINDOW = {
+      xRatio: 0.045,
+      yRatio: 0.045,
+      wRatio: 0.91,
+      hRatio: 0.68
+    };
+
+    function setDragMode(mode) {
+      dragMode = mode;
+      modePhotoBtn.classList.toggle('active', mode === 'photo');
+      modeNameBtn.classList.toggle('active', mode === 'name');
+      canvas.classList.toggle('mode-name', mode === 'name');
+      canvasHint.textContent = mode === 'name'
+        ? 'اسحب على القالب لتحريك الاسم مباشرة • نقر مزدوج لإرجاع الاسم للمنتصف'
+        : 'اسحب الصورة للتحريك • البكرة أو إصبعين للتكبير • نقر مزدوج للتوسيط';
+    }
+
+    modePhotoBtn.addEventListener('click', () => setDragMode('photo'));
+    modeNameBtn.addEventListener('click', () => setDragMode('name'));
+
+    function buildFilterString() {
+      if (isComparing) return 'none';
+      const b = brightRange.value / 100;
+      const c = contrastRange.value / 100;
+      const s = satRange.value / 100;
+      const w = warmthRange.value / 100;
+
+      let preset = '';
+      switch (filterSelect.value) {
+        case 'vintage':
+          preset = 'contrast(1.06) brightness(0.97) saturate(0.78) sepia(0.18)';
+          break;
+        case 'warm_film':
+          preset = 'contrast(1.08) brightness(0.99) saturate(0.92) sepia(0.24)';
+          break;
+        case 'archive_high':
+          preset = 'contrast(1.18) brightness(0.95) saturate(0.72) sepia(0.12)';
+          break;
+        case 'bw':
+          preset = 'grayscale(1) contrast(1.12) brightness(0.98)';
+          break;
+        case 'sepia':
+          preset = 'sepia(0.55) contrast(1.05) brightness(0.96)';
+          break;
+        case 'soft':
+          preset = 'saturate(0.68) contrast(1.02)';
+          break;
+        default:
+          preset = '';
+      }
+      const extraSepia = w > 0 ? `sepia(${w.toFixed(2)})` : '';
+      return `${preset} ${extraSepia} brightness(${b}) contrast(${c}) saturate(${s})`.trim();
+    }
+
+    function getFontStack(chosenFont, isArabic) {
+      if (chosenFont === 'auto') {
+        chosenFont = isArabic ? 'Cairo' : 'Viner Hand ITC';
+      }
+      if (chosenFont === 'Viner Hand ITC') {
+        return { family: `'Viner Hand ITC', 'Caveat', cursive`, baseRatio: 0.078, weight: '400' };
+      }
+      if (chosenFont === 'Caveat') {
+        return { family: `'Caveat', cursive`, baseRatio: 0.076, weight: '700' };
+      }
+      if (chosenFont === 'Special Elite') {
+        return { family: `'Special Elite', monospace`, baseRatio: 0.060, weight: '400' };
+      }
+      if (chosenFont === 'Permanent Marker') {
+        return { family: `'Permanent Marker', cursive`, baseRatio: 0.062, weight: '400' };
+      }
+      if (chosenFont === 'Playfair Display') {
+        return { family: `'Playfair Display', serif`, baseRatio: 0.058, weight: '700' };
+      }
+      if (chosenFont === 'Rakkas') {
+        return { family: `'Rakkas', serif`, baseRatio: 0.068, weight: '400' };
+      }
+      if (chosenFont === 'Amiri') {
+        return { family: `'Amiri', serif`, baseRatio: 0.064, weight: '700' };
+      }
+      if (chosenFont === 'Aref Ruqaa') {
+        return { family: `'Aref Ruqaa', serif`, baseRatio: 0.066, weight: '700' };
+      }
+      return { family: `'Cairo', sans-serif`, baseRatio: 0.058, weight: '700' };
+    }
+
+    function drawCollageName(fullName, isArabic, fontSpec, baseFontSize, maxW, isPlaceholder) {
+      const palette = [
+        { bg: '#f4ead5', fg: '#1b1815' },
+        { bg: '#e6cf9e', fg: '#1b1815' },
+        { bg: '#dfd6c3', fg: '#2a2118' },
+        { bg: '#9e3428', fg: '#f5efe6' },
+        { bg: '#1e1b17', fg: '#f4ead5' }
+      ];
+      const enFonts = [
+        { family: `'Special Elite', monospace`, weight: '400', scale: 0.92 },
+        { family: `'Playfair Display', serif`, weight: '700', scale: 1.0 },
+        { family: `'Permanent Marker', cursive`, weight: '400', scale: 0.95 },
+        { family: `'Roboto Mono', monospace`, weight: '700', scale: 0.88 }
+      ];
+
+      // Split Arabic by words so letters stay connected; split Latin by characters
+      const tokens = isArabic
+        ? fullName.trim().split(/\s+/).map(w => ({ text: w, isSpace: false }))
+        : Array.from(fullName).map(ch => ({ text: ch, isSpace: ch === ' ' }));
+
+      const padX = baseFontSize * (isArabic ? 0.28 : 0.18);
+      const padY = baseFontSize * 0.16;
+      const gap = baseFontSize * (isArabic ? 0.22 : 0.09);
+      const spaceW = baseFontSize * 0.34;
+
+      const measured = tokens.map((tok, idx) => {
+        if (tok.isSpace) return { ...tok, w: spaceW, h: baseFontSize };
+        const useCustomFont = fontSelect.value !== 'auto' || isArabic;
+        const fInfo = useCustomFont
+          ? { family: fontSpec.family, weight: fontSpec.weight, scale: 1 }
+          : enFonts[idx % enFonts.length];
+        const sizeVariation = 0.94 + ((idx * 13) % 5) * 0.03;
+        const fSize = Math.round(baseFontSize * 0.84 * fInfo.scale * sizeVariation);
+        ctx.font = `${fInfo.weight} ${fSize}px ${fInfo.family}`;
+        const tw = ctx.measureText(tok.text).width;
+        return {
+          ...tok,
+          font: `${fInfo.weight} ${fSize}px ${fInfo.family}`,
+          w: tw + padX * 2,
+          h: fSize + padY * 2,
+          style: palette[(idx * 3 + tok.text.charCodeAt(0)) % palette.length],
+          tilt: (((idx * 7) % 9) - 4) * 1.15,
+          yOff: (((idx * 5) % 5) - 2) * (baseFontSize * 0.03)
+        };
+      });
+
+      const totalW = measured.reduce((acc, m, i) => acc + m.w + (i > 0 ? gap : 0), 0);
+      const fitScale = totalW > maxW ? maxW / totalW : 1;
+
+      ctx.save();
+      ctx.scale(fitScale, fitScale);
+      if (isPlaceholder) ctx.globalAlpha = 0.6;
+
+      // Arabic reads right-to-left, English left-to-right
+      let cursor = isArabic ? totalW / 2 : -totalW / 2;
+
+      measured.forEach((m) => {
+        if (m.isSpace) {
+          cursor += isArabic ? -(m.w + gap) : (m.w + gap);
+          return;
+        }
+        const cx = isArabic ? cursor - m.w / 2 : cursor + m.w / 2;
+        ctx.save();
+        ctx.translate(cx, m.yOff);
+        ctx.rotate((m.tilt * Math.PI) / 180);
+
+        // Paper scrap shadow & body
+        ctx.shadowColor = 'rgba(0, 0, 0, 0.25)';
+        ctx.shadowBlur = 6;
+        ctx.shadowOffsetX = 1.5;
+        ctx.shadowOffsetY = 2.5;
+        ctx.fillStyle = m.style.bg;
+        ctx.fillRect(-m.w / 2, -m.h / 2, m.w, m.h);
+
+        // Crisp border
+        ctx.shadowColor = 'transparent';
+        ctx.strokeStyle = 'rgba(0, 0, 0, 0.16)';
+        ctx.lineWidth = 1;
+        ctx.strokeRect(-m.w / 2, -m.h / 2, m.w, m.h);
+
+        // Letter / Word
+        ctx.font = m.font;
+        ctx.fillStyle = m.style.fg;
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'middle';
+        ctx.fillText(m.text, 0, isArabic ? 2 : 1);
+        ctx.restore();
+
+        cursor += isArabic ? -(m.w + gap) : (m.w + gap);
+      });
+
+      ctx.restore();
+    }
+
+    function getFormattedSerial() {
+      const clean = serialInput.value.trim().replace(/[^0-9A-Za-z]/g, '');
+      if (!clean) return '001';
+      return /^\d+$/.test(clean) ? clean.padStart(3, '0') : clean;
+    }
+
+    function render() {
+      const W = canvas.width;
+      const H = canvas.height;
+
+      ctx.clearRect(0, 0, W, H);
+      ctx.fillStyle = '#26221d';
+      ctx.fillRect(0, 0, W, H);
+
+      const winX = W * PHOTO_WINDOW.xRatio;
+      const winY = H * PHOTO_WINDOW.yRatio;
+      const winW = W * PHOTO_WINDOW.wRatio;
+      const winH = H * PHOTO_WINDOW.hRatio;
+
+      // 1. صورة الطالب
+      if (userImg) {
+        ctx.save();
+        ctx.beginPath();
+        ctx.rect(winX, winY, winW, winH);
+        ctx.clip();
+
+        if ('filter' in ctx) {
+          ctx.filter = buildFilterString();
+        }
+        ctx.translate(imgState.x, imgState.y);
+        ctx.rotate((imgState.rotation * Math.PI) / 180);
+        ctx.scale(imgState.scale * imgState.flipX, imgState.scale);
+        ctx.drawImage(userImg, -userImg.width / 2, -userImg.height / 2);
+        ctx.restore();
+
+        // Vignette داخل نافذة الصورة
+        const vig = parseInt(vignetteRange.value, 10) / 100;
+        if (!isComparing && vig > 0) {
+          ctx.save();
+          ctx.beginPath();
+          ctx.rect(winX, winY, winW, winH);
+          ctx.clip();
+          const cx = winX + winW / 2;
+          const cy = winY + winH / 2;
+          const grad = ctx.createRadialGradient(cx, cy, winW * 0.25, cx, cy, Math.max(winW, winH) * 0.72);
+          grad.addColorStop(0, 'rgba(0,0,0,0)');
+          grad.addColorStop(1, `rgba(12, 9, 6, ${vig})`);
+          ctx.fillStyle = grad;
+          ctx.fillRect(winX, winY, winW, winH);
+          ctx.restore();
+        }
+
+        // طبقة الملمس الورقي
+        const texOp = parseInt(texOpacityRange.value, 10) / 100;
+        if (!isComparing && texOp > 0) {
+          ctx.save();
+          ctx.beginPath();
+          ctx.rect(winX, winY, winW, winH);
+          ctx.clip();
+          ctx.globalAlpha = texOp;
+          ctx.globalCompositeOperation = 'multiply';
+          const texSource = hasExternalTexture ? textureImg : proceduralTex;
+          ctx.drawImage(texSource, 0, 0, W, H);
+          ctx.restore();
+        }
+      } else {
+        ctx.save();
+        ctx.fillStyle = '#8c8275';
+        ctx.font = `bold ${Math.round(W * 0.032)}px Cairo, sans-serif`;
+        ctx.textAlign = 'center';
+        ctx.fillText('اضغط "رفع الصورة الشخصية" أو اسحب صورتك هنا', W / 2, H * 0.39);
+        ctx.restore();
+      }
+
+      // 2. القالب الأساسي
+      if (frameLoaded && frameImg.complete && frameImg.naturalWidth > 0) {
+        ctx.drawImage(frameImg, 0, 0, W, H);
+      }
+
+      // 3. رسم الرقم التسلسلي في الموضعين السفليين (يُترك رقم القالب الأصلي إذا كان 001 ولم تتغير الإعدادات)
+      const serialCode = getFormattedSerial();
+      const shouldDrawSerial = !(patchSerialChk.checked && serialCode === '001' &&
+        barXRange.value === '13.8' && barYRange.value === '96.0' &&
+        tagXRange.value === '92.0' && tagYRange.value === '97.2');
+
+      if (shouldDrawSerial) {
+        const barX = W * (parseFloat(barXRange.value) / 100);
+        const barY = H * (parseFloat(barYRange.value) / 100);
+        const tagX = W * (parseFloat(tagXRange.value) / 100);
+        const tagY = H * (parseFloat(tagYRange.value) / 100);
+
+        // أ) تحت الباركود أسفل اليسار: 58 2027 XXX
+        ctx.save();
+        if (patchSerialChk.checked) {
+          ctx.fillStyle = '#efe5d6';
+          ctx.fillRect(barX - W * 0.088, barY - H * 0.013, W * 0.176, H * 0.025);
+        }
+        const barFontSize = Math.round(W * 0.0215);
+        ctx.font = `700 ${barFontSize}px 'Roboto Mono', monospace`;
+        ctx.fillStyle = '#1b1815';
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'middle';
+        ctx.fillText(`58 2027 ${serialCode}`, barX, barY);
+        ctx.restore();
+
+        // ب) داخل البطاقة الحمراء أسفل اليمين: XXX
+        ctx.save();
+        ctx.translate(tagX, tagY);
+        ctx.rotate((-2 * Math.PI) / 180);
+        if (patchSerialChk.checked) {
+          ctx.fillStyle = '#943227';
+          ctx.fillRect(-W * 0.036, -H * 0.013, W * 0.072, H * 0.025);
+        }
+        const tagFontSize = Math.round(W * 0.0225);
+        ctx.font = `700 ${tagFontSize}px 'Playfair Display', Georgia, serif`;
+        ctx.fillStyle = '#f5efe6';
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'middle';
+        ctx.fillText(serialCode, 0, 0);
+        ctx.restore();
+      }
+
+      // 4. كتابة الاسم على الشريط الورقي الأصفر
+      const rawName = nameInput.value.trim();
+      const fullName = rawName ? `${prefixSelect.value}${rawName}` : 'Your Name';
+      const isArabic = /[\u0600-\u06FF]/.test(fullName);
+      const fontSpec = getFontStack(fontSelect.value, isArabic);
+
+      const scaleFactor = fontSizeRange.value / 100;
+      const finalFontSize = Math.round(W * fontSpec.baseRatio * scaleFactor);
+
+      ctx.save();
+      ctx.font = `${fontSpec.weight} ${finalFontSize}px ${fontSpec.family}`;
+      ctx.fillStyle = rawName ? nameColor.value : 'rgba(26, 22, 18, 0.42)';
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+
+      const nameX = W * (parseFloat(nameXRange.value) / 100);
+      const nameY = H * (parseFloat(nameYRange.value) / 100);
+      const nameAngle = (parseFloat(nameRotRange.value) * Math.PI) / 180;
+
+      ctx.translate(nameX, nameY);
+      ctx.rotate(nameAngle);
+      if (collageChk.checked) {
+        drawCollageName(fullName, isArabic, fontSpec, finalFontSize, W * 0.74, !rawName);
+      } else {
+        ctx.fillText(fullName, 0, 0, W * 0.74);
+      }
+      ctx.restore();
+    }
+
+    function loadUserImageFile(file) {
+      if (!file || !file.type.startsWith('image/')) {
+        showStatus('يرجى اختيار ملف صورة صالح.', 'error');
+        return;
+      }
+      const reader = new FileReader();
+      reader.onload = (ev) => {
+        const img = new Image();
+        img.onload = () => {
+          userImg = img;
+          fitImageToWindow();
+          render();
+          showStatus('تم تحميل الصورة بنجاح ✓', 'success', 2200);
+        };
+        img.src = ev.target.result;
+      };
+      reader.readAsDataURL(file);
+    }
+
+    photoInput.addEventListener('change', (e) => {
+      if (e.target.files[0]) loadUserImageFile(e.target.files[0]);
+    });
+
+    frameInput.addEventListener('change', (e) => {
+      const file = e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = (ev) => {
+        frameImg.src = ev.target.result;
+        showStatus('تم تحميل القالب المخصص ✓', 'success', 2500);
+      };
+      reader.readAsDataURL(file);
+    });
+
+    // Drag & Drop support
+    ['dragenter', 'dragover'].forEach(evt => {
+      dropZone.addEventListener(evt, (e) => {
+        e.preventDefault();
+        dropZone.classList.add('drag-over');
+      });
+    });
+    ['dragleave', 'drop'].forEach(evt => {
+      dropZone.addEventListener(evt, (e) => {
+        e.preventDefault();
+        dropZone.classList.remove('drag-over');
+      });
+    });
+    dropZone.addEventListener('drop', (e) => {
+      const file = e.dataTransfer?.files?.[0];
+      if (file) loadUserImageFile(file);
+    });
+
+    function fitImageToWindow() {
+      if (!userImg) return;
+      const winW = canvas.width * PHOTO_WINDOW.wRatio;
+      const winH = canvas.height * PHOTO_WINDOW.hRatio;
+      const initialScale = Math.max(winW / userImg.width, winH / userImg.height);
+
+      imgState = {
+        x: canvas.width * (PHOTO_WINDOW.xRatio + PHOTO_WINDOW.wRatio / 2),
+        y: canvas.height * (PHOTO_WINDOW.yRatio + PHOTO_WINDOW.hRatio / 2),
+        scale: initialScale,
+        rotation: 0,
+        flipX: 1
+      };
+
+      zoomRange.value = initialScale.toFixed(2);
+      zoomVal.textContent = Math.round(initialScale * 100) + '%';
+      rotateRange.value = 0;
+      rotateVal.textContent = '0°';
+    }
+
+    function syncLabels() {
+      zoomVal.textContent = Math.round(parseFloat(zoomRange.value) * 100) + '%';
+      rotateVal.textContent = rotateRange.value + '°';
+      texOpacityVal.textContent = texOpacityRange.value + '%';
+      brightVal.textContent = brightRange.value + '%';
+      contrastVal.textContent = contrastRange.value + '%';
+      satVal.textContent = satRange.value + '%';
+      warmthVal.textContent = warmthRange.value + '%';
+      vignetteVal.textContent = vignetteRange.value + '%';
+      fontSizeVal.textContent = fontSizeRange.value + '%';
+      nameXVal.textContent = nameXRange.value + '%';
+      nameYVal.textContent = nameYRange.value + '%';
+      nameRotVal.textContent = nameRotRange.value + '°';
+      barXVal.textContent = barXRange.value + '%';
+      barYVal.textContent = barYRange.value + '%';
+      tagXVal.textContent = tagXRange.value + '%';
+      tagYVal.textContent = tagYRange.value + '%';
+    }
+
+    function saveSettings() {
+      try {
+        const data = {
+          texOpacity: texOpacityRange.value,
+          filter: filterSelect.value,
+          bright: brightRange.value,
+          contrast: contrastRange.value,
+          sat: satRange.value,
+          warmth: warmthRange.value,
+          vignette: vignetteRange.value,
+          serial: serialInput.value,
+          prefix: prefixSelect.value,
+          name: nameInput.value,
+          font: fontSelect.value,
+          nameColor: nameColor.value,
+          fontSize: fontSizeRange.value,
+          nameX: nameXRange.value,
+          nameY: nameYRange.value,
+          nameRot: nameRotRange.value,
+          collage: collageChk.checked,
+          patchSerial: patchSerialChk.checked,
+          barX: barXRange.value,
+          barY: barYRange.value,
+          tagX: tagXRange.value,
+          tagY: tagYRange.value,
+          format: formatSelect.value
+        };
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(data));
+      } catch (_) {}
+    }
+
+    function loadSettings() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return;
+        const d = JSON.parse(raw);
+        if (d.texOpacity !== undefined) texOpacityRange.value = d.texOpacity;
+        if (d.filter !== undefined) filterSelect.value = d.filter;
+        if (d.bright !== undefined) brightRange.value = d.bright;
+        if (d.contrast !== undefined) contrastRange.value = d.contrast;
+        if (d.sat !== undefined) satRange.value = d.sat;
+        if (d.warmth !== undefined) warmthRange.value = d.warmth;
+        if (d.vignette !== undefined) vignetteRange.value = d.vignette;
+        if (d.serial !== undefined) serialInput.value = d.serial;
+        if (d.prefix !== undefined) prefixSelect.value = d.prefix;
+        if (d.name !== undefined) nameInput.value = d.name;
+        if (d.font !== undefined) fontSelect.value = d.font;
+        if (d.nameColor !== undefined) nameColor.value = d.nameColor;
+        if (d.fontSize !== undefined) fontSizeRange.value = d.fontSize;
+        if (d.nameX !== undefined) nameXRange.value = d.nameX;
+        if (d.nameY !== undefined) nameYRange.value = d.nameY;
+        if (d.nameRot !== undefined) nameRotRange.value = d.nameRot;
+        if (d.collage !== undefined) collageChk.checked = d.collage;
+        if (d.patchSerial !== undefined) patchSerialChk.checked = d.patchSerial;
+        if (d.barX !== undefined) barXRange.value = d.barX;
+        if (d.barY !== undefined) barYRange.value = d.barY;
+        if (d.tagX !== undefined) tagXRange.value = d.tagX;
+        if (d.tagY !== undefined) tagYRange.value = d.tagY;
+        if (d.format !== undefined) formatSelect.value = d.format;
+      } catch (_) {}
+    }
+
+    // Bind controls
+    const persistInputs = [
+      texOpacityRange, filterSelect, brightRange, contrastRange, satRange,
+      warmthRange, vignetteRange, serialInput, prefixSelect, nameInput,
+      fontSelect, nameColor, fontSizeRange, nameXRange, nameYRange,
+      nameRotRange, collageChk, patchSerialChk, barXRange, barYRange, tagXRange,
+      tagYRange, formatSelect
+    ];
+
+    persistInputs.forEach(el => {
+      const evt = (el.tagName === 'SELECT' || el.type === 'checkbox' || el.type === 'color') ? 'change' : 'input';
+      el.addEventListener(evt, () => {
+        syncLabels();
+        saveSettings();
+        render();
+      });
+    });
+
+    zoomRange.addEventListener('input', () => {
+      imgState.scale = parseFloat(zoomRange.value);
+      syncLabels();
+      render();
+    });
+
+    rotateRange.addEventListener('input', () => {
+      imgState.rotation = parseFloat(rotateRange.value);
+      syncLabels();
+      render();
+    });
+
+    function adjustZoom(delta) {
+      if (!userImg) return;
+      const newScale = Math.min(3.5, Math.max(0.15, imgState.scale + delta));
+      imgState.scale = newScale;
+      zoomRange.value = newScale.toFixed(2);
+      syncLabels();
+      render();
+    }
+
+    document.getElementById('zoomInBtn').addEventListener('click', () => adjustZoom(0.08));
+    document.getElementById('zoomOutBtn').addEventListener('click', () => adjustZoom(-0.08));
+    document.getElementById('fitBtn').addEventListener('click', () => { fitImageToWindow(); render(); });
+
+    document.getElementById('flipBtn').addEventListener('click', () => {
+      imgState.flipX *= -1;
+      render();
+    });
+
+    document.getElementById('centerBtn').addEventListener('click', () => {
+      if (dragMode === 'name') {
+        nameXRange.value = 54;
+        nameYRange.value = 76.8;
+        syncLabels();
+        saveSettings();
+      } else {
+        imgState.x = canvas.width * (PHOTO_WINDOW.xRatio + PHOTO_WINDOW.wRatio / 2);
+        imgState.y = canvas.height * (PHOTO_WINDOW.yRatio + PHOTO_WINDOW.hRatio / 2);
+      }
+      render();
+    });
+
+    document.getElementById('resetFiltersBtn').addEventListener('click', () => {
+      filterSelect.value = 'vintage';
+      brightRange.value = 100;
+      contrastRange.value = 100;
+      satRange.value = 100;
+      warmthRange.value = 0;
+      vignetteRange.value = 0;
+      syncLabels();
+      saveSettings();
+      render();
+    });
+
+    document.getElementById('resetBtn').addEventListener('click', () => {
+      fitImageToWindow();
+      document.getElementById('resetFiltersBtn').click();
+      texOpacityRange.value = 25;
+      fontSizeRange.value = 100;
+      nameXRange.value = 54;
+      nameYRange.value = 76.8;
+      nameRotRange.value = -1.5;
+      barXRange.value = 13.8;
+      barYRange.value = 96.0;
+      tagXRange.value = 92.0;
+      tagYRange.value = 97.2;
+      collageChk.checked = false;
+      patchSerialChk.checked = true;
+      syncLabels();
+      saveSettings();
+      render();
+      showStatus('تمت إعادة ضبط الإعدادات ✓', 'info', 2000);
+    });
+
+    const compareBtn = document.getElementById('compareBtn');
+    const startCompare = () => { isComparing = true; compareBtn.classList.add('active-state'); render(); };
+    const stopCompare = () => { if (isComparing) { isComparing = false; compareBtn.classList.remove('active-state'); render(); } };
+    compareBtn.addEventListener('mousedown', startCompare);
+    compareBtn.addEventListener('mouseup', stopCompare);
+    compareBtn.addEventListener('mouseleave', stopCompare);
+    compareBtn.addEventListener('touchstart', (e) => { e.preventDefault(); startCompare(); });
+    compareBtn.addEventListener('touchend', stopCompare);
+
+    // Canvas Pointer / Touch Interaction (supports both photo & name drag)
+    let isDragging = false;
+    let lastPos = { x: 0, y: 0 };
+    let initialPinchDist = null;
+    let initialPinchScale = 1;
+
+    function getCanvasCoords(clientX, clientY) {
+      const rect = canvas.getBoundingClientRect();
+      return {
+        x: (clientX - rect.left) * (canvas.width / rect.width),
+        y: (clientY - rect.top) * (canvas.height / rect.height)
+      };
+    }
+
+    function applyDragDelta(dx, dy) {
+      if (dragMode === 'name') {
+        const newX = Math.min(75, Math.max(30, parseFloat(nameXRange.value) + (dx / canvas.width) * 100));
+        const newY = Math.min(85, Math.max(68, parseFloat(nameYRange.value) + (dy / canvas.height) * 100));
+        nameXRange.value = newX.toFixed(1);
+        nameYRange.value = newY.toFixed(1);
+        syncLabels();
+      } else if (userImg) {
+        imgState.x += dx;
+        imgState.y += dy;
+      }
+      render();
+    }
+
+    canvas.addEventListener('dblclick', () => {
+      document.getElementById('centerBtn').click();
+    });
+
+    canvas.addEventListener('mousedown', (e) => {
+      if (dragMode === 'photo' && !userImg) return;
+      isDragging = true;
+      lastPos = getCanvasCoords(e.clientX, e.clientY);
+    });
+
+    window.addEventListener('mousemove', (e) => {
+      if (!isDragging) return;
+      const pos = getCanvasCoords(e.clientX, e.clientY);
+      applyDragDelta(pos.x - lastPos.x, pos.y - lastPos.y);
+      lastPos = pos;
+    });
+
+    window.addEventListener('mouseup', () => {
+      if (isDragging && dragMode === 'name') saveSettings();
+      isDragging = false;
+    });
+
+    canvas.addEventListener('touchstart', (e) => {
+      if (dragMode === 'photo' && !userImg) return;
+      if (e.touches.length === 1) {
+        isDragging = true;
+        lastPos = getCanvasCoords(e.touches[0].clientX, e.touches[0].clientY);
+      } else if (e.touches.length === 2 && dragMode === 'photo' && userImg) {
+        isDragging = false;
+        const dx = e.touches[0].clientX - e.touches[1].clientX;
+        const dy = e.touches[0].clientY - e.touches[1].clientY;
+        initialPinchDist = Math.hypot(dx, dy);
+        initialPinchScale = imgState.scale;
+      }
+    }, { passive: true });
+
+    canvas.addEventListener('touchmove', (e) => {
+      if (dragMode === 'photo' && !userImg) return;
+      e.preventDefault();
+      if (e.touches.length === 1 && isDragging) {
+        const pos = getCanvasCoords(e.touches[0].clientX, e.touches[0].clientY);
+        applyDragDelta(pos.x - lastPos.x, pos.y - lastPos.y);
+        lastPos = pos;
+      } else if (e.touches.length === 2 && initialPinchDist && dragMode === 'photo') {
+        const dx = e.touches[0].clientX - e.touches[1].clientX;
+        const dy = e.touches[0].clientY - e.touches[1].clientY;
+        const dist = Math.hypot(dx, dy);
+        const newScale = Math.min(3.5, Math.max(0.15, initialPinchScale * (dist / initialPinchDist)));
+        imgState.scale = newScale;
+        zoomRange.value = newScale.toFixed(2);
+        syncLabels();
+        render();
+      }
+    }, { passive: false });
+
+    canvas.addEventListener('touchend', () => {
+      if (isDragging && dragMode === 'name') saveSettings();
+      isDragging = false;
+      initialPinchDist = null;
+    });
+
+    canvas.addEventListener('wheel', (e) => {
+      if (!userImg || dragMode !== 'photo') return;
+      e.preventDefault();
+      adjustZoom(e.deltaY < 0 ? 0.04 : -0.04);
+    }, { passive: false });
+
+    // Batch Queue Logic
+    let batchQueue = [];
+    let batchIndex = -1;
+
+    function renderBatchList() {
+      if (batchQueue.length === 0) {
+        batchListEl.innerHTML = '<div class="batch-empty">أضف أسماء بالأعلى ثم اضغط "تجهيز القائمة" للتبديل السريع بين الطلاب.</div>';
+        return;
+      }
+      batchListEl.innerHTML = '';
+      batchQueue.forEach((item, idx) => {
+        const div = document.createElement('div');
+        div.className = `batch-item${idx === batchIndex ? ' active' : ''}${item.done ? ' done' : ''}`;
+        const nameSpan = document.createElement('span');
+        nameSpan.textContent = (item.done ? '✓ ' : '') + item.name;
+        const serialSpan = document.createElement('span');
+        serialSpan.className = 'serial-pill';
+        serialSpan.textContent = item.serial;
+        div.appendChild(nameSpan);
+        div.appendChild(serialSpan);
+        div.addEventListener('click', () => selectBatchItem(idx));
+        batchListEl.appendChild(div);
+      });
+    }
+
+    function selectBatchItem(idx) {
+      if (idx < 0 || idx >= batchQueue.length) return;
+      batchIndex = idx;
+      const item = batchQueue[idx];
+      nameInput.value = item.name;
+      serialInput.value = item.serial;
+      saveSettings();
+      renderBatchList();
+      render();
+    }
+
+    loadBatchBtn.addEventListener('click', () => {
+      const lines = batchTextarea.value
+        .split(/\r?\n/)
+        .map(l => l.trim())
+        .filter(Boolean);
+
+      if (lines.length === 0) {
+        showStatus('اكتب اسماً واحداً على الأقل في القائمة.', 'error');
+        return;
+      }
+
+      let nextNum = parseInt(batchStartSerial.value, 10) || 1;
+      batchQueue = lines.map(line => {
+        const match = line.match(/^([0-9A-Za-z]+)\s*[,،\-|]\s*(.+)$/);
+        if (match) {
+          const s = /^\d+$/.test(match[1]) ? match[1].padStart(3, '0') : match[1];
+          return { serial: s, name: match[2].trim(), done: false };
+        }
+        const s = String(nextNum++).padStart(3, '0');
+        return { serial: s, name: line, done: false };
+      });
+
+      selectBatchItem(0);
+      showStatus(`تم تجهيز ${batchQueue.length} اسم في القائمة ✓`, 'success');
+    });
+
+    clearBatchBtn.addEventListener('click', () => {
+      batchQueue = [];
+      batchIndex = -1;
+      batchTextarea.value = '';
+      renderBatchList();
+    });
+
+    function triggerDownload() {
+      const format = formatSelect.value;
+      const serialCode = getFormattedSerial();
+      const rawName = (nameInput.value.trim() || 'Batch58_Archive')
+        .replace(/[^a-zA-Z0-9\u0600-\u06FF_-]/g, '_');
+
+      const fileName = `${serialCode}_${rawName}.${format}`;
+      const mimeType = format === 'jpeg' ? 'image/jpeg' : 'image/png';
+      const quality = format === 'jpeg' ? 0.94 : 1.0;
+
+      const link = document.createElement('a');
+      link.download = fileName;
+      link.href = canvas.toDataURL(mimeType, quality);
+      link.click();
+
+      showStatus(`تم تحميل ${fileName} ✓`, 'success');
+    }
+
+    downloadBtn.addEventListener('click', triggerDownload);
+
+    downloadNextBtn.addEventListener('click', () => {
+      triggerDownload();
+      if (batchQueue.length > 0 && batchIndex >= 0) {
+        batchQueue[batchIndex].done = true;
+        if (batchIndex + 1 < batchQueue.length) {
+          selectBatchItem(batchIndex + 1);
+        } else {
+          renderBatchList();
+          showStatus('تم الانتهاء من جميع الأسماء في القائمة! 🎉', 'success', 4000);
+        }
+      } else {
+        // Auto-increment serial even without a list
+        const cur = parseInt(serialInput.value, 10);
+        if (!isNaN(cur)) {
+          serialInput.value = String(cur + 1).padStart(3, '0');
+          saveSettings();
+          render();
+        }
+      }
+    });
+
+    // Official Batch 58 Student Directory (001 - 075)
+    const BATCH_STUDENTS = [
+      { serial: '001', name: 'احمد باسم عبد المنعم محمد الخولى', enShort: 'Ahmed Basem', en: 'Ahmed Basem Abdelmoneim Mohamed El-Kholy' },
+      { serial: '002', name: 'احمد سعيد طه احمد', enShort: 'Ahmed Saeed', en: 'Ahmed Saeed Taha Ahmed' },
+      { serial: '003', name: 'احمد سلامه محمد السيد ابو بكر', enShort: 'Ahmed Salama', en: 'Ahmed Salama Mohamed El-Sayed Abou Bakr' },
+      { serial: '004', name: 'احمد عادل محمد محمد سليم', enShort: 'Ahmed Adel', en: 'Ahmed Adel Mohamed Mohamed Selim' },
+      { serial: '005', name: 'احمد عبد العاطى احمد عبد الباقي', enShort: 'Ahmed Abdelaty', en: 'Ahmed Abdelaty Ahmed Abdelbaki' },
+      { serial: '006', name: 'احمد عرفه محمد عادل محمد', enShort: 'Ahmed Arafa', en: 'Ahmed Arafa Mohamed Adel Mohamed' },
+      { serial: '007', name: 'احمد على احمد يوسف احمد', enShort: 'Ahmed Ali', en: 'Ahmed Ali Ahmed Youssef Ahmed' },
+      { serial: '008', name: 'احمد فتوح محمد احمد احمد', enShort: 'Ahmed Fotouh', en: 'Ahmed Fotouh Mohamed Ahmed Ahmed' },
+      { serial: '009', name: 'اسامه رضا ابراهيم السيد احمد', enShort: 'Osama Reda', en: 'Osama Reda Ibrahim El-Sayed Ahmed' },
+      { serial: '010', name: 'اسامه صلاح الدين حافظ العبد', enShort: 'Osama Salah', en: 'Osama Salah El-Din Hafez El-Abd' },
+      { serial: '011', name: 'اسلام اشرف مرغنى عبدالله', enShort: 'Islam Ashraf', en: 'Islam Ashraf Morghany Abdallah' },
+      { serial: '012', name: 'السيد احمد السيد بدر', enShort: 'El-Sayed Ahmed', en: 'El-Sayed Ahmed El-Sayed Badr' },
+      { serial: '013', name: 'حسن عصام حسن السباعى محمد ابو طالب', enShort: 'Hassan Essam', en: 'Hassan Essam Hassan El-Sebaey Mohamed Abou Taleb' },
+      { serial: '014', name: 'خالد احمد الزكى محمد', enShort: 'Khaled Ahmed', en: 'Khaled Ahmed El-Zaky Mohamed' },
+      { serial: '015', name: 'خالد محمد يحيى عبد الهادى', enShort: 'Khaled Mohamed', en: 'Khaled Mohamed Yehia Abdelhady' },
+      { serial: '016', name: 'خالد محمود احمد على عمر', enShort: 'Khaled Mahmoud', en: 'Khaled Mahmoud Ahmed Ali Omar' },
+      { serial: '017', name: 'خالد نسيم محيى ابراهيم الهوارى', enShort: 'Khaled Nasim', en: 'Khaled Nasim Mohie Ibrahim El-Hawary' },
+      { serial: '018', name: 'راضى عادل سعيد محمد عقل', enShort: 'Rady Adel', en: 'Rady Adel Saeed Mohamed Akl' },
+      { serial: '019', name: 'زياد عبد الجواد احمد محمد', enShort: 'Ziad Abdelgawad', en: 'Ziad Abdelgawad Ahmed Mohamed' },
+      { serial: '020', name: 'سعد ابراهيم فرحات ابراهيم عيسى', enShort: 'Saad Ibrahim', en: 'Saad Ibrahim Farahat Ibrahim Eissa' },
+      { serial: '021', name: 'عبد الرحمن ايمن السيد احمد', enShort: 'Abdelrahman Ayman', en: 'Abdelrahman Ayman El-Sayed Ahmed' },
+      { serial: '022', name: 'عبد الرحمن عمر الديسطى عمر عبد الله', enShort: 'Abdelrahman Omar', en: 'Abdelrahman Omar El-Diesty Omar Abdallah' },
+      { serial: '023', name: 'عبد الرحمن محسن عبد الوهاب عبد الرحمن', enShort: 'Abdelrahman Mohsen', en: 'Abdelrahman Mohsen Abdelwahab Abdelrahman' },
+      { serial: '024', name: 'عبد الرحمن مصطفى السيد محمود الدموهى', enShort: 'Abdelrahman Mostafa', en: 'Abdelrahman Mostafa El-Sayed Mahmoud El-Damouhy' },
+      { serial: '025', name: 'عبد القوى عبد الرحمن يوسف عبد الرحمن', enShort: 'Abdelkawy Abdelrahman', en: 'Abdelkawy Abdelrahman Youssef Abdelrahman' },
+      { serial: '026', name: 'عبد الله علاء الدين محمود سنوسى عبد الرحمن', enShort: 'Abdallah Alaa', en: 'Abdallah Alaa El-Din Mahmoud Senousy Abdelrahman' },
+      { serial: '027', name: 'على حسن محمد سالم عطوه', enShort: 'Ali Hassan', en: 'Ali Hassan Mohamed Salem Atwa' },
+      { serial: '028', name: 'على عبد العزيز محمد رجب', enShort: 'Ali Abdelaziz', en: 'Ali Abdelaziz Mohamed Ragab' },
+      { serial: '029', name: 'على ماجد على على محمود زهران', enShort: 'Ali Maged', en: 'Ali Maged Ali Ali Mahmoud Zahran' },
+      { serial: '030', name: 'عمر السعيد محمد محمد عمر', enShort: 'Omar El-Saeed', en: 'Omar El-Saeed Mohamed Mohamed Omar' },
+      { serial: '031', name: 'عمر عادل امين مصطفى سويلم', enShort: 'Omar Adel', en: 'Omar Adel Amin Mostafa Sweilam' },
+      { serial: '032', name: 'عمر عزت الشحات عبد المعطى سيد احمد', enShort: 'Omar Ezzat', en: 'Omar Ezzat El-Shahat Abdelmoaty Sayed Ahmed' },
+      { serial: '033', name: 'عمر نسيم عبد المولى ابراهيم الدخاخنى', enShort: 'Omar Nasim', en: 'Omar Nasim Abdelmawla Ibrahim El-Dakhakhny' },
+      { serial: '034', name: 'عمرو رزق عيد عيد البصراطى', enShort: 'Amr Rezk', en: 'Amr Rezk Eid Eid El-Bosraty' },
+      { serial: '035', name: 'عمرو ماضي احمد محمد ماضي', enShort: 'Amr Mady', en: 'Amr Mady Ahmed Mohamed Mady' },
+      { serial: '036', name: 'مازن ايمن محمد العربى عبد الحليم الفحل', enShort: 'Mazen Ayman', en: 'Mazen Ayman Mohamed El-Araby Abdelhalim El-Fahl' },
+      { serial: '037', name: 'مالك محمد عطيه العراقى', enShort: 'Malek Mohamed', en: 'Malek Mohamed Atia El-Eraky' },
+      { serial: '038', name: 'محمد احمد السيد عبد الفتاح رزق', enShort: 'Mohamed Ahmed', en: 'Mohamed Ahmed El-Sayed Abdelfattah Rezk' },
+      { serial: '039', name: 'محمد احمد محمود حسين نجا', enShort: 'Mohamed Ahmed', en: 'Mohamed Ahmed Mahmoud Hussein Naga' },
+      { serial: '040', name: 'محمد اسماعيل خضر اسماعيل عطيه', enShort: 'Mohamed Ismail', en: 'Mohamed Ismail Khedr Ismail Atia' },
+      { serial: '041', name: 'محمد اسماعيل عبد الحليم احمد', enShort: 'Mohamed Ismail', en: 'Mohamed Ismail Abdelhalim Ahmed' },
+      { serial: '042', name: 'محمد اسماعيل محمد ابراهيم محمد عوض', enShort: 'Mohamed Ismail', en: 'Mohamed Ismail Mohamed Ibrahim Mohamed Awad' },
+      { serial: '043', name: 'محمد اشرف سيد حسن سيد', enShort: 'Mohamed Ashraf', en: 'Mohamed Ashraf Sayed Hassan Sayed' },
+      { serial: '044', name: 'محمد امجد محب سعفان', enShort: 'Mohamed Amgad', en: 'Mohamed Amgad Moheb Saafan' },
+      { serial: '045', name: 'محمد ايمن شمس الدين محمد شمس الدين', enShort: 'Muhammad Ayman Shams el-Deen', en: 'Muhammad Ayman Shams el-Deen Muhammad Shams el-Deen' },
+      { serial: '046', name: 'محمد ايمن محمد عبد الوهاب', enShort: 'Mohamed Ayman', en: 'Mohamed Ayman Mohamed Abdelwahab' },
+      { serial: '047', name: 'محمد جابر سيد عبد العزيز', enShort: 'Mohamed Gaber', en: 'Mohamed Gaber Sayed Abdelaziz' },
+      { serial: '048', name: 'محمد جمال عبد المولى الكفراوى', enShort: 'Mohamed Gamal', en: 'Mohamed Gamal Abdelmawla El-Kafrawy' },
+      { serial: '049', name: 'محمد حسن محمد حسن عليان', enShort: 'Mohamed Hassan', en: 'Mohamed Hassan Mohamed Hassan Elian' },
+      { serial: '050', name: 'محمد زكريا ابراهيم المساح', enShort: 'Mohamed Zakaria', en: 'Mohamed Zakaria Ibrahim El-Masah' },
+      { serial: '051', name: 'محمد سعيد محمد محمد ابراهيم', enShort: 'Mohamed Saeed', en: 'Mohamed Saeed Mohamed Mohamed Ibrahim' },
+      { serial: '052', name: 'محمد سيد احمد عبد العاطى خليفه', enShort: 'Mohamed Sayed', en: 'Mohamed Sayed Ahmed Abdelaty Khalifa' },
+      { serial: '053', name: 'محمد صالح احمد عبد السلام', enShort: 'Mohamed Saleh', en: 'Mohamed Saleh Ahmed Abdelsalam' },
+      { serial: '054', name: 'محمد عاكف السيد عيسى', enShort: 'Mohamed Akef', en: 'Mohamed Akef El-Sayed Eissa' },
+      { serial: '055', name: 'محمد عبد الحميد محمد حسن ابو عبده', enShort: 'Mohamed Abdelhamid', en: 'Mohamed Abdelhamid Mohamed Hassan Abou Abdo' },
+      { serial: '056', name: 'محمد عبد المنعم عبد الجواد علي', enShort: 'Mohamed Abdelmoneim', en: 'Mohamed Abdelmoneim Abdelgawad Ali' },
+      { serial: '057', name: 'محمد عزيز عبد العظيم القلاوى', enShort: 'Mohamed Aziz', en: 'Mohamed Aziz Abdelazim El-Kalawy' },
+      { serial: '058', name: 'محمد على الشاذلى محمد الشاذلى الشيخ', enShort: 'Mohamed Ali', en: 'Mohamed Ali El-Shazly Mohamed El-Shazly El-Sheikh' },
+      { serial: '059', name: 'محمد ماهر ابراهيم مصطفى صقر', enShort: 'Mohamed Maher', en: 'Mohamed Maher Ibrahim Mostafa Sakr' },
+      { serial: '060', name: 'محمد محمد جابر محمد عيسى', enShort: 'Mohamed Mohamed', en: 'Mohamed Mohamed Gaber Mohamed Eissa' },
+      { serial: '061', name: 'محمود ابراهيم عبد الفتاح جمعه', enShort: 'Mahmoud Ibrahim', en: 'Mahmoud Ibrahim Abdelfattah Gomaa' },
+      { serial: '062', name: 'محمود رضا عبد الحفيظ عبد الغنى الخبيرى', enShort: 'Mahmoud Reda', en: 'Mahmoud Reda Abdelhafiz Abdelghany El-Khebairy' },
+      { serial: '063', name: 'محمود عبد العال عطيه احمد', enShort: 'Mahmoud Abdelaal', en: 'Mahmoud Abdelaal Atia Ahmed' },
+      { serial: '064', name: 'مدحت صالح راغب حسين', enShort: 'Medhat Saleh', en: 'Medhat Saleh Ragheb Hussein' },
+      { serial: '065', name: 'مروان محمد صلاح يونس', enShort: 'Marwan Mohamed', en: 'Marwan Mohamed Salah Younis' },
+      { serial: '066', name: 'مصطفى محمد محمود عبد الحميد', enShort: 'Mostafa Mohamed', en: 'Mostafa Mohamed Mahmoud Abdelhamid' },
+      { serial: '067', name: 'معاذ رأفت محمد علي', enShort: 'Moaz Raafat', en: 'Moaz Raafat Mohamed Ali' },
+      { serial: '068', name: 'مؤمن احمد حواش رضوان خليل', enShort: 'Momen Ahmed', en: 'Momen Ahmed Hawash Radwan Khalil' },
+      { serial: '069', name: 'يوسف ابراهيم عبد الحكيم حافظ', enShort: 'Youssef Ibrahim', en: 'Youssef Ibrahim Abdelhakim Hafez' },
+      { serial: '070', name: 'يوسف ابراهيم عبد القوى عجلان', enShort: 'Youssef Ibrahim', en: 'Youssef Ibrahim Abdelkawy Aglan' },
+      { serial: '071', name: 'يوسف ابراهيم محمد محمود القرعلى', enShort: 'Youssef Ibrahim', en: 'Youssef Ibrahim Mohamed Mahmoud El-Karaaly' },
+      { serial: '072', name: 'يوسف حماده على السيد', enShort: 'Youssef Hamada', en: 'Youssef Hamada Ali El-Sayed' },
+      { serial: '073', name: 'احمد حافظ احمد', enShort: 'Ahmed Hafez', en: 'Ahmed Hafez Ahmed' },
+      { serial: '074', name: 'عاصم احمد السيد محمد', enShort: 'Assem Ahmed', en: 'Assem Ahmed El-Sayed Mohamed' },
+      { serial: '075', name: 'محمد حسين احمد محمد', enShort: 'Mohamed Hussein', en: 'Mohamed Hussein Ahmed Mohamed' }
+    ];
+
+    const studentSearchInput = document.getElementById('studentSearchInput');
+    const studentResultsEl = document.getElementById('studentResults');
+    const useEnglishNameChk = document.getElementById('useEnglishNameChk');
+    const shortNameChk = document.getElementById('shortNameChk');
+    const loadAll75Btn = document.getElementById('loadAll75Btn');
+
+    function getStudentDisplayName(s) {
+      if (useEnglishNameChk.checked) {
+        return shortNameChk.checked ? s.enShort : s.en;
+      }
+      return shortNameChk.checked ? getShortArabicName(s.name) : s.name;
+    }
+
+    function normalizeArabic(str) {
+      return str
+        .toLowerCase()
+        .replace(/[أإآ]/g, 'ا')
+        .replace(/ى/g, 'ي')
+        .replace(/ة/g, 'ه')
+        .trim();
+    }
+
+    function getShortArabicName(fullName) {
+      const parts = fullName.trim().split(/\s+/);
+      if (parts.length <= 2) return fullName;
+      // Keep compound names like "عبد الرحمن" together
+      if (parts[0] === 'عبد' && parts.length >= 3) {
+        return parts.slice(0, 3).join(' ');
+      }
+      if (parts[1] === 'عبد' && parts.length >= 3) {
+        return parts.slice(0, 3).join(' ');
+      }
+      return parts.slice(0, 2).join(' ');
+    }
+
+    function renderStudentSearchResults() {
+      const q = normalizeArabic(studentSearchInput.value);
+      studentResultsEl.innerHTML = '';
+      if (!q) return;
+
+      const matches = BATCH_STUDENTS.filter(s =>
+        s.serial.includes(q) ||
+        String(parseInt(s.serial, 10)) === q ||
+        normalizeArabic(s.name).includes(q) ||
+        s.en.toLowerCase().includes(q)
+      ).slice(0, 12);
+
+      if (matches.length === 0) {
+        const empty = document.createElement('div');
+        empty.className = 'batch-empty';
+        empty.textContent = 'لا توجد نتائج مطابقة';
+        studentResultsEl.appendChild(empty);
+        return;
+      }
+
+      matches.forEach(s => {
+        const div = document.createElement('div');
+        div.className = 'batch-item';
+        const nSpan = document.createElement('span');
+        nSpan.textContent = useEnglishNameChk.checked ? `${s.enShort} (${s.name})` : s.name;
+        const sSpan = document.createElement('span');
+        sSpan.className = 'serial-pill';
+        sSpan.textContent = s.serial;
+        div.appendChild(nSpan);
+        div.appendChild(sSpan);
+        div.addEventListener('click', () => {
+          serialInput.value = s.serial;
+          nameInput.value = getStudentDisplayName(s);
+          studentSearchInput.value = '';
+          studentResultsEl.innerHTML = '';
+          saveSettings();
+          render();
+          showStatus(`تم اختيار ${s.serial} — ${nameInput.value} ✓`, 'success', 2500);
+        });
+        studentResultsEl.appendChild(div);
+      });
+    }
+
+    studentSearchInput.addEventListener('input', renderStudentSearchResults);
+
+    loadAll75Btn.addEventListener('click', () => {
+      batchQueue = BATCH_STUDENTS.map(s => ({
+        serial: s.serial,
+        name: getStudentDisplayName(s),
+        done: false
+      }));
+      selectBatchItem(0);
+      showStatus('تم تحميل قائمة الدفعة كاملة (75 طالب) ✓', 'success', 3000);
+    });
+
+    // Init
+    loadSettings();
+    syncLabels();
+    render();
+    if (document.fonts && document.fonts.ready) {
+      document.fonts.ready.then(() => render());
+    }
+  </script>
+</body>
+</html>
