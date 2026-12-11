@@ -1,8 +1,13 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#110f0d" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Batch 58 — The Graduation Archive Studio" />
+  <meta property="og:description" content="أداة تجهيز بوستر التخرج لدفعة 58 هندسة القوى الكهربائية — جامعة الأزهر (Class of 2027)." />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%23110f0d'/%3E%3Crect x='3' y='3' width='58' height='58' fill='none' stroke='%23d4a359' stroke-width='2'/%3E%3Ctext x='32' y='41' text-anchor='middle' font-family='Georgia,serif' font-weight='bold' font-size='28' fill='%23d4a359'%3E58%3C/text%3E%3C/svg%3E" />
   <title>Batch 58 — The Graduation Archive Studio</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -50,8 +55,21 @@
 
     header {
       text-align: center;
-      margin-bottom: 18px;
+      margin-bottom: 20px;
+      padding-bottom: 14px;
       max-width: 720px;
+      position: relative;
+    }
+
+    header::after {
+      content: '';
+      position: absolute;
+      bottom: 0;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 180px;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, rgba(212, 163, 89, 0.55), transparent);
     }
 
     header .badge {
@@ -122,14 +140,28 @@
         position: sticky;
         top: 6px;
         z-index: 20;
-        padding: 10px;
+        padding: 8px;
         background: rgba(11, 10, 8, 0.96);
         backdrop-filter: blur(8px);
       }
       .canvas-stage canvas {
-        max-height: 44vh;
+        max-height: 40vh;
         width: auto;
         max-width: 100%;
+      }
+      .canvas-toolbar {
+        flex-wrap: nowrap;
+        overflow-x: auto;
+        justify-content: flex-start;
+        padding-bottom: 4px;
+        margin-top: 8px;
+        gap: 5px;
+      }
+      .canvas-toolbar > * {
+        flex-shrink: 0;
+      }
+      .hint {
+        display: none;
       }
     }
 
@@ -139,6 +171,66 @@
       max-width: 540px;
       display: flex;
       justify-content: center;
+    }
+
+    .template-switcher {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      width: 100%;
+      max-width: 540px;
+      margin-bottom: 10px;
+      padding-bottom: 8px;
+      border-bottom: 1px solid var(--border);
+      gap: 8px;
+    }
+
+    .template-label {
+      font-size: 0.76rem;
+      font-weight: 700;
+      color: var(--muted);
+      white-space: nowrap;
+    }
+
+    .template-pills {
+      display: flex;
+      gap: 5px;
+    }
+
+    .tpl-btn {
+      width: 30px;
+      height: 28px;
+      padding: 0;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'Courier Prime', 'Roboto Mono', monospace;
+      font-size: 0.82rem;
+      font-weight: 700;
+      border-radius: 3px;
+      background: var(--card);
+      color: var(--text);
+      border: 1px solid var(--border);
+      cursor: pointer;
+      transition: 0.15s;
+    }
+
+    .tpl-btn:hover:not(:disabled) {
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+    .tpl-btn.active {
+      background: var(--accent);
+      color: #12100e;
+      border-color: var(--accent);
+    }
+
+    .tpl-btn:disabled {
+      opacity: 0.35;
+      cursor: not-allowed;
+      background: #14120f;
+      color: var(--muted);
     }
 
     canvas {
@@ -177,33 +269,124 @@
     .canvas-toolbar {
       display: flex;
       gap: 6px;
-      margin-top: 12px;
-      flex-wrap: wrap;
+      margin-top: 10px;
+      flex-wrap: nowrap;
       justify-content: center;
+      align-items: center;
       width: 100%;
+      position: relative;
     }
 
-    .mode-switch {
+    .tb-icon-btn {
+      width: 34px;
+      height: 32px;
+      padding: 0;
       display: inline-flex;
-      background: #14120f;
+      align-items: center;
+      justify-content: center;
+      background: var(--card);
+      color: var(--text);
       border: 1px solid var(--border);
-      border-radius: 8px;
-      padding: 3px;
-      gap: 3px;
+      border-radius: 3px;
+      flex-shrink: 0;
     }
 
-    .mode-btn {
-      background: transparent;
-      color: var(--muted);
-      padding: 5px 10px;
-      font-size: 0.78rem;
-      border-radius: 6px;
+    .tb-icon-btn:hover:not(:disabled) {
+      background: var(--card-hover);
+      border-color: rgba(212, 163, 89, 0.45);
+      color: var(--accent);
+    }
+
+    .tb-icon-btn:disabled {
+      opacity: 0.35;
+      cursor: not-allowed;
+    }
+
+    .tb-icon-btn svg {
+      width: 15px;
+      height: 15px;
+      stroke: currentColor;
+      fill: none;
+      stroke-width: 2;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+
+    .mode-cycle-btn {
+      height: 32px;
+      padding: 0 10px;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      background: var(--accent-soft);
+      color: var(--accent);
+      border: 1px solid rgba(212, 163, 89, 0.4);
+      border-radius: 3px;
+      font-size: 0.76rem;
       font-weight: 700;
+      flex-shrink: 0;
     }
 
-    .mode-btn.active {
-      background: var(--accent);
-      color: #12100e;
+    .mode-cycle-btn:hover {
+      background: rgba(212, 163, 89, 0.22);
+    }
+
+    .mode-cycle-btn svg {
+      width: 14px;
+      height: 14px;
+      stroke: currentColor;
+      fill: none;
+      stroke-width: 2;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+
+    .more-wrap {
+      position: relative;
+    }
+
+    .more-menu {
+      position: absolute;
+      bottom: calc(100% + 6px);
+      left: 0;
+      min-width: 155px;
+      background: #14120f;
+      border: 1px solid var(--accent);
+      border-radius: 3px;
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.75);
+      padding: 4px;
+      display: none;
+      flex-direction: column;
+      gap: 2px;
+      z-index: 60;
+    }
+
+    .more-wrap.open .more-menu {
+      display: flex;
+      animation: pageSlip 0.14s ease-out both;
+    }
+
+    .more-item {
+      width: 100%;
+      padding: 7px 10px;
+      background: transparent;
+      color: var(--text);
+      border: none;
+      border-radius: 2px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      text-align: right;
+      cursor: pointer;
+    }
+
+    .more-item:hover {
+      background: var(--card-hover);
+      color: var(--accent);
+    }
+
+    .more-item.active-state {
+      background: var(--accent-soft);
+      color: var(--accent);
     }
 
     .hint {
@@ -320,13 +503,101 @@
     input[type="text"], input[type="number"], select, textarea {
       width: 100%;
       padding: 9px 11px;
-      border-radius: 8px;
+      border-radius: 3px;
       border: 1px solid var(--border);
       background: #12100e;
       color: var(--text);
       font-family: inherit;
       font-size: 0.88rem;
       transition: border-color 0.2s;
+    }
+
+    select {
+      -webkit-appearance: none;
+      appearance: none;
+      padding-left: 30px;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%23d4a359' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'%3E%3C/polyline%3E%3C/svg%3E");
+      background-repeat: no-repeat;
+      background-position: left 10px center;
+      cursor: pointer;
+      color-scheme: dark;
+    }
+
+    select option {
+      background-color: #161310;
+      color: #f3ede2;
+    }
+
+    /* Custom Archival Dropdown (replaces native OS select popup) */
+    .c-select {
+      position: relative;
+      width: 100%;
+    }
+    .c-select-trigger {
+      width: 100%;
+      padding: 9px 11px 9px 30px;
+      border-radius: 3px;
+      border: 1px solid var(--border);
+      background-color: #12100e;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%23d4a359' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'%3E%3C/polyline%3E%3C/svg%3E");
+      background-repeat: no-repeat;
+      background-position: left 10px center;
+      color: var(--text);
+      font-family: inherit;
+      font-size: 0.86rem;
+      font-weight: 500;
+      text-align: right;
+      cursor: pointer;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      transition: border-color 0.2s;
+    }
+    .c-select.open .c-select-trigger,
+    .c-select-trigger:hover {
+      border-color: var(--accent);
+    }
+    .c-select-menu {
+      position: absolute;
+      top: calc(100% + 3px);
+      left: 0;
+      right: 0;
+      background: #14120f;
+      border: 1px solid var(--accent);
+      border-radius: 3px;
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.75);
+      z-index: 200;
+      max-height: 210px;
+      overflow-y: auto;
+      display: none;
+      flex-direction: column;
+      padding: 3px;
+      gap: 2px;
+    }
+    .c-select.open .c-select-menu {
+      display: flex;
+      animation: pageSlip 0.14s ease-out both;
+    }
+    .c-select-opt {
+      padding: 7px 10px;
+      font-size: 0.84rem;
+      color: var(--text);
+      border-radius: 2px;
+      cursor: pointer;
+      text-align: right;
+      background: transparent;
+      border: none;
+      font-family: inherit;
+      font-weight: 500;
+    }
+    .c-select-opt:hover {
+      background: var(--card-hover);
+      color: var(--accent);
+    }
+    .c-select-opt.selected {
+      background: var(--accent-soft);
+      color: var(--accent);
+      font-weight: 700;
     }
 
     textarea {
@@ -354,7 +625,49 @@
       width: 100%;
       accent-color: var(--accent);
       cursor: pointer;
+      height: 5px;
+      background: #2b251e;
+      border-radius: 2px;
+      outline: none;
+      -webkit-appearance: none;
+      appearance: none;
     }
+
+    input[type="range"]::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 14px;
+      height: 14px;
+      border-radius: 2px;
+      background: var(--accent);
+      border: 1px solid #12100e;
+      cursor: pointer;
+      transition: transform 0.15s, background 0.15s;
+    }
+
+    input[type="range"]::-webkit-slider-thumb:hover {
+      background: var(--accent-hover);
+      transform: scale(1.1);
+    }
+
+    input[type="range"]::-moz-range-thumb {
+      width: 14px;
+      height: 14px;
+      border-radius: 2px;
+      background: var(--accent);
+      border: 1px solid #12100e;
+      cursor: pointer;
+    }
+
+    /* Custom Dark Archival Scrollbars */
+    * {
+      scrollbar-width: thin;
+      scrollbar-color: rgba(212, 163, 89, 0.35) #12100e;
+    }
+    ::-webkit-scrollbar { width: 6px; height: 6px; }
+    ::-webkit-scrollbar-track { background: #12100e; }
+    ::-webkit-scrollbar-thumb { background: rgba(212, 163, 89, 0.35); border-radius: 2px; }
+    ::-webkit-scrollbar-thumb:hover { background: rgba(212, 163, 89, 0.65); }
 
     .checkbox-row {
       display: flex;
@@ -368,10 +681,38 @@
     }
 
     .checkbox-row input[type="checkbox"] {
+      -webkit-appearance: none;
+      appearance: none;
       width: 16px;
       height: 16px;
-      accent-color: var(--accent);
+      border-radius: 2px;
+      border: 1px solid #4d4337;
+      background: #12100e;
       cursor: pointer;
+      position: relative;
+      flex-shrink: 0;
+      transition: 0.15s;
+    }
+
+    .checkbox-row input[type="checkbox"]:hover {
+      border-color: var(--accent);
+    }
+
+    .checkbox-row input[type="checkbox"]:checked {
+      background: var(--accent);
+      border-color: var(--accent);
+    }
+
+    .checkbox-row input[type="checkbox"]:checked::after {
+      content: '';
+      position: absolute;
+      left: 4px;
+      top: 1px;
+      width: 4px;
+      height: 8px;
+      border: solid #12100e;
+      border-width: 0 2px 2px 0;
+      transform: rotate(45deg);
     }
 
     button {
@@ -630,13 +971,14 @@
 
     .step-done-pill {
       margin-right: auto;
+      font-family: 'Courier Prime', 'IBM Plex Sans Arabic', monospace;
       font-size: 0.72rem;
       font-weight: 700;
       color: var(--accent);
       background: var(--accent-soft);
       border: 1px solid rgba(212, 163, 89, 0.35);
       padding: 2px 8px;
-      border-radius: 999px;
+      border-radius: 2px;
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
@@ -681,6 +1023,40 @@
       padding: 16px;
     }
     .modal-backdrop.open { display: flex; }
+    .modal-backdrop.open .modal-card { animation: pageSlip 0.2s cubic-bezier(0.2, 0.8, 0.2, 1) both; }
+
+    /* Collage / Magazine Micro-Animations (GPU-only, zero mobile lag) */
+    @keyframes paperSettle {
+      from { opacity: 0; transform: translateY(10px) rotate(-0.5deg); }
+      to { opacity: 1; transform: translateY(0) rotate(0deg); }
+    }
+
+    @keyframes pageSlip {
+      from { opacity: 0; transform: translateY(5px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes printSnap {
+      0% { box-shadow: 0 0 0 0 rgba(212, 163, 89, 0.65), 0 16px 40px rgba(0, 0, 0, 0.55); }
+      100% { box-shadow: 0 0 0 14px rgba(212, 163, 89, 0), 0 16px 40px rgba(0, 0, 0, 0.55); }
+    }
+
+    header { animation: paperSettle 0.32s cubic-bezier(0.2, 0.8, 0.2, 1) both; }
+    .canvas-wrapper { animation: paperSettle 0.36s 0.05s cubic-bezier(0.2, 0.8, 0.2, 1) both; }
+    .controls { animation: paperSettle 0.36s 0.1s cubic-bezier(0.2, 0.8, 0.2, 1) both; }
+    .tab-content.active { animation: pageSlip 0.16s ease-out both; }
+    .canvas-wrapper.snap-flash { animation: printSnap 0.45s ease-out; }
+
+    button:active:not(:disabled), .upload-btn:active {
+      transform: translateY(1px) scale(0.985);
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+      }
+    }
 
     .modal-card {
       background: var(--panel);
@@ -869,34 +1245,65 @@
   <header>
     <div class="badge">BATCH 58 • 2027</div>
     <h1>THE GRADUATION ARCHIVE STUDIO</h1>
-    <p>أداة تجهيز بوستر الدفعة • ارفع صورتك أو اسحبها، عدّل الإضاءة والاسم، وحمّل نسختك بأعلى جودة</p>
+    <p>بوستر تخرج الدفعة 58 • اختر اسمك، أضف صورتك، وعدّلها بأسلوبك في ثوانٍ</p>
   </header>
 
   <div class="workspace">
     <!-- منطقة المعاينة -->
     <div class="canvas-wrapper" id="dropZone">
+      <div class="template-switcher">
+        <span class="template-label">النموذج:</span>
+        <div class="template-pills" id="templatePills">
+          <button type="button" class="tpl-btn active" data-tpl="1" data-src="frame.png" title="النموذج 1 (frame.png)">1</button>
+          <button type="button" class="tpl-btn" data-tpl="2" data-src="frame2.png" title="محجوز — أضف frame2.png لتفعيله" disabled>2</button>
+          <button type="button" class="tpl-btn" data-tpl="3" data-src="frame3.png" title="محجوز — أضف frame3.png لتفعيله" disabled>3</button>
+          <button type="button" class="tpl-btn" data-tpl="4" data-src="frame4.png" title="محجوز — أضف frame4.png لتفعيله" disabled>4</button>
+          <button type="button" class="tpl-btn" data-tpl="5" data-src="frame5.png" title="محجوز — أضف frame5.png لتفعيله" disabled>5</button>
+          <!-- لتفعيل زر القالب المخصص مستقبلاً: احذف style الخاص بالإغلاق أو غيّر pointer-events إلى auto -->
+          <label class="tpl-btn" id="customFrameLabel" for="frameInput" title="مغلق حالياً" style="border-style:dashed; opacity:0.35; cursor:not-allowed; pointer-events:none;">+</label>
+          <button type="button" class="tpl-btn" id="openGuideBtn" title="دليل الاستخدام السريع" style="color:var(--accent);">؟</button>
+          <input type="file" id="frameInput" accept="image/*" />
+        </div>
+      </div>
       <div class="canvas-stage">
         <canvas id="editorCanvas" width="960" height="1280"></canvas>
         <div class="drop-overlay">أفلت الصورة هنا لوضعها في القالب</div>
       </div>
 
       <div class="canvas-toolbar">
-        <div class="mode-switch" title="وضع السحب على القالب">
-          <button type="button" class="mode-btn active" id="modeAutoBtn">سحب ذكي</button>
-          <button type="button" class="mode-btn" id="modePhotoBtn">الصورة</button>
-          <button type="button" class="mode-btn" id="modeNameBtn">الاسم</button>
-          <button type="button" class="mode-btn" id="modeStickerBtn" style="display:none;">الاستيكر</button>
-        </div>
+        <button type="button" class="mode-cycle-btn" id="cycleModeBtn" title="اضغط لتبديل وضع السحب">
+          <svg viewBox="0 0 24 24"><path d="M18 11V6a2 2 0 0 0-2-2v0a2 2 0 0 0-2 2v0"/><path d="M14 10V4a2 2 0 0 0-2-2v0a2 2 0 0 0-2 2v2"/><path d="M10 10.5V6a2 2 0 0 0-2-2v0a2 2 0 0 0-2 2v8"/><path d="M18 8a2 2 0 1 1 4 0v6a8 8 0 0 1-8 8h-2c-2.8 0-4.5-.86-5.99-2.34l-3.6-3.6a2 2 0 0 1 2.83-2.82L7 15"/></svg>
+          <span id="cycleModeLabel">ذكي</span>
+        </button>
 
-        <button type="button" class="btn-secondary btn-sm" id="openCropBtn" title="قص وتدوير الصورة">قص</button>
-        <button type="button" class="btn-secondary btn-sm" id="zoomInBtn" title="تكبير">+</button>
-        <button type="button" class="btn-secondary btn-sm" id="zoomOutBtn" title="تصغير">-</button>
-        <button type="button" class="btn-secondary btn-sm" id="flipBtn">عكس</button>
-        <button type="button" class="btn-secondary btn-sm" id="centerBtn">توسيط</button>
-        <button type="button" class="btn-secondary btn-sm" id="compareBtn">بدون فلاتر</button>
-        <button type="button" class="btn-secondary btn-sm" id="undoBtn" title="تراجع (Ctrl+Z)" disabled>↶</button>
-        <button type="button" class="btn-secondary btn-sm" id="redoBtn" title="إعادة (Ctrl+Y)" disabled>↷</button>
-        <button type="button" class="btn-secondary btn-sm" id="resetBtn">إعادة ضبط</button>
+        <button type="button" class="tb-icon-btn" id="openCropBtn" title="قص وتدوير الصورة" aria-label="قص">
+          <svg viewBox="0 0 24 24"><path d="M6 2v14a2 2 0 0 0 2 2h14"/><path d="M18 22V8a2 2 0 0 0-2-2H2"/></svg>
+        </button>
+
+        <button type="button" class="tb-icon-btn" id="fullPreviewBtn" title="معاينة بالحجم الكامل" aria-label="معاينة">
+          <svg viewBox="0 0 24 24"><polyline points="15 3 21 3 21 9"/><polyline points="9 21 3 21 3 15"/><line x1="21" y1="3" x2="14" y2="10"/><line x1="3" y1="21" x2="10" y2="14"/></svg>
+        </button>
+
+        <button type="button" class="tb-icon-btn" id="undoBtn" title="تراجع (Ctrl+Z)" aria-label="تراجع" disabled>
+          <svg viewBox="0 0 24 24"><path d="M3 7v6h6"/><path d="M21 17a9 9 0 0 0-9-9 9 9 0 0 0-6 2.3L3 13"/></svg>
+        </button>
+
+        <button type="button" class="tb-icon-btn" id="redoBtn" title="إعادة (Ctrl+Y)" aria-label="إعادة" disabled>
+          <svg viewBox="0 0 24 24"><path d="M21 7v6h-6"/><path d="M3 17a9 9 0 0 1 9-9 9 9 0 0 1 6 2.3l3 2.7"/></svg>
+        </button>
+
+        <div class="more-wrap" id="moreWrap">
+          <button type="button" class="tb-icon-btn" id="moreToolsBtn" title="أدوات إضافية" aria-label="المزيد">
+            <svg viewBox="0 0 24 24"><circle cx="12" cy="5" r="1.5" fill="currentColor" stroke="none"/><circle cx="12" cy="12" r="1.5" fill="currentColor" stroke="none"/><circle cx="12" cy="19" r="1.5" fill="currentColor" stroke="none"/></svg>
+          </button>
+          <div class="more-menu" id="moreMenu">
+            <button type="button" class="more-item" id="centerBtn">توسيط العنصر</button>
+            <button type="button" class="more-item" id="flipBtn">عكس الصورة أفقياً</button>
+            <button type="button" class="more-item" id="compareBtn">معاينة بدون فلاتر</button>
+            <button type="button" class="more-item" id="splitCompareBtn">خط مقارنة (قبل / بعد)</button>
+            <button type="button" class="more-item" id="resetBtn" style="color:var(--danger);">إعادة ضبط الكل</button>
+          </div>
+        </div>
       </div>
       <div class="hint" id="canvasHint">اسحب الصورة للتحريك • البكرة أو إصبعين للتكبير • نقر مزدوج للتوسيط</div>
       <div class="quality-warning" id="qualityWarning"></div>
@@ -922,12 +1329,12 @@
 
         <div class="divider"></div>
         <div class="section-title"><span class="step-badge">2</span> ارفع صورتك الشخصية <span class="step-done-pill" id="step2Status">تم الرفع</span></div>
-        <div class="upload-row">
-          <label class="upload-btn" for="photoInput">اختيار صورة (أو اسحبها للمعاينة)</label>
-          <label class="btn-secondary" for="frameInput" title="استبدال القالب بصورة أخرى" style="display:flex;align-items:center;cursor:pointer;">قالب مخصص</label>
-          <input type="file" id="photoInput" accept="image/*" />
-          <input type="file" id="frameInput" accept="image/*" />
+        <div class="upload-row" style="grid-template-columns:1fr auto;">
+          <label class="upload-btn" for="photoInput" style="width:100%; border-radius:3px; padding:13px 14px;">اختيار صورة شخصية (أو اسحبها للمعاينة)</label>
+          <label class="btn-secondary" for="cameraInput" title="التقاط صورة بالكاميرا مباشرة" style="display:flex;align-items:center;cursor:pointer;padding:0 12px;">كاميرا</label>
         </div>
+        <input type="file" id="photoInput" accept="image/*" />
+        <input type="file" id="cameraInput" accept="image/*" capture="user" />
       </div>
 
       <!-- التبويبات -->
@@ -1080,8 +1487,8 @@
             </div>
             <div class="grid-2">
               <div class="control-group">
-                <label>موضع الاسم أفقياً <span id="nameXVal">54.5%</span></label>
-                <input type="range" id="nameXRange" min="30" max="75" step="0.5" value="54.5" />
+                <label>موضع الاسم أفقياً <span id="nameXVal">53.5%</span></label>
+                <input type="range" id="nameXRange" min="30" max="75" step="0.5" value="53.5" />
               </div>
               <div class="control-group">
                 <label>موضع الاسم عمودياً <span id="nameYVal">78%</span></label>
@@ -1213,20 +1620,26 @@
         </button>
       </div>
 
-      <!-- منطقة التحميل والمشاركة -->
+      <!-- منطقة الإرسال والتحميل -->
       <div class="action-footer">
+        <button type="button" class="btn-primary" id="uploadDriveBtn">إرسال إلى درايف الدفعة</button>
+
+        <div class="grid-2" style="gap:8px;">
+          <button type="button" class="btn-secondary" id="downloadBtn">تحميل لجهازك</button>
+          <button type="button" class="btn-secondary" id="shareBtn" title="مشاركة مباشرة على الموبايل أو واتساب">مشاركة</button>
+        </div>
+
+        <div id="filePreviewName" dir="ltr" style="font-family:'Courier Prime',monospace; font-size:0.72rem; color:var(--muted); text-align:center;">001_Batch58_Archive.png</div>
+
         <div class="control-group">
-          <label for="formatSelect">صيغة الملف عند التحميل</label>
+          <label for="formatSelect">صيغة الملف</label>
           <select id="formatSelect">
             <option value="png" selected>PNG (أعلى جودة بدون ضغط)</option>
             <option value="jpeg">JPG (حجم خفيف للرفع السريع)</option>
           </select>
         </div>
 
-        <div class="action-row">
-          <button type="button" class="btn-primary" id="downloadBtn">تحميل الصورة النهائية</button>
-          <button type="button" class="btn-secondary" id="shareBtn" title="مشاركة مباشرة على الموبايل أو واتساب" style="padding:0 14px;">مشاركة</button>
-        </div>
+        <div class="divider" style="margin:2px 0;"></div>
         <button type="button" class="btn-secondary btn-sm" id="factoryResetBtn" style="width:100%; background:transparent; border-color:rgba(255,255,255,0.08); color:#7b7367; font-size:0.74rem;">إعادة الموقع للحالة الافتراضية (مسح كل التعديلات)</button>
         <div class="status" id="statusMsg"></div>
       </div>
@@ -1242,7 +1655,7 @@
       </div>
 
       <div class="footer-connect">
-        <div class="footer-creator">Designed &amp; Engineered by <strong>Muhammad Ayman Shams</strong> <span dir="ltr" style="color:var(--accent);">(@moaysh8)</span></div>
+        <div class="footer-creator" dir="ltr">Designed &amp; Engineered by <strong style="color:var(--accent);">Muhammad Ayman Shams el-Deen</strong></div>
         <div class="social-links" dir="ltr">
           <a class="social-icon-btn" href="https://www.facebook.com/moaysh8" target="_blank" rel="noopener noreferrer" title="Facebook: @moaysh8" aria-label="Facebook">
             <svg viewBox="0 0 24 24"><path d="M14 13.5h2.5l1-4H14v-2c0-1.03 0-2 2-2h1.5V2.14c-.326-.043-1.557-.14-2.857-.14C11.928 2 10 3.657 10 6.7v2.8H7v4h3V22h4v-8.5z"/></svg>
@@ -1281,6 +1694,43 @@
       </div>
     </div>
   </footer>
+
+  <!-- نافذة معاينة بالحجم الكامل -->
+  <div class="modal-backdrop" id="previewModal" style="cursor:pointer;">
+    <div style="position:relative; max-width:94vw; max-height:92vh; display:flex; flex-direction:column; align-items:center; gap:10px;">
+      <img id="fullPreviewImg" alt="معاينة البوستر" style="max-width:100%; max-height:84vh; border:1px solid var(--border); border-radius:3px; box-shadow:0 20px 60px rgba(0,0,0,0.85);" />
+      <button type="button" class="btn-secondary btn-sm" id="closePreviewBtn">إغلاق المعاينة</button>
+    </div>
+  </div>
+
+  <!-- نافذة دليل الاستخدام السريع -->
+  <div class="modal-backdrop" id="guideModal">
+    <div class="modal-card" style="max-width:480px;">
+      <div class="modal-header">
+        <h3 style="font-family:'Amiri',serif; font-size:1.15rem;">دليل الاستخدام السريع</h3>
+        <button type="button" class="btn-secondary btn-sm" id="closeGuideBtn">إغلاق</button>
+      </div>
+      <div style="display:flex; flex-direction:column; gap:10px; font-size:0.86rem; line-height:1.6; color:var(--text);">
+        <div style="display:flex; gap:10px; align-items:flex-start; background:#15120f; padding:10px; border:1px solid var(--border); border-radius:3px;">
+          <span class="step-badge" style="margin-top:2px;">1</span>
+          <div><strong>اختر اسمك:</strong> ابحث عن اسمك أو رقمك في قائمة الدفعة ليُضبط الرقم التسلسلي تلقائياً.</div>
+        </div>
+        <div style="display:flex; gap:10px; align-items:flex-start; background:#15120f; padding:10px; border:1px solid var(--border); border-radius:3px;">
+          <span class="step-badge" style="margin-top:2px;">2</span>
+          <div><strong>ارفع صورتك:</strong> اختر صورتك الشخصية (أو اسحبها للمعاينة)، ويمكنك قصّها وضبط ألوانها بضغطة واحدة.</div>
+        </div>
+        <div style="display:flex; gap:10px; align-items:flex-start; background:#15120f; padding:10px; border:1px solid var(--border); border-radius:3px;">
+          <span class="step-badge" style="margin-top:2px;">3</span>
+          <div><strong>خصّص أسلوبك:</strong> غيّر خط الاسم أو فعّل قصاصات الكولاج، وأضف استيكرات الدفعة وحرّكها بالسحب المباشر.</div>
+        </div>
+        <div style="display:flex; gap:10px; align-items:flex-start; background:rgba(212,163,89,0.08); padding:10px; border:1px solid rgba(212,163,89,0.45); border-radius:3px;">
+          <span class="step-badge" style="margin-top:2px;">4</span>
+          <div><strong>إرسال لدرايف الدفعة (مهم جداً):</strong> بعد الانتهاء، اضغط على زر <strong style="color:var(--accent);">«إرسال إلى درايف الدفعة»</strong> لتصلنا نسختك وتُضاف للأرشيف (ويمكنك أيضاً تحميلها لجهازك).</div>
+        </div>
+      </div>
+      <button type="button" class="btn-primary" id="startDesigningBtn">ابدأ التصميم الآن</button>
+    </div>
+  </div>
 
   <!-- نافذة قص وتدوير الصورة -->
   <div class="modal-backdrop" id="cropModal">
@@ -1371,10 +1821,10 @@
     const statusMsg = document.getElementById('statusMsg');
     const qualityWarning = document.getElementById('qualityWarning');
 
-    const modeAutoBtn = document.getElementById('modeAutoBtn');
-    const modePhotoBtn = document.getElementById('modePhotoBtn');
-    const modeNameBtn = document.getElementById('modeNameBtn');
-    const modeStickerBtn = document.getElementById('modeStickerBtn');
+    const cycleModeBtn = document.getElementById('cycleModeBtn');
+    const cycleModeLabel = document.getElementById('cycleModeLabel');
+    const moreWrap = document.getElementById('moreWrap');
+    const moreToolsBtn = document.getElementById('moreToolsBtn');
     const step1Status = document.getElementById('step1Status');
     const step2Status = document.getElementById('step2Status');
     const undoBtn = document.getElementById('undoBtn');
@@ -1399,15 +1849,23 @@
       }
     }
 
-    // Tabs
+    // Tabs (with last-tab memory)
+    const LAST_TAB_KEY = 'batch58_last_tab';
     document.querySelectorAll('.tab-btn').forEach(btn => {
       btn.addEventListener('click', () => {
         document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
         document.querySelectorAll('.tab-content').forEach(c => c.classList.remove('active'));
         btn.classList.add('active');
         document.getElementById(btn.dataset.tab).classList.add('active');
+        try { localStorage.setItem(LAST_TAB_KEY, btn.dataset.tab); } catch (_) {}
       });
     });
+    try {
+      const savedTab = localStorage.getItem(LAST_TAB_KEY);
+      if (savedTab && document.getElementById(savedTab)) {
+        document.querySelector(`.tab-btn[data-tab="${savedTab}"]`)?.click();
+      }
+    } catch (_) {}
 
     // Procedural paper texture fallback
     function createProceduralTexture(width = 600, height = 800) {
@@ -1449,8 +1907,10 @@
 
     const frameImg = new Image();
     let frameLoaded = false;
+    let frameFailed = false;
     frameImg.onload = () => {
       frameLoaded = true;
+      frameFailed = false;
       canvas.width = frameImg.naturalWidth || 960;
       canvas.height = frameImg.naturalHeight || 1280;
       if (userImg) fitImageToWindow();
@@ -1458,10 +1918,33 @@
     };
     frameImg.onerror = () => {
       frameLoaded = false;
+      frameFailed = true;
       showStatus('تنبيه: ضع ملف frame.png في نفس مجلد الصفحة أو اختر "قالب مخصص".', 'error', 0);
       render();
     };
     frameImg.src = 'frame.png';
+
+    // Auto-detect additional templates (frame2.png .. frame5.png)
+    document.querySelectorAll('#templatePills .tpl-btn[data-tpl]').forEach(btn => {
+      const src = btn.dataset.src;
+      if (src !== 'frame.png') {
+        const probe = new Image();
+        probe.onload = () => {
+          btn.disabled = false;
+          btn.title = `النموذج ${btn.dataset.tpl} (${src})`;
+        };
+        probe.src = src;
+      }
+      btn.addEventListener('click', () => {
+        if (btn.disabled) return;
+        document.querySelectorAll('#templatePills .tpl-btn[data-tpl]').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        frameLoaded = false;
+        frameFailed = false;
+        frameImg.src = src;
+        render();
+      });
+    });
 
     const textureImg = new Image();
     let hasExternalTexture = false;
@@ -1472,7 +1955,9 @@
     let rawUserImg = null;
     let userImg = null;
     let isComparing = false;
-    let dragMode = 'auto'; // 'auto' | 'photo' | 'name' | 'sticker'
+    let splitCompareActive = false;
+    let splitRatio = 0.5;
+    let dragMode = 'auto'; // 'auto' | 'photo' | 'name' | 'sticker' | 'split'
     let activeDragTarget = 'photo';
 
     let imgState = {
@@ -1495,10 +1980,8 @@
 
     function setDragMode(mode) {
       dragMode = mode;
-      modeAutoBtn.classList.toggle('active', mode === 'auto');
-      modePhotoBtn.classList.toggle('active', mode === 'photo');
-      modeNameBtn.classList.toggle('active', mode === 'name');
-      modeStickerBtn.classList.toggle('active', mode === 'sticker');
+      const labels = { auto: 'ذكي', photo: 'صورة', name: 'اسم', sticker: 'استيكر' };
+      cycleModeLabel.textContent = labels[mode] || 'ذكي';
       canvas.classList.toggle('mode-name', mode === 'name' || mode === 'sticker');
       if (mode === 'name') {
         canvasHint.textContent = 'اسحب لتحريك الاسم مباشرة • نقر مزدوج لإرجاع الاسم للمنتصف';
@@ -1511,10 +1994,17 @@
       }
     }
 
-    modeAutoBtn.addEventListener('click', () => setDragMode('auto'));
-    modePhotoBtn.addEventListener('click', () => setDragMode('photo'));
-    modeNameBtn.addEventListener('click', () => setDragMode('name'));
-    modeStickerBtn.addEventListener('click', () => setDragMode('sticker'));
+    cycleModeBtn.addEventListener('click', () => {
+      const order = stickers.length > 0 ? ['auto', 'photo', 'name', 'sticker'] : ['auto', 'photo', 'name'];
+      const next = order[(order.indexOf(dragMode) + 1) % order.length];
+      setDragMode(next);
+    });
+
+    moreToolsBtn.addEventListener('click', (e) => {
+      e.stopPropagation();
+      moreWrap.classList.toggle('open');
+    });
+    document.addEventListener('click', () => moreWrap.classList.remove('open'));
 
     function buildFilterString() {
       if (isComparing) return 'none';
@@ -1696,19 +2186,28 @@
 
       // 1. صورة الطالب
       if (userImg) {
-        ctx.save();
-        ctx.beginPath();
-        ctx.rect(winX, winY, winW, winH);
-        ctx.clip();
+        const drawPhotoClipped = (clipX, clipW, useFilter) => {
+          ctx.save();
+          ctx.beginPath();
+          ctx.rect(clipX, winY, clipW, winH);
+          ctx.clip();
+          if (useFilter && 'filter' in ctx) {
+            ctx.filter = buildFilterString();
+          }
+          ctx.translate(imgState.x, imgState.y);
+          ctx.rotate((imgState.rotation * Math.PI) / 180);
+          ctx.scale(imgState.scale * imgState.flipX, imgState.scale);
+          ctx.drawImage(userImg, -userImg.width / 2, -userImg.height / 2);
+          ctx.restore();
+        };
 
-        if ('filter' in ctx) {
-          ctx.filter = buildFilterString();
+        if (splitCompareActive) {
+          const splitX = winX + winW * splitRatio;
+          drawPhotoClipped(winX, splitX - winX, false);
+          drawPhotoClipped(splitX, winX + winW - splitX, true);
+        } else {
+          drawPhotoClipped(winX, winW, true);
         }
-        ctx.translate(imgState.x, imgState.y);
-        ctx.rotate((imgState.rotation * Math.PI) / 180);
-        ctx.scale(imgState.scale * imgState.flipX, imgState.scale);
-        ctx.drawImage(userImg, -userImg.width / 2, -userImg.height / 2);
-        ctx.restore();
 
         // Vignette داخل نافذة الصورة
         const vig = parseInt(vignetteRange.value, 10) / 100;
@@ -1760,6 +2259,13 @@
       // 2. القالب الأساسي
       if (frameLoaded && frameImg.complete && frameImg.naturalWidth > 0) {
         ctx.drawImage(frameImg, 0, 0, W, H);
+      } else if (!frameFailed) {
+        ctx.save();
+        ctx.fillStyle = 'rgba(212, 163, 89, 0.75)';
+        ctx.font = `600 ${Math.round(W * 0.024)}px 'IBM Plex Sans Arabic', sans-serif`;
+        ctx.textAlign = 'center';
+        ctx.fillText('جاري تحميل القالب...', W / 2, H * 0.88);
+        ctx.restore();
       }
 
       // 3. رسم الرقم التسلسلي في الموضعين السفليين (يُترك رقم القالب الأصلي إذا كان 001 ولم تتغير الإعدادات)
@@ -1838,6 +2344,69 @@
       // 5. الاستيكرات والطوابع الأرشيفية الاختيارية
       if (stickers.length > 0) {
         drawAllStickers(W, H);
+      }
+
+      // 6. خط المقارنة العمودي (قبل / بعد) + إطار التحديد وخطوط المحاذاة الذكية
+      if (splitCompareActive && userImg) {
+        const sx = winX + winW * splitRatio;
+        ctx.save();
+        ctx.strokeStyle = '#d4a359';
+        ctx.lineWidth = Math.max(2, W * 0.003);
+        ctx.beginPath();
+        ctx.moveTo(sx, winY);
+        ctx.lineTo(sx, winY + winH);
+        ctx.stroke();
+        ctx.fillStyle = '#d4a359';
+        ctx.fillRect(sx - 12, winY + winH / 2 - 18, 24, 36);
+        ctx.fillStyle = '#12100e';
+        ctx.font = `700 ${Math.round(W * 0.016)}px 'Courier Prime', monospace`;
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'middle';
+        ctx.fillText('‹›', sx, winY + winH / 2);
+        ctx.restore();
+      }
+
+      if (isDragging) {
+        const target = dragMode === 'auto' ? activeDragTarget : dragMode;
+        if (target === 'name') {
+          if (Math.abs(parseFloat(nameXRange.value) - 54.5) < 0.6) {
+            ctx.save();
+            ctx.strokeStyle = 'rgba(212, 163, 89, 0.55)';
+            ctx.lineWidth = 1.5;
+            ctx.setLineDash([5, 5]);
+            ctx.beginPath();
+            ctx.moveTo(W * 0.545, H * 0.70);
+            ctx.lineTo(W * 0.545, H * 0.84);
+            ctx.stroke();
+            ctx.restore();
+          }
+          ctx.save();
+          ctx.translate(nameX, nameY);
+          ctx.rotate(nameAngle);
+          ctx.strokeStyle = 'rgba(212, 163, 89, 0.75)';
+          ctx.lineWidth = Math.max(2, W * 0.0025);
+          ctx.setLineDash([8, 6]);
+          ctx.strokeRect(-W * 0.34, -finalFontSize * 0.72, W * 0.68, finalFontSize * 1.44);
+          ctx.restore();
+        } else if (target === 'sticker' && selectedStickerIdx >= 0 && stickers[selectedStickerIdx]) {
+          const st = stickers[selectedStickerIdx];
+          ctx.save();
+          ctx.translate(W * st.x, H * st.y);
+          ctx.rotate((st.rot * Math.PI) / 180);
+          ctx.strokeStyle = 'rgba(212, 163, 89, 0.85)';
+          ctx.lineWidth = Math.max(2, W * 0.0025);
+          ctx.setLineDash([6, 5]);
+          const r = 75 * (W / 960) * st.scale;
+          ctx.strokeRect(-r, -r * 0.55, r * 2, r * 1.1);
+          ctx.restore();
+        }
+      }
+
+      // تحديث معاينة اسم الملف المتوقع
+      const previewEl = document.getElementById('filePreviewName');
+      if (previewEl) {
+        const cleanN = (rawName || 'Batch58_Archive').replace(/[^a-zA-Z0-9\u0600-\u06FF_-]/g, '_');
+        previewEl.textContent = `${serialCode}_${cleanN}.${formatSelect.value}`;
       }
 
       checkImageQuality();
@@ -1988,6 +2557,9 @@
           updateStepStatus();
           pushHistory();
           render();
+          dropZone.classList.remove('snap-flash');
+          void dropZone.offsetWidth;
+          dropZone.classList.add('snap-flash');
           showStatus('تم تحميل الصورة بنجاح ✓', 'success', 2200);
         };
         img.src = ev.target.result;
@@ -1996,6 +2568,9 @@
     }
 
     photoInput.addEventListener('change', (e) => {
+      if (e.target.files[0]) loadUserImageFile(e.target.files[0]);
+    });
+    document.getElementById('cameraInput').addEventListener('change', (e) => {
       if (e.target.files[0]) loadUserImageFile(e.target.files[0]);
     });
 
@@ -2048,6 +2623,36 @@
       rotateVal.textContent = '0°';
     }
 
+    function updateRangeFill(el) {
+      const min = parseFloat(el.min) || 0;
+      const max = parseFloat(el.max) || 100;
+      const val = parseFloat(el.value) || 0;
+      const pct = Math.min(100, Math.max(0, ((val - min) / (max - min)) * 100));
+      const isRtl = getComputedStyle(el).direction === 'rtl';
+      const fillCol = 'rgba(212, 163, 89, 0.78)';
+      const trackCol = '#2b251e';
+
+      if (min < 0 && max > 0) {
+        const zeroPct = ((0 - min) / (max - min)) * 100;
+        const p1 = isRtl ? 100 - pct : pct;
+        const p0 = isRtl ? 100 - zeroPct : zeroPct;
+        const lo = Math.min(p0, p1);
+        const hi = Math.max(p0, p1);
+        el.style.background = `linear-gradient(to right, ${trackCol} 0%, ${trackCol} ${lo}%, ${fillCol} ${lo}%, ${fillCol} ${hi}%, ${trackCol} ${hi}%, ${trackCol} 100%)`;
+      } else {
+        if (isRtl) {
+          const split = 100 - pct;
+          el.style.background = `linear-gradient(to right, ${trackCol} 0%, ${trackCol} ${split}%, ${fillCol} ${split}%, ${fillCol} 100%)`;
+        } else {
+          el.style.background = `linear-gradient(to right, ${fillCol} 0%, ${fillCol} ${pct}%, ${trackCol} ${pct}%, ${trackCol} 100%)`;
+        }
+      }
+    }
+
+    function updateAllRangeFills() {
+      document.querySelectorAll('input[type="range"]').forEach(updateRangeFill);
+    }
+
     function syncLabels() {
       zoomVal.textContent = Math.round(parseFloat(zoomRange.value) * 100) + '%';
       rotateVal.textContent = rotateRange.value + '°';
@@ -2065,6 +2670,7 @@
       barYVal.textContent = barYRange.value + '%';
       tagXVal.textContent = tagXRange.value + '%';
       tagYVal.textContent = tagYRange.value + '%';
+      updateAllRangeFills();
     }
 
     function saveSettings() {
@@ -2196,8 +2802,7 @@
       render();
     }
 
-    document.getElementById('zoomInBtn').addEventListener('click', () => adjustZoom(0.08));
-    document.getElementById('zoomOutBtn').addEventListener('click', () => adjustZoom(-0.08));
+    // Zoom +/- buttons removed from toolbar; wheel & pinch still call adjustZoom
     document.getElementById('fitBtn').addEventListener('click', () => { fitImageToWindow(); render(); });
 
     document.getElementById('flipBtn').addEventListener('click', () => {
@@ -2207,7 +2812,7 @@
 
     document.getElementById('centerBtn').addEventListener('click', () => {
       if (dragMode === 'name') {
-        nameXRange.value = 54.5;
+        nameXRange.value = 53.5;
         nameYRange.value = 78;
         syncLabels();
         saveSettings();
@@ -2236,7 +2841,7 @@
       document.getElementById('resetFiltersBtn').click();
       texOpacityRange.value = 25;
       fontSizeRange.value = 100;
-      nameXRange.value = 54.5;
+      nameXRange.value = 53.5;
       nameYRange.value = 78;
       nameRotRange.value = 0.5;
       barXRange.value = 13.8;
@@ -2249,7 +2854,6 @@
       patchSerialChk.checked = false;
       stickers = [];
       selectedStickerIdx = -1;
-      modeStickerBtn.style.display = 'none';
       if (typeof renderActiveStickersList === 'function') renderActiveStickersList();
       if (dragMode === 'sticker') setDragMode('photo');
       syncLabels();
@@ -2260,15 +2864,20 @@
     });
 
     const compareBtn = document.getElementById('compareBtn');
-    const startCompare = () => { isComparing = true; compareBtn.classList.add('active-state'); render(); };
-    const stopCompare = () => { if (isComparing) { isComparing = false; compareBtn.classList.remove('active-state'); render(); } };
-    compareBtn.addEventListener('mousedown', startCompare);
-    compareBtn.addEventListener('mouseup', stopCompare);
-    compareBtn.addEventListener('mouseleave', stopCompare);
-    compareBtn.addEventListener('touchstart', (e) => { e.preventDefault(); startCompare(); });
-    compareBtn.addEventListener('touchend', stopCompare);
+    compareBtn.addEventListener('click', () => {
+      isComparing = !isComparing;
+      compareBtn.classList.toggle('active-state', isComparing);
+      moreWrap.classList.remove('open');
+      render();
+    });
 
-    // Canvas Pointer / Touch Interaction (supports both photo & name drag)
+    const splitCompareBtn = document.getElementById('splitCompareBtn');
+    splitCompareBtn.addEventListener('click', () => {
+      splitCompareActive = !splitCompareActive;
+      splitCompareBtn.classList.toggle('active-state', splitCompareActive);
+      moreWrap.classList.remove('open');
+      render();
+    });
     let isDragging = false;
     let lastPos = { x: 0, y: 0 };
     let initialPinchDist = null;
@@ -2284,15 +2893,21 @@
 
     function applyDragDelta(dx, dy) {
       const target = dragMode === 'auto' ? activeDragTarget : dragMode;
-      if (target === 'name') {
-        const newX = Math.min(75, Math.max(30, parseFloat(nameXRange.value) + (dx / canvas.width) * 100));
+      if (target === 'split') {
+        const winW = canvas.width * PHOTO_WINDOW.wRatio;
+        splitRatio = Math.min(0.95, Math.max(0.05, splitRatio + dx / winW));
+      } else if (target === 'name') {
+        let newX = Math.min(75, Math.max(30, parseFloat(nameXRange.value) + (dx / canvas.width) * 100));
+        if (Math.abs(newX - 54.5) < 0.5) newX = 54.5;
         const newY = Math.min(85, Math.max(68, parseFloat(nameYRange.value) + (dy / canvas.height) * 100));
         nameXRange.value = newX.toFixed(1);
         nameYRange.value = newY.toFixed(1);
         syncLabels();
       } else if (target === 'sticker' && selectedStickerIdx >= 0 && stickers[selectedStickerIdx]) {
         const st = stickers[selectedStickerIdx];
-        st.x = Math.min(0.95, Math.max(0.05, st.x + dx / canvas.width));
+        let nx = Math.min(0.95, Math.max(0.05, st.x + dx / canvas.width));
+        if (Math.abs(nx - 0.5) < 0.008) nx = 0.5;
+        st.x = nx;
         st.y = Math.min(0.95, Math.max(0.05, st.y + dy / canvas.height));
       } else if (userImg) {
         imgState.x += dx;
@@ -2302,6 +2917,12 @@
     }
 
     function resolveDragTarget(cx, cy) {
+      if (splitCompareActive && userImg) {
+        const winX = canvas.width * PHOTO_WINDOW.xRatio;
+        const winW = canvas.width * PHOTO_WINDOW.wRatio;
+        const sx = winX + winW * splitRatio;
+        if (Math.abs(cx - sx) < 40) return 'split';
+      }
       if (dragMode !== 'auto') {
         if (dragMode === 'sticker') selectNearestStickerAt(cx, cy);
         return dragMode;
@@ -2491,6 +3112,25 @@
       renderBatchList();
     });
 
+    function withCleanExport(fn) {
+      const prevSplit = splitCompareActive;
+      const prevComp = isComparing;
+      if (prevSplit || prevComp) {
+        splitCompareActive = false;
+        isComparing = false;
+        render();
+      }
+      try {
+        return fn();
+      } finally {
+        if (prevSplit || prevComp) {
+          splitCompareActive = prevSplit;
+          isComparing = prevComp;
+          render();
+        }
+      }
+    }
+
     function triggerDownload() {
       const format = formatSelect.value;
       const serialCode = getFormattedSerial();
@@ -2503,9 +3143,12 @@
 
       const link = document.createElement('a');
       link.download = fileName;
-      link.href = canvas.toDataURL(mimeType, quality);
+      link.href = withCleanExport(() => canvas.toDataURL(mimeType, quality));
       link.click();
 
+      const origText = downloadBtn.textContent;
+      downloadBtn.textContent = 'تم التحميل ✓';
+      setTimeout(() => { downloadBtn.textContent = origText; }, 2000);
       showStatus(`تم تحميل ${fileName} ✓`, 'success');
     }
 
@@ -2677,6 +3320,7 @@
         div.appendChild(nSpan);
         div.appendChild(sSpan);
         div.addEventListener('click', () => {
+          lastPickedStudentSerial = s.serial;
           serialInput.value = s.serial;
           nameInput.value = getStudentDisplayName(s);
           studentSearchInput.value = '';
@@ -2759,7 +3403,6 @@
       fontSizeRange.value = s.fontSize;
       zoomRange.value = imgState.scale.toFixed(2);
       rotateRange.value = imgState.rotation;
-      modeStickerBtn.style.display = stickers.length > 0 ? 'inline-block' : 'none';
       if (stickers.length === 0 && dragMode === 'sticker') setDragMode('photo');
       if (typeof renderActiveStickersList === 'function') renderActiveStickersList();
       syncFilterChips();
@@ -2868,7 +3511,7 @@
       { id: 'ctrl_c', label: 'كترل سي', lines: ['كترل سي'], style: 'kraft', rot: -5 },
       { id: 'mish_aref', label: 'مش عارف؟ ما تحلّش!', lines: ['مش عارف؟', 'ما تحلّش!'], style: 'lined', rot: -4 },
       { id: 'short_circuit', label: 'جابت شورت سيركت', lines: ['خلاااص ... دماااغغيي', 'جابت شورت سيركت'], style: 'cream', rot: 3 },
-      { id: 'bonus', label: 'بونص خمسة إلا تلاتة', lines: ['بونص', 'خمسة إلا تلاتة', 'عشان صراحتك'], style: 'lined', rot: -5 },
+      { id: 'bonus', label: 'بونص خمسة إلا تلاتة', lines: ['بونص', 'خمسة إلا تلاتة', 'عشان صراحتك'], style: 'lined', rot: -5, disabled: true },
       { id: 'minus5', label: 'اسمك وماينص نفسك خمسة', lines: ['اسمك وماينص', 'نفسك خمسة'], style: 'cream', rot: -3 },
       { id: 'ala_elfetra', label: 'على الفطرة', lines: ['على الفطرة'], style: 'cream', rot: 2 },
       { id: 'alex', label: 'اسكندرية يا اسكندرية', lines: ['اسكندرية', 'يا اسكندرية'], style: 'cream', rot: -4 },
@@ -2915,7 +3558,6 @@
           e.stopPropagation();
           stickers.splice(idx, 1);
           if (selectedStickerIdx >= stickers.length) selectedStickerIdx = stickers.length - 1;
-          modeStickerBtn.style.display = stickers.length > 0 ? 'inline-block' : 'none';
           if (stickers.length === 0 && dragMode === 'sticker') setDragMode('photo');
           renderActiveStickersList();
           pushHistory();
@@ -2957,7 +3599,6 @@
         scale: 1,
         rot: preset.rot ?? -4
       });
-      modeStickerBtn.style.display = 'inline-block';
       selectSticker(stickers.length - 1);
       setDragMode('sticker');
       pushHistory();
@@ -2978,6 +3619,12 @@
       const btn = document.createElement('button');
       btn.type = 'button';
       btn.className = 'sticker-btn';
+      if (p.disabled) {
+        btn.disabled = true;
+        btn.style.opacity = '0.35';
+        btn.style.cursor = 'not-allowed';
+        btn.title = 'مغلق حالياً';
+      }
       const sw = document.createElement('span');
       sw.className = 'sticker-swatch';
       sw.style.background = SWATCH_COLORS[p.style] || '#f4ead5';
@@ -3015,6 +3662,7 @@
 
     stickerScaleRange.addEventListener('input', () => {
       stickerScaleVal.textContent = stickerScaleRange.value + '%';
+      updateRangeFill(stickerScaleRange);
       if (selectedStickerIdx >= 0 && stickers[selectedStickerIdx]) {
         stickers[selectedStickerIdx].scale = parseInt(stickerScaleRange.value, 10) / 100;
         render();
@@ -3023,6 +3671,7 @@
 
     stickerRotRange.addEventListener('input', () => {
       stickerRotVal.textContent = stickerRotRange.value + '°';
+      updateRangeFill(stickerRotRange);
       if (selectedStickerIdx >= 0 && stickers[selectedStickerIdx]) {
         stickers[selectedStickerIdx].rot = parseInt(stickerRotRange.value, 10);
         render();
@@ -3033,7 +3682,6 @@
       if (selectedStickerIdx < 0 || !stickers[selectedStickerIdx]) return;
       stickers.splice(selectedStickerIdx, 1);
       selectedStickerIdx = stickers.length - 1;
-      modeStickerBtn.style.display = stickers.length > 0 ? 'inline-block' : 'none';
       if (stickers.length === 0 && dragMode === 'sticker') setDragMode('photo');
       selectSticker(selectedStickerIdx);
       pushHistory();
@@ -3043,7 +3691,6 @@
     document.getElementById('clearStickersBtn').addEventListener('click', () => {
       stickers = [];
       selectedStickerIdx = -1;
-      modeStickerBtn.style.display = 'none';
       if (dragMode === 'sticker') setDragMode('photo');
       renderActiveStickersList();
       pushHistory();
@@ -3063,7 +3710,7 @@
       const mimeType = format === 'jpeg' ? 'image/jpeg' : 'image/png';
       const quality = format === 'jpeg' ? 0.94 : 1.0;
 
-      canvas.toBlob(async (blob) => {
+      withCleanExport(() => canvas.toBlob(async (blob) => {
         if (!blob) return;
         const file = new File([blob], fileName, { type: mimeType });
         if (navigator.canShare && !navigator.canShare({ files: [file] })) {
@@ -3082,7 +3729,7 @@
             showStatus('تعذرت المشاركة، جرب زر التحميل.', 'error', 2500);
           }
         }
-      }, mimeType, quality);
+      }, mimeType, quality));
     });
 
     // ---- Interactive Cropper Modal ----
@@ -3288,6 +3935,9 @@
         pushHistory();
         render();
         cropModal.classList.remove('open');
+        dropZone.classList.remove('snap-flash');
+        void dropZone.offsetWidth;
+        dropZone.classList.add('snap-flash');
         showStatus('تم قص الصورة وتطبيقها بنجاح ✓', 'success', 2200);
       };
       croppedImg.src = out.toDataURL('image/png');
@@ -3342,7 +3992,7 @@
       fontSelect.value = 'auto';
       nameColor.value = '#1a1612';
       fontSizeRange.value = 100;
-      nameXRange.value = 54.5;
+      nameXRange.value = 53.5;
       nameYRange.value = 78;
       nameRotRange.value = 0.5;
       collageChk.checked = false;
@@ -3358,7 +4008,6 @@
       stickerFontSelect.value = 'auto';
       stickers = [];
       selectedStickerIdx = -1;
-      modeStickerBtn.style.display = 'none';
       renderActiveStickersList();
 
       batchQueue = [];
@@ -3380,8 +4029,201 @@
       showStatus('تمت إعادة الموقع للحالة الافتراضية ✓', 'info', 2500);
     });
 
+    // ---- Google Drive Direct Upload ----
+    // ضع هنا رابط Web App URL بعد نشره من script.google.com
+    const DRIVE_UPLOAD_URL = 'https://script.google.com/macros/s/AKfycbwfusshQNPAaEaiPJga2pBYn2HTZdDYyRFsc0Y6EyRQhKDGh3jbWq0UgNF5BzPoEtLQOQ/exec';
+    const DRIVE_FOLDER_URL = 'https://drive.google.com/drive/folders/1HxK-UYo7EWyr0YSQcpoTnumGC0TZROff?usp=sharing';
+    const uploadDriveBtn = document.getElementById('uploadDriveBtn');
+    const uploadedSerials = new Set();
+
+    uploadDriveBtn.addEventListener('click', async () => {
+      if (!userImg) {
+        showStatus('ارفع صورتك الشخصية أولاً قبل الإرسال إلى الدرايف.', 'error', 4000);
+        return;
+      }
+      if (!nameInput.value.trim()) {
+        showStatus('اختر اسمك من القائمة أو اكتبه أولاً قبل الإرسال.', 'error', 4000);
+        studentSearchInput.focus();
+        return;
+      }
+      const serialCode = getFormattedSerial();
+      if (uploadedSerials.has(serialCode)) {
+        if (!confirm(`تم إرسال بوستر بالرقم (${serialCode}) بالفعل. هل تريد إرساله مرة أخرى؟`)) {
+          return;
+        }
+      }
+      if (!DRIVE_UPLOAD_URL) {
+        window.open(DRIVE_FOLDER_URL, '_blank', 'noopener,noreferrer');
+        showStatus('تم فتح مجلد الدرايف — ارفع الصورة التي قمت بتحميلها.', 'info', 3500);
+        return;
+      }
+      let format = formatSelect.value;
+      const rawName = (nameInput.value.trim() || 'Batch58_Archive').replace(/[^a-zA-Z0-9\u0600-\u06FF_-]/g, '_');
+      let mimeType = format === 'jpeg' ? 'image/jpeg' : 'image/png';
+      let quality = format === 'jpeg' ? 0.95 : 1.0;
+
+      const origText = uploadDriveBtn.textContent;
+      uploadDriveBtn.disabled = true;
+      uploadDriveBtn.textContent = 'جاري الإرسال إلى الدرايف...';
+      try {
+        let dataUrl = withCleanExport(() => canvas.toDataURL(mimeType, quality));
+        // Smart auto-compression if payload > 4MB (~5.4M base64 chars)
+        if (dataUrl.length > 5400000) {
+          format = 'jpeg';
+          mimeType = 'image/jpeg';
+          dataUrl = withCleanExport(() => canvas.toDataURL('image/jpeg', 0.95));
+        }
+        const fileName = `${serialCode}_${rawName}.${format}`;
+        await fetch(DRIVE_UPLOAD_URL, {
+          method: 'POST',
+          mode: 'no-cors',
+          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+          body: JSON.stringify({ fileName, mimeType, image: dataUrl })
+        });
+        uploadedSerials.add(serialCode);
+        showStatus(`تم إرسال ${fileName} إلى درايف الدفعة بنجاح ✓`, 'success', 4500);
+      } catch (err) {
+        if (location.protocol === 'file:') {
+          showStatus('الإرسال المباشر يعمل من رابط الموقع (GitHub Pages) وليس من فتح الملف محلياً.', 'error', 5000);
+        } else {
+          showStatus(`تعذر الإرسال (${err.message || 'خطأ شبكة'}) — يمكنك تحميل الصورة ورفعها يدوياً.`, 'error', 4500);
+        }
+      } finally {
+        uploadDriveBtn.disabled = false;
+        uploadDriveBtn.textContent = origText;
+      }
+    });
+
+    // ---- Custom Archival Select Enhancer ----
+    function initCustomSelects() {
+      document.querySelectorAll('select').forEach(sel => {
+        if (sel.dataset.enhanced) return;
+        sel.dataset.enhanced = '1';
+        sel.style.display = 'none';
+
+        const wrap = document.createElement('div');
+        wrap.className = 'c-select';
+        const trigger = document.createElement('button');
+        trigger.type = 'button';
+        trigger.className = 'c-select-trigger';
+        const menu = document.createElement('div');
+        menu.className = 'c-select-menu';
+
+        const syncUI = () => {
+          const opt = sel.options[sel.selectedIndex];
+          trigger.textContent = opt ? opt.textContent : '';
+          menu.querySelectorAll('.c-select-opt').forEach((o, i) => {
+            o.classList.toggle('selected', i === sel.selectedIndex);
+          });
+        };
+
+        const isFontSel = sel.id === 'fontSelect' || sel.id.includes('Font');
+        Array.from(sel.options).forEach((opt, idx) => {
+          const item = document.createElement('button');
+          item.type = 'button';
+          item.className = 'c-select-opt';
+          item.textContent = opt.textContent;
+          if (isFontSel && opt.value !== 'auto') {
+            item.style.fontFamily = `'${opt.value}', sans-serif`;
+            item.style.fontSize = '0.94rem';
+          }
+          item.addEventListener('click', (e) => {
+            e.stopPropagation();
+            sel.selectedIndex = idx;
+            sel.dispatchEvent(new Event('change', { bubbles: true }));
+            syncUI();
+            wrap.classList.remove('open');
+          });
+          menu.appendChild(item);
+        });
+
+        trigger.addEventListener('click', (e) => {
+          e.stopPropagation();
+          const wasOpen = wrap.classList.contains('open');
+          document.querySelectorAll('.c-select.open').forEach(w => w.classList.remove('open'));
+          if (!wasOpen) {
+            syncUI();
+            wrap.classList.add('open');
+          }
+        });
+
+        sel.addEventListener('change', syncUI);
+        wrap.appendChild(trigger);
+        wrap.appendChild(menu);
+        sel.parentNode.insertBefore(wrap, sel.nextSibling);
+        syncUI();
+      });
+
+      document.addEventListener('click', () => {
+        document.querySelectorAll('.c-select.open').forEach(w => w.classList.remove('open'));
+      });
+    }
+
+    // Warn if user manually edits serialInput to another student's serial while keeping a different student's name
+    let lastPickedStudentSerial = null;
+    serialInput.addEventListener('change', () => {
+      const s = getFormattedSerial();
+      if (lastPickedStudentSerial && s !== lastPickedStudentSerial) {
+        const other = BATCH_STUDENTS.find(st => st.serial === s);
+        if (other) {
+          showStatus(`تنبيه: الرقم ${s} مسجل باسم (${other.name})، تأكد من رقمك التسلسلي.`, 'error', 4500);
+        }
+      }
+    });
+    const GUIDE_KEY = 'batch58_guide_seen';
+    const guideModal = document.getElementById('guideModal');
+    function closeGuide() {
+      guideModal.classList.remove('open');
+      try { localStorage.setItem(GUIDE_KEY, '1'); } catch (_) {}
+    }
+    document.getElementById('openGuideBtn').addEventListener('click', () => guideModal.classList.add('open'));
+    document.getElementById('closeGuideBtn').addEventListener('click', closeGuide);
+    document.getElementById('startDesigningBtn').addEventListener('click', closeGuide);
+    try {
+      if (localStorage.getItem(GUIDE_KEY) !== '1') {
+        guideModal.classList.add('open');
+      }
+    } catch (_) {}
+
+    // ---- Full-Screen Preview Modal ----
+    const previewModal = document.getElementById('previewModal');
+    const fullPreviewImg = document.getElementById('fullPreviewImg');
+    document.getElementById('fullPreviewBtn').addEventListener('click', () => {
+      try {
+        fullPreviewImg.src = withCleanExport(() => canvas.toDataURL('image/png'));
+        previewModal.classList.add('open');
+      } catch (_) {
+        showStatus('المعاينة الكاملة تعمل بعد رفع الموقع على GitHub Pages.', 'info', 3000);
+      }
+    });
+    previewModal.addEventListener('click', () => previewModal.classList.remove('open'));
+
+    window.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') {
+        document.querySelectorAll('.c-select.open').forEach(w => w.classList.remove('open'));
+        moreWrap.classList.remove('open');
+        cropModal.classList.remove('open');
+        previewModal.classList.remove('open');
+        if (guideModal.classList.contains('open')) closeGuide();
+      }
+    });
+
     // Init
     loadSettings();
+    // URL Params support: ?id=014
+    try {
+      const urlId = new URLSearchParams(window.location.search).get('id');
+      if (urlId) {
+        const padded = /^\d+$/.test(urlId.trim()) ? urlId.trim().padStart(3, '0') : urlId.trim();
+        const found = BATCH_STUDENTS.find(s => s.serial === padded);
+        if (found) {
+          lastPickedStudentSerial = found.serial;
+          serialInput.value = found.serial;
+          nameInput.value = getStudentDisplayName(found);
+        }
+      }
+    } catch (_) {}
+    initCustomSelects();
     setDragMode('auto');
     syncFilterChips();
     syncLabels();
