@@ -6,7 +6,7 @@
   <title>Batch 58 — The Graduation Archive Studio</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@700&family=Aref+Ruqaa:wght@700&family=Cairo:wght@400;600;700;800&family=Caveat:wght@700&family=Permanent+Marker&family=Playfair+Display:ital,wght@0,700;1,700&family=Rakkas&family=Roboto+Mono:wght@700&family=Special+Elite&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@700&family=Aref+Ruqaa:wght@700&family=Cairo:wght@400;600;700;800&family=Caveat:wght@700&family=Courier+Prime:wght@400;700&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Permanent+Marker&family=Playfair+Display:ital,wght@0,700;1,700&family=Rakkas&family=Roboto+Mono:wght@700&family=Special+Elite&display=swap" rel="stylesheet">
   <style>
     /* فعّل هذا الجزء إذا وضعت ملف الخط بجانب index.html لضمان عمله على كل الأجهزة */
     /*
@@ -38,7 +38,7 @@
     * { box-sizing: border-box; margin: 0; padding: 0; }
 
     body {
-      font-family: 'Cairo', sans-serif;
+      font-family: 'IBM Plex Sans Arabic', 'Cairo', sans-serif;
       background: radial-gradient(circle at top center, #1d1914 0%, var(--bg) 65%);
       color: var(--text);
       min-height: 100vh;
@@ -56,22 +56,25 @@
 
     header .badge {
       display: inline-block;
-      font-size: 0.72rem;
+      font-family: 'Courier Prime', 'Roboto Mono', monospace;
+      font-size: 0.76rem;
       font-weight: 700;
-      letter-spacing: 1.5px;
+      letter-spacing: 2.5px;
       color: var(--accent);
-      background: var(--accent-soft);
-      border: 1px solid rgba(212, 163, 89, 0.3);
-      padding: 3px 10px;
-      border-radius: 999px;
-      margin-bottom: 6px;
+      background: transparent;
+      border-top: 1px solid rgba(212, 163, 89, 0.45);
+      border-bottom: 1px solid rgba(212, 163, 89, 0.45);
+      padding: 4px 14px;
+      border-radius: 0;
+      margin-bottom: 8px;
     }
 
     header h1 {
-      font-size: 1.5rem;
+      font-family: 'Playfair Display', 'Amiri', serif;
+      font-size: 1.72rem;
       color: var(--text);
-      letter-spacing: 0.5px;
-      font-weight: 800;
+      letter-spacing: 0.8px;
+      font-weight: 700;
     }
 
     header p {
@@ -98,7 +101,7 @@
     .canvas-wrapper {
       background: #0b0a08;
       border: 1px solid var(--border);
-      border-radius: 14px;
+      border-radius: 4px;
       padding: 14px;
       display: flex;
       flex-direction: column;
@@ -116,8 +119,17 @@
 
     @media (max-width: 940px) {
       .canvas-wrapper {
-        position: static;
+        position: sticky;
+        top: 6px;
+        z-index: 20;
         padding: 10px;
+        background: rgba(11, 10, 8, 0.96);
+        backdrop-filter: blur(8px);
+      }
+      .canvas-stage canvas {
+        max-height: 44vh;
+        width: auto;
+        max-width: 100%;
       }
     }
 
@@ -205,7 +217,7 @@
     .controls {
       background: var(--panel);
       border: 1px solid var(--border);
-      border-radius: 14px;
+      border-radius: 4px;
       padding: 16px;
       display: flex;
       flex-direction: column;
@@ -243,10 +255,10 @@
     .tabs {
       display: grid;
       grid-template-columns: repeat(4, 1fr);
-      gap: 5px;
+      gap: 4px;
       background: #12100e;
-      padding: 5px;
-      border-radius: 10px;
+      padding: 4px;
+      border-radius: 4px;
       border: 1px solid var(--border);
     }
 
@@ -255,7 +267,7 @@
       color: var(--muted);
       padding: 8px 4px;
       font-size: 0.78rem;
-      border-radius: 7px;
+      border-radius: 2px;
       font-weight: 700;
       white-space: nowrap;
     }
@@ -290,19 +302,19 @@
     }
 
     label {
-      font-size: 0.82rem;
+      font-size: 0.8rem;
       font-weight: 600;
-      color: var(--text);
+      color: #c7beb0;
       display: flex;
       justify-content: space-between;
       align-items: center;
     }
 
     label span {
-      color: var(--accent);
-      font-weight: 600;
-      font-size: 0.78rem;
-      font-family: 'Roboto Mono', monospace;
+      color: #e2be84;
+      font-weight: 700;
+      font-size: 0.76rem;
+      font-family: 'Courier Prime', 'Roboto Mono', monospace;
     }
 
     input[type="text"], input[type="number"], select, textarea {
@@ -347,6 +359,7 @@
     .checkbox-row {
       display: flex;
       align-items: center;
+      justify-content: flex-start;
       gap: 8px;
       font-size: 0.82rem;
       color: var(--text);
@@ -364,7 +377,7 @@
     button {
       font-family: inherit;
       border: none;
-      border-radius: 8px;
+      border-radius: 3px;
       padding: 8px 11px;
       font-weight: 700;
       cursor: pointer;
@@ -514,6 +527,341 @@
     .status.error { color: var(--danger); background: rgba(224, 122, 95, 0.1); }
     .status.success { color: var(--success); background: rgba(104, 182, 132, 0.12); }
     .status.info { color: var(--accent); }
+
+    .quality-warning {
+      display: none;
+      margin-top: 8px;
+      font-size: 0.76rem;
+      color: #f4c47a;
+      background: rgba(212, 163, 89, 0.14);
+      border: 1px solid rgba(212, 163, 89, 0.35);
+      border-radius: 7px;
+      padding: 5px 10px;
+      text-align: center;
+    }
+    .quality-warning.visible { display: block; }
+
+    .action-row {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 8px;
+      align-items: stretch;
+    }
+
+    .sticker-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 6px;
+    }
+
+    .sticker-btn {
+      background: var(--card);
+      color: var(--text);
+      border: 1px solid var(--border);
+      padding: 7px 8px;
+      font-size: 0.76rem;
+      border-radius: 7px;
+      text-align: right;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .sticker-btn:hover { background: var(--card-hover); border-color: rgba(212, 163, 89, 0.4); }
+    .sticker-btn.active-state {
+      border-color: var(--accent);
+      color: var(--accent);
+      background: var(--accent-soft);
+    }
+
+    .sticker-swatch {
+      width: 10px;
+      height: 10px;
+      border-radius: 3px;
+      flex-shrink: 0;
+      border: 1px solid rgba(255,255,255,0.22);
+    }
+
+    .quick-start-card {
+      background: #15120f;
+      border: 1px solid rgba(212, 163, 89, 0.28);
+      border-radius: 4px;
+      padding: 11px;
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+    }
+
+    .step-badge {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 19px;
+      height: 19px;
+      border-radius: 2px;
+      background: var(--accent);
+      color: #12100e;
+      font-size: 0.72rem;
+      font-weight: 800;
+      margin-left: 5px;
+      flex-shrink: 0;
+    }
+
+    .section-title {
+      font-family: 'Amiri', 'IBM Plex Sans Arabic', serif;
+      font-size: 0.96rem;
+      font-weight: 700;
+      color: #f5efe6;
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      white-space: nowrap;
+      letter-spacing: 0.2px;
+    }
+
+    .action-footer {
+      background: var(--panel);
+      padding-top: 10px;
+      margin-top: 2px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .step-done-pill {
+      margin-right: auto;
+      font-size: 0.72rem;
+      font-weight: 700;
+      color: var(--accent);
+      background: var(--accent-soft);
+      border: 1px solid rgba(212, 163, 89, 0.35);
+      padding: 2px 8px;
+      border-radius: 999px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      max-width: 155px;
+      flex-shrink: 0;
+      display: none;
+    }
+    .step-done-pill.visible { display: inline-block; }
+
+    .filter-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .filter-chip {
+      background: var(--card);
+      color: var(--muted);
+      border: 1px solid var(--border);
+      padding: 6px 10px;
+      font-size: 0.76rem;
+      border-radius: 3px;
+      font-weight: 700;
+    }
+    .filter-chip:hover { color: var(--text); background: var(--card-hover); }
+    .filter-chip.active {
+      background: var(--accent);
+      color: #12100e;
+      border-color: var(--accent);
+    }
+
+    /* Crop Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(10, 8, 6, 0.88);
+      backdrop-filter: blur(4px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 1000;
+      padding: 16px;
+    }
+    .modal-backdrop.open { display: flex; }
+
+    .modal-card {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 16px;
+      width: 100%;
+      max-width: 560px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.7);
+    }
+
+    .modal-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .modal-header h3 { font-size: 1rem; color: var(--accent); }
+
+    .crop-canvas-wrap {
+      background: #0b0a08;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      overflow: hidden;
+      max-height: 58vh;
+    }
+
+    #cropCanvas {
+      max-width: 100%;
+      max-height: 56vh;
+      width: auto;
+      height: auto;
+      cursor: crosshair;
+      touch-action: none;
+      background: #0b0a08;
+    }
+
+    .crop-tools {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+
+    footer.site-footer {
+      width: 100%;
+      max-width: 1160px;
+      margin-top: 34px;
+      padding: 22px 24px 16px;
+      background: linear-gradient(180deg, rgba(27, 24, 20, 0.92) 0%, #13110e 100%);
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .footer-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 18px;
+    }
+
+    .footer-brand {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      text-align: right;
+    }
+
+    .footer-brand-title {
+      font-family: 'Playfair Display', 'Amiri', serif;
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: var(--text);
+      letter-spacing: 0.7px;
+    }
+
+    .footer-brand-title span {
+      color: var(--accent);
+    }
+
+    .footer-brand-sub {
+      font-size: 0.78rem;
+      color: var(--muted);
+    }
+
+    .footer-connect {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      gap: 8px;
+    }
+
+    .footer-creator {
+      font-size: 0.76rem;
+      color: var(--muted);
+    }
+
+    .footer-creator strong {
+      color: var(--text);
+      font-weight: 700;
+    }
+
+    .social-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+    }
+
+    .social-icon-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 10px;
+      border-radius: 8px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      color: var(--muted);
+      text-decoration: none;
+      font-size: 0.74rem;
+      font-weight: 600;
+      transition: 0.2s;
+      cursor: pointer;
+    }
+
+    .social-icon-btn:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+      background: var(--accent-soft);
+      transform: translateY(-1px);
+    }
+
+    .social-icon-btn svg {
+      width: 14px;
+      height: 14px;
+      fill: currentColor;
+      flex-shrink: 0;
+    }
+
+    .footer-bottom {
+      border-top: 1px solid var(--border);
+      padding-top: 12px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      font-size: 0.74rem;
+      color: var(--muted);
+    }
+
+    .footer-legal-links {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-family: 'Courier Prime', 'Roboto Mono', monospace;
+      font-size: 0.74rem;
+    }
+
+    @media (max-width: 720px) {
+      .footer-top, .footer-bottom {
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+      }
+      .footer-brand, .footer-connect {
+        align-items: center;
+        text-align: center;
+      }
+      .social-links {
+        justify-content: center;
+      }
+    }
   </style>
 </head>
 <body>
@@ -533,121 +881,143 @@
       </div>
 
       <div class="canvas-toolbar">
-        <div class="mode-switch" title="اختر ما تريد تحريكه بالسحب على الصورة">
-          <button type="button" class="mode-btn active" id="modePhotoBtn">تحريك الصورة</button>
-          <button type="button" class="mode-btn" id="modeNameBtn">تحريك الاسم</button>
+        <div class="mode-switch" title="وضع السحب على القالب">
+          <button type="button" class="mode-btn active" id="modeAutoBtn">سحب ذكي</button>
+          <button type="button" class="mode-btn" id="modePhotoBtn">الصورة</button>
+          <button type="button" class="mode-btn" id="modeNameBtn">الاسم</button>
+          <button type="button" class="mode-btn" id="modeStickerBtn" style="display:none;">الاستيكر</button>
         </div>
 
+        <button type="button" class="btn-secondary btn-sm" id="openCropBtn" title="قص وتدوير الصورة">قص</button>
         <button type="button" class="btn-secondary btn-sm" id="zoomInBtn" title="تكبير">+</button>
         <button type="button" class="btn-secondary btn-sm" id="zoomOutBtn" title="تصغير">-</button>
-        <button type="button" class="btn-secondary btn-sm" id="flipBtn">عكس أفقياً</button>
+        <button type="button" class="btn-secondary btn-sm" id="flipBtn">عكس</button>
         <button type="button" class="btn-secondary btn-sm" id="centerBtn">توسيط</button>
         <button type="button" class="btn-secondary btn-sm" id="compareBtn">بدون فلاتر</button>
+        <button type="button" class="btn-secondary btn-sm" id="undoBtn" title="تراجع (Ctrl+Z)" disabled>↶</button>
+        <button type="button" class="btn-secondary btn-sm" id="redoBtn" title="إعادة (Ctrl+Y)" disabled>↷</button>
         <button type="button" class="btn-secondary btn-sm" id="resetBtn">إعادة ضبط</button>
       </div>
       <div class="hint" id="canvasHint">اسحب الصورة للتحريك • البكرة أو إصبعين للتكبير • نقر مزدوج للتوسيط</div>
+      <div class="quality-warning" id="qualityWarning"></div>
     </div>
 
     <!-- لوحة التحكم -->
     <div class="controls">
-      <div class="upload-row">
-        <label class="upload-btn" for="photoInput">رفع الصورة الشخصية (أو اسحبها هنا)</label>
-        <label class="btn-secondary" for="frameInput" title="استبدال القالب بصورة أخرى" style="display:flex;align-items:center;cursor:pointer;">قالب مخصص</label>
-        <input type="file" id="photoInput" accept="image/*" />
-        <input type="file" id="frameInput" accept="image/*" />
+      <!-- البدء السريع من خطوتين -->
+      <div class="quick-start-card">
+        <div class="section-title"><span class="step-badge">1</span> <span>اختر اسمك من الدفعة</span> <span class="step-done-pill" id="step1Status">تم الاختيار</span></div>
+        <input type="text" id="studentSearchInput" placeholder="ابحث باسمك بالعربي أو الإنجليزي أو رقمك (مثال: 001 أو Ahmed)..." />
+        <div class="grid-2" style="gap:6px;">
+          <label class="checkbox-row" style="font-size:0.75rem; color:var(--muted);">
+            <input type="checkbox" id="useEnglishNameChk" checked />
+            <span>كتابة الاسم بالإنجليزية</span>
+          </label>
+          <label class="checkbox-row" style="font-size:0.75rem; color:var(--muted);">
+            <input type="checkbox" id="shortNameChk" checked />
+            <span>أول اسمين فقط</span>
+          </label>
+        </div>
+        <div class="student-results" id="studentResults"></div>
+
+        <div class="divider"></div>
+        <div class="section-title"><span class="step-badge">2</span> ارفع صورتك الشخصية <span class="step-done-pill" id="step2Status">تم الرفع</span></div>
+        <div class="upload-row">
+          <label class="upload-btn" for="photoInput">اختيار صورة (أو اسحبها للمعاينة)</label>
+          <label class="btn-secondary" for="frameInput" title="استبدال القالب بصورة أخرى" style="display:flex;align-items:center;cursor:pointer;">قالب مخصص</label>
+          <input type="file" id="photoInput" accept="image/*" />
+          <input type="file" id="frameInput" accept="image/*" />
+        </div>
       </div>
 
       <!-- التبويبات -->
       <div class="tabs">
-        <button type="button" class="tab-btn active" data-tab="tab-photo">1. الصورة</button>
-        <button type="button" class="tab-btn" data-tab="tab-filters">2. الألوان</button>
-        <button type="button" class="tab-btn" data-tab="tab-name">3. الاسم</button>
-        <button type="button" class="tab-btn" data-tab="tab-batch">4. جماعي</button>
+        <button type="button" class="tab-btn active" data-tab="tab-photo">الصورة والألوان</button>
+        <button type="button" class="tab-btn" data-tab="tab-name">الاسم والخط</button>
+        <button type="button" class="tab-btn" data-tab="tab-stickers">الاستيكرات</button>
+        <button type="button" class="tab-btn" data-tab="tab-batch">جماعي</button>
       </div>
 
-      <!-- تبويب 1: الصورة -->
+      <!-- تبويب 1: الصورة والألوان -->
       <div class="tab-content active" id="tab-photo">
-        <div class="control-group">
-          <label>التكبير والتصغير (Zoom) <span id="zoomVal">100%</span></label>
-          <input type="range" id="zoomRange" min="0.15" max="3.5" step="0.01" value="1" />
+        <div class="grid-2">
+          <button type="button" class="btn-secondary" id="tabCropBtn">قص وتدوير الصورة</button>
+          <button type="button" class="btn-secondary" id="fitBtn">ملء الإطار تلقائياً</button>
+        </div>
+
+        <div class="grid-2">
+          <div class="control-group">
+            <label>التكبير <span id="zoomVal">100%</span></label>
+            <input type="range" id="zoomRange" min="0.15" max="3.5" step="0.01" value="1" />
+          </div>
+          <div class="control-group">
+            <label>تدوير <span id="rotateVal">0°</span></label>
+            <input type="range" id="rotateRange" min="-180" max="180" step="1" value="0" />
+          </div>
         </div>
 
         <div class="control-group">
-          <label>تدوير الصورة (Rotation) <span id="rotateVal">0°</span></label>
-          <input type="range" id="rotateRange" min="-180" max="180" step="1" value="0" />
-        </div>
-
-        <div class="control-group">
-          <label>شفافية الملمس الورقي (Paper Texture) <span id="texOpacityVal">25%</span></label>
+          <label>شفافية الملمس الورقي <span id="texOpacityVal">25%</span></label>
           <input type="range" id="texOpacityRange" min="0" max="100" step="5" value="25" />
         </div>
 
-        <button type="button" class="btn-secondary" id="fitBtn">ملء الإطار تلقائياً (Fit)</button>
-      </div>
-
-      <!-- تبويب 2: الألوان والإضاءة -->
-      <div class="tab-content" id="tab-filters">
-        <div class="control-group">
-          <label for="filterSelect">النمط اللوني الجاهز</label>
-          <select id="filterSelect">
-            <option value="vintage" selected>عتيق دافئ (Vintage Archive)</option>
-            <option value="warm_film">فيلم دافئ (Warm Film)</option>
-            <option value="archive_high">أرشيف تباين عالي (Editorial)</option>
-            <option value="bw">أبيض وأسود كلاسيكي (B&W)</option>
-            <option value="sepia">بني أرشيفي (Sepia Tone)</option>
-            <option value="soft">هادئ منخفض التشبع (Muted)</option>
-            <option value="none">بدون فلتر جاهز</option>
-          </select>
-        </div>
-
-        <div class="grid-2">
-          <div class="control-group">
-            <label>السطوع <span id="brightVal">100%</span></label>
-            <input type="range" id="brightRange" min="50" max="150" step="1" value="100" />
-          </div>
-          <div class="control-group">
-            <label>التباين <span id="contrastVal">100%</span></label>
-            <input type="range" id="contrastRange" min="50" max="160" step="1" value="100" />
-          </div>
-        </div>
-
-        <div class="grid-2">
-          <div class="control-group">
-            <label>تشبع الألوان <span id="satVal">100%</span></label>
-            <input type="range" id="satRange" min="0" max="160" step="1" value="100" />
-          </div>
-          <div class="control-group">
-            <label>دفء اللون <span id="warmthVal">0%</span></label>
-            <input type="range" id="warmthRange" min="0" max="60" step="1" value="0" />
-          </div>
-        </div>
+        <div class="divider"></div>
 
         <div class="control-group">
-          <label>تعتيم الحواف (Vignette) <span id="vignetteVal">0%</span></label>
-          <input type="range" id="vignetteRange" min="0" max="80" step="1" value="0" />
+          <div style="display:flex; justify-content:space-between; align-items:center;">
+            <label>النمط اللوني</label>
+            <button type="button" class="btn-secondary btn-sm" id="autoEnhanceBtn">تحسين تلقائي</button>
+          </div>
+          <input type="hidden" id="filterSelect" value="vintage" />
+          <div class="filter-chips" id="filterChips">
+            <button type="button" class="filter-chip active" data-filter="vintage">عتيق دافئ</button>
+            <button type="button" class="filter-chip" data-filter="warm_film">فيلم دافئ</button>
+            <button type="button" class="filter-chip" data-filter="archive_high">تباين عالي</button>
+            <button type="button" class="filter-chip" data-filter="bw">أبيض وأسود</button>
+            <button type="button" class="filter-chip" data-filter="sepia">سيبيا</button>
+            <button type="button" class="filter-chip" data-filter="soft">هادئ</button>
+            <button type="button" class="filter-chip" data-filter="none">أصلي</button>
+          </div>
         </div>
 
-        <button type="button" class="btn-secondary" id="resetFiltersBtn">إعادة ضبط الألوان</button>
+        <details>
+          <summary>ضبط الإضاءة والألوان يدوياً (اختياري)</summary>
+          <div class="inner">
+            <div class="grid-2">
+              <div class="control-group">
+                <label>السطوع <span id="brightVal">100%</span></label>
+                <input type="range" id="brightRange" min="50" max="150" step="1" value="100" />
+              </div>
+              <div class="control-group">
+                <label>التباين <span id="contrastVal">100%</span></label>
+                <input type="range" id="contrastRange" min="50" max="160" step="1" value="100" />
+              </div>
+            </div>
+
+            <div class="grid-2">
+              <div class="control-group">
+                <label>تشبع الألوان <span id="satVal">100%</span></label>
+                <input type="range" id="satRange" min="0" max="160" step="1" value="100" />
+              </div>
+              <div class="control-group">
+                <label>دفء اللون <span id="warmthVal">0%</span></label>
+                <input type="range" id="warmthRange" min="0" max="60" step="1" value="0" />
+              </div>
+            </div>
+
+            <div class="grid-2" style="align-items:end;">
+              <div class="control-group">
+                <label>تعتيم الحواف <span id="vignetteVal">0%</span></label>
+                <input type="range" id="vignetteRange" min="0" max="80" step="1" value="0" />
+              </div>
+              <button type="button" class="btn-secondary" id="resetFiltersBtn" style="height:36px;">إعادة ضبط الألوان</button>
+            </div>
+          </div>
+        </details>
       </div>
 
-      <!-- تبويب 3: الاسم والرقم التسلسلي -->
+      <!-- تبويب 2: الاسم والخط -->
       <div class="tab-content" id="tab-name">
-        <div class="student-search-box">
-          <label for="studentSearchInput">ابحث عن اسمك أو رقمك في الدفعة (75 طالب)</label>
-          <input type="text" id="studentSearchInput" placeholder="اكتب اسمك بالعربي أو الإنجليزي أو رقمك (مثال: 001 أو Ahmed)..." />
-          <div class="grid-2" style="gap:6px;">
-            <label class="checkbox-row" style="font-size:0.75rem; color:var(--muted);">
-              <input type="checkbox" id="useEnglishNameChk" checked />
-              <span>كتابة الاسم بالإنجليزية</span>
-            </label>
-            <label class="checkbox-row" style="font-size:0.75rem; color:var(--muted);">
-              <input type="checkbox" id="shortNameChk" checked />
-              <span>أول اسمين فقط</span>
-            </label>
-          </div>
-          <div class="student-results" id="studentResults"></div>
-        </div>
-
         <div class="grid-2">
           <div class="control-group">
             <label for="serialInput">الرقم التسلسلي</label>
@@ -664,7 +1034,7 @@
         </div>
 
         <div class="control-group">
-          <label for="nameInput">الاسم</label>
+          <label for="nameInput">الاسم الظاهر على البوستر</label>
           <input type="text" id="nameInput" placeholder="اكتب اسمك هنا..." maxlength="40" />
         </div>
 
@@ -690,26 +1060,9 @@
           </div>
         </div>
 
-        <div class="grid-2">
-          <div class="control-group">
-            <label>حجم الاسم <span id="fontSizeVal">100%</span></label>
-            <input type="range" id="fontSizeRange" min="60" max="150" step="2" value="100" />
-          </div>
-          <div class="control-group">
-            <label>ميلان الاسم <span id="nameRotVal">-1.5°</span></label>
-            <input type="range" id="nameRotRange" min="-10" max="10" step="0.5" value="-1.5" />
-          </div>
-        </div>
-
-        <div class="grid-2">
-          <div class="control-group">
-            <label>موضع الاسم أفقياً <span id="nameXVal">54%</span></label>
-            <input type="range" id="nameXRange" min="30" max="75" step="0.5" value="54" />
-          </div>
-          <div class="control-group">
-            <label>موضع الاسم عمودياً <span id="nameYVal">76.8%</span></label>
-            <input type="range" id="nameYRange" min="68" max="85" step="0.5" value="76.8" />
-          </div>
+        <div class="control-group">
+          <label>حجم الاسم <span id="fontSizeVal">100%</span></label>
+          <input type="range" id="fontSizeRange" min="60" max="150" step="2" value="100" />
         </div>
 
         <label class="checkbox-row">
@@ -717,37 +1070,118 @@
           <span>تأثير قصاصات الكولاج (حروف / كلمات متقطعة)</span>
         </label>
 
-        <label class="checkbox-row">
-          <input type="checkbox" id="patchSerialChk" checked />
-          <span>تغطية الرقم المدمج في القالب تلقائياً (لمنع التداخل)</span>
-        </label>
-
-        <!-- معايرة دقيقة لموضعي الرقم التسلسلي -->
+        <!-- إعدادات متقدمة لموضع الاسم والباركود -->
         <details>
-          <summary>ضبط دقيق لموضع الرقم التسلسلي (اختياري)</summary>
+          <summary>إعدادات متقدمة (موضع الاسم والرقم التسلسلي)</summary>
           <div class="inner">
+            <div class="control-group">
+              <label>ميلان الاسم <span id="nameRotVal">0.5°</span></label>
+              <input type="range" id="nameRotRange" min="-10" max="10" step="0.5" value="0.5" />
+            </div>
+            <div class="grid-2">
+              <div class="control-group">
+                <label>موضع الاسم أفقياً <span id="nameXVal">54.5%</span></label>
+                <input type="range" id="nameXRange" min="30" max="75" step="0.5" value="54.5" />
+              </div>
+              <div class="control-group">
+                <label>موضع الاسم عمودياً <span id="nameYVal">78%</span></label>
+                <input type="range" id="nameYRange" min="68" max="85" step="0.5" value="78" />
+              </div>
+            </div>
+            <label class="checkbox-row">
+              <input type="checkbox" id="patchSerialChk" />
+              <span>تغطية الرقم المدمج في القالب تلقائياً (لمنع التداخل)</span>
+            </label>
             <div class="grid-2">
               <div class="control-group">
                 <label>الباركود X <span id="barXVal">13.8%</span></label>
                 <input type="range" id="barXRange" min="5" max="25" step="0.2" value="13.8" />
               </div>
               <div class="control-group">
-                <label>الباركود Y <span id="barYVal">96.0%</span></label>
-                <input type="range" id="barYRange" min="90" max="99" step="0.2" value="96.0" />
+                <label>الباركود Y <span id="barYVal">97.2%</span></label>
+                <input type="range" id="barYRange" min="90" max="99" step="0.2" value="97.2" />
               </div>
             </div>
             <div class="grid-2">
               <div class="control-group">
-                <label>البطاقة الحمراء X <span id="tagXVal">92.0%</span></label>
-                <input type="range" id="tagXRange" min="82" max="98" step="0.2" value="92.0" />
+                <label>البطاقة الحمراء X <span id="tagXVal">92.2%</span></label>
+                <input type="range" id="tagXRange" min="82" max="98" step="0.2" value="92.2" />
               </div>
               <div class="control-group">
-                <label>البطاقة الحمراء Y <span id="tagYVal">97.2%</span></label>
-                <input type="range" id="tagYRange" min="90" max="99" step="0.2" value="97.2" />
+                <label>البطاقة الحمراء Y <span id="tagYVal">97.4%</span></label>
+                <input type="range" id="tagYRange" min="90" max="99" step="0.2" value="97.4" />
               </div>
             </div>
           </div>
         </details>
+      </div>
+
+      <!-- تبويب 3: الاستيكرات -->
+      <div class="tab-content" id="tab-stickers">
+        <div class="grid-2">
+          <div class="control-group">
+            <label for="stickerDefaultArFont">الخط العام للعربي</label>
+            <select id="stickerDefaultArFont">
+              <option value="Aref Ruqaa" selected>رقعة عربي (Aref Ruqaa)</option>
+              <option value="Cairo">عربي حديث (Cairo)</option>
+              <option value="Rakkas">أفيشات عربي (Rakkas)</option>
+              <option value="Amiri">أرشيفي كلاسيكي (Amiri)</option>
+            </select>
+          </div>
+          <div class="control-group">
+            <label for="stickerDefaultEnFont">الخط العام للإنجليزي</label>
+            <select id="stickerDefaultEnFont">
+              <option value="Playfair Display" selected>كلاسيكي (Playfair)</option>
+              <option value="Special Elite">آلة كاتبة (Special Elite)</option>
+              <option value="Caveat">يدوي (Caveat)</option>
+              <option value="Permanent Marker">توقيع جريء (Marker)</option>
+              <option value="Viner Hand ITC">Viner Hand ITC</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="sticker-grid" id="stickerGrid" style="max-height:200px; overflow-y:auto; padding:2px;"></div>
+
+        <div class="upload-row" style="grid-template-columns:1fr auto;">
+          <input type="text" id="customStickerInput" placeholder="أو اكتب استيكر مخصص..." maxlength="36" />
+          <button type="button" class="btn-secondary btn-sm" id="addCustomStickerBtn">إضافة</button>
+        </div>
+
+        <div class="batch-list" id="activeStickersList" style="max-height:110px;">
+          <div class="batch-empty" style="padding:6px;">لا توجد استيكرات مضافة حالياً</div>
+        </div>
+
+        <div class="control-group">
+          <label for="stickerFontSelect">تخصيص خط الاستيكر المحدد</label>
+          <select id="stickerFontSelect">
+            <option value="auto" selected>تلقائي (يتبع الخط العام)</option>
+            <option value="Aref Ruqaa">رقعة عربي (Aref Ruqaa)</option>
+            <option value="Cairo">عربي حديث (Cairo)</option>
+            <option value="Rakkas">أفيشات عربي (Rakkas)</option>
+            <option value="Amiri">أرشيفي كلاسيكي (Amiri)</option>
+            <option value="Playfair Display">كلاسيكي إنجليزي (Playfair)</option>
+            <option value="Special Elite">آلة كاتبة عتيقة (Special Elite)</option>
+            <option value="Caveat">يدوي إنجليزي (Caveat)</option>
+            <option value="Permanent Marker">توقيع جريء (Permanent Marker)</option>
+            <option value="Viner Hand ITC">Viner Hand ITC</option>
+          </select>
+        </div>
+
+        <div class="grid-2">
+          <div class="control-group">
+            <label>حجم الاستيكر <span id="stickerScaleVal">100%</span></label>
+            <input type="range" id="stickerScaleRange" min="45" max="170" step="5" value="100" />
+          </div>
+          <div class="control-group">
+            <label>ميلان الاستيكر <span id="stickerRotVal">-5°</span></label>
+            <input type="range" id="stickerRotRange" min="-45" max="45" step="1" value="-5" />
+          </div>
+        </div>
+
+        <div class="grid-2">
+          <button type="button" class="btn-secondary btn-sm" id="removeStickerBtn">حذف المحدد</button>
+          <button type="button" class="btn-secondary btn-sm" id="clearStickersBtn">مسح الكل</button>
+        </div>
       </div>
 
       <!-- تبويب 4: الوضع الجماعي -->
@@ -775,28 +1209,104 @@
         </div>
 
         <button type="button" class="btn-secondary" id="downloadNextBtn" style="border-color: var(--accent); color: var(--accent);">
-          تحميل الحالي والانتقال للتالي ⏭
+          تحميل الحالي والانتقال للتالي
         </button>
       </div>
 
-      <div class="divider"></div>
+      <!-- منطقة التحميل والمشاركة -->
+      <div class="action-footer">
+        <div class="control-group">
+          <label for="formatSelect">صيغة الملف عند التحميل</label>
+          <select id="formatSelect">
+            <option value="png" selected>PNG (أعلى جودة بدون ضغط)</option>
+            <option value="jpeg">JPG (حجم خفيف للرفع السريع)</option>
+          </select>
+        </div>
 
-      <!-- صيغة التحميل -->
-      <div class="control-group">
-        <label for="formatSelect">صيغة الملف عند التحميل</label>
-        <select id="formatSelect">
-          <option value="png" selected>PNG (أعلى جودة بدون ضغط)</option>
-          <option value="jpeg">JPG (حجم خفيف للرفع السريع)</option>
-        </select>
+        <div class="action-row">
+          <button type="button" class="btn-primary" id="downloadBtn">تحميل الصورة النهائية</button>
+          <button type="button" class="btn-secondary" id="shareBtn" title="مشاركة مباشرة على الموبايل أو واتساب" style="padding:0 14px;">مشاركة</button>
+        </div>
+        <button type="button" class="btn-secondary btn-sm" id="factoryResetBtn" style="width:100%; background:transparent; border-color:rgba(255,255,255,0.08); color:#7b7367; font-size:0.74rem;">إعادة الموقع للحالة الافتراضية (مسح كل التعديلات)</button>
+        <div class="status" id="statusMsg"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- التذييل وحقوق الطبع والنشر وحسابات التواصل -->
+  <footer class="site-footer">
+    <div class="footer-top">
+      <div class="footer-brand">
+        <div class="footer-brand-title"><span>BATCH 58</span> • THE GRADUATION ARCHIVE STUDIO</div>
+        <div class="footer-brand-sub">Electrical Power Engineering — Al-Azhar University • Class of 2027</div>
       </div>
 
-      <button type="button" class="btn-primary" id="downloadBtn">تحميل الصورة النهائية</button>
-      <div class="status" id="statusMsg"></div>
+      <div class="footer-connect">
+        <div class="footer-creator">Designed &amp; Engineered by <strong>Muhammad Ayman Shams</strong> <span dir="ltr" style="color:var(--accent);">(@moaysh8)</span></div>
+        <div class="social-links" dir="ltr">
+          <a class="social-icon-btn" href="https://www.facebook.com/moaysh8" target="_blank" rel="noopener noreferrer" title="Facebook: @moaysh8" aria-label="Facebook">
+            <svg viewBox="0 0 24 24"><path d="M14 13.5h2.5l1-4H14v-2c0-1.03 0-2 2-2h1.5V2.14c-.326-.043-1.557-.14-2.857-.14C11.928 2 10 3.657 10 6.7v2.8H7v4h3V22h4v-8.5z"/></svg>
+            <span>Facebook</span>
+          </a>
+          <button type="button" class="social-icon-btn" id="waCopyBtn" title="WhatsApp: @moaysh8 (اضغط للنسخ)" aria-label="WhatsApp">
+            <svg viewBox="0 0 24 24"><path d="M12.04 2c-5.46 0-9.91 4.45-9.91 9.91 0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.816 9.816 0 0 0 12.04 2zm5.82 14.13c-.24.68-1.41 1.3-1.95 1.38-.5.08-1.13.11-1.82-.11-.42-.13-.96-.31-1.65-.61-2.9-1.25-4.79-4.17-4.94-4.36-.14-.19-1.18-1.57-1.18-3 0-1.43.75-2.13 1.01-2.42.27-.29.58-.36.78-.36.19 0 .39 0 .56.01.18.01.42-.07.66.5.24.58.82 2 .89 2.15.07.15.12.32.02.51-.1.19-.15.32-.29.49-.15.17-.31.38-.44.51-.15.15-.3.31-.13.6.17.29.75 1.24 1.62 2.01 1.11.99 2.05 1.3 2.34 1.44.29.15.46.12.63-.07.17-.19.72-.84.91-1.13.19-.29.39-.24.65-.15.27.1 1.69.8 1.98.94.29.15.48.22.55.34.07.12.07.7-.17 1.38z"/></svg>
+            <span>WhatsApp</span>
+          </button>
+          <a class="social-icon-btn" href="https://www.instagram.com/moaysh8" target="_blank" rel="noopener noreferrer" title="Instagram: @moaysh8" aria-label="Instagram">
+            <svg viewBox="0 0 24 24"><path d="M7.8 2h8.4C19.4 2 22 4.6 22 7.8v8.4a5.8 5.8 0 0 1-5.8 5.8H7.8C4.6 22 2 19.4 2 16.2V7.8A5.8 5.8 0 0 1 7.8 2m-.2 2A3.6 3.6 0 0 0 4 7.6v8.8C4 18.39 5.61 20 7.6 20h8.8a3.6 3.6 0 0 0 3.6-3.6V7.6C20 5.61 18.39 4 16.4 4H7.6m9.65 1.5a1.25 1.25 0 0 1 1.25 1.25A1.25 1.25 0 0 1 17.25 8 1.25 1.25 0 0 1 16 6.75a1.25 1.25 0 0 1 1.25-1.25M12 7a5 5 0 0 1 5 5 5 5 0 0 1-5 5 5 5 0 0 1-5-5 5 5 0 0 1 5-5m0 2a3 3 0 0 0-3 3 3 3 0 0 0 3 3 3 3 0 0 0 3-3 3 3 0 0 0-3-3z"/></svg>
+            <span>Instagram</span>
+          </a>
+          <a class="social-icon-btn" href="https://x.com/moaysh8" target="_blank" rel="noopener noreferrer" title="X (Twitter): @moaysh8" aria-label="X / Twitter">
+            <svg viewBox="0 0 24 24"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
+            <span>X</span>
+          </a>
+          <a class="social-icon-btn" href="https://www.youtube.com/@moaysh8" target="_blank" rel="noopener noreferrer" title="YouTube: @moaysh8" aria-label="YouTube">
+            <svg viewBox="0 0 24 24"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg>
+            <span>YouTube</span>
+          </a>
+          <a class="social-icon-btn" href="https://www.linkedin.com/in/moaymanshams" target="_blank" rel="noopener noreferrer" title="LinkedIn: moaymanshams" aria-label="LinkedIn">
+            <svg viewBox="0 0 24 24"><path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z"/></svg>
+            <span>LinkedIn</span>
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <div dir="ltr">&copy; 2026–2027 Batch 58 Archive Studio. All rights reserved.</div>
+      <div class="footer-legal-links" dir="ltr">
+        <span>Mansoura, Dakahlia, Egypt</span>
+        <span>•</span>
+        <span>Processed Locally on Your Device</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- نافذة قص وتدوير الصورة -->
+  <div class="modal-backdrop" id="cropModal">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h3>قص وتدوير الصورة</h3>
+        <button type="button" class="btn-secondary btn-sm" id="closeCropBtn">إغلاق</button>
+      </div>
+      <div class="crop-tools">
+        <button type="button" class="btn-secondary btn-sm active-state" data-aspect="0.75">إطار البوستر (3:4)</button>
+        <button type="button" class="btn-secondary btn-sm" data-aspect="1">مربع (1:1)</button>
+        <button type="button" class="btn-secondary btn-sm" data-aspect="0">قص حر (Free)</button>
+        <button type="button" class="btn-secondary btn-sm" id="cropRotateBtn">تدوير 90° ↻</button>
+      </div>
+      <div class="crop-canvas-wrap">
+        <canvas id="cropCanvas"></canvas>
+      </div>
+      <div class="grid-2">
+        <button type="button" class="btn-secondary" id="cancelCropBtn">إلغاء</button>
+        <button type="button" class="btn-primary" id="applyCropBtn" style="padding:9px 12px;">تطبيق القص ✓</button>
+      </div>
     </div>
   </div>
 
   <script>
-    const STORAGE_KEY = 'batch58_studio_settings_v2';
+    const STORAGE_KEY = 'batch58_studio_settings_v5';
 
     const canvas = document.getElementById('editorCanvas');
     const ctx = canvas.getContext('2d');
@@ -857,11 +1367,24 @@
 
     const formatSelect = document.getElementById('formatSelect');
     const downloadBtn = document.getElementById('downloadBtn');
+    const shareBtn = document.getElementById('shareBtn');
     const statusMsg = document.getElementById('statusMsg');
+    const qualityWarning = document.getElementById('qualityWarning');
 
+    const modeAutoBtn = document.getElementById('modeAutoBtn');
     const modePhotoBtn = document.getElementById('modePhotoBtn');
     const modeNameBtn = document.getElementById('modeNameBtn');
+    const modeStickerBtn = document.getElementById('modeStickerBtn');
+    const step1Status = document.getElementById('step1Status');
+    const step2Status = document.getElementById('step2Status');
+    const undoBtn = document.getElementById('undoBtn');
+    const redoBtn = document.getElementById('redoBtn');
     const canvasHint = document.getElementById('canvasHint');
+
+    const stickerScaleRange = document.getElementById('stickerScaleRange');
+    const stickerRotRange = document.getElementById('stickerRotRange');
+    const stickerScaleVal = document.getElementById('stickerScaleVal');
+    const stickerRotVal = document.getElementById('stickerRotVal');
 
     let statusTimer = null;
     function showStatus(msg, type = 'info', duration = 3500) {
@@ -946,9 +1469,11 @@
     textureImg.onerror = () => { hasExternalTexture = false; };
     textureImg.src = 'texture.png';
 
+    let rawUserImg = null;
     let userImg = null;
     let isComparing = false;
-    let dragMode = 'photo'; // 'photo' | 'name'
+    let dragMode = 'auto'; // 'auto' | 'photo' | 'name' | 'sticker'
+    let activeDragTarget = 'photo';
 
     let imgState = {
       x: canvas.width / 2,
@@ -957,6 +1482,9 @@
       rotation: 0,
       flipX: 1
     };
+
+    let stickers = []; // [{ id, label, lines, style, x, y, scale, rot }]
+    let selectedStickerIdx = -1;
 
     const PHOTO_WINDOW = {
       xRatio: 0.045,
@@ -967,16 +1495,26 @@
 
     function setDragMode(mode) {
       dragMode = mode;
+      modeAutoBtn.classList.toggle('active', mode === 'auto');
       modePhotoBtn.classList.toggle('active', mode === 'photo');
       modeNameBtn.classList.toggle('active', mode === 'name');
-      canvas.classList.toggle('mode-name', mode === 'name');
-      canvasHint.textContent = mode === 'name'
-        ? 'اسحب على القالب لتحريك الاسم مباشرة • نقر مزدوج لإرجاع الاسم للمنتصف'
-        : 'اسحب الصورة للتحريك • البكرة أو إصبعين للتكبير • نقر مزدوج للتوسيط';
+      modeStickerBtn.classList.toggle('active', mode === 'sticker');
+      canvas.classList.toggle('mode-name', mode === 'name' || mode === 'sticker');
+      if (mode === 'name') {
+        canvasHint.textContent = 'اسحب لتحريك الاسم مباشرة • نقر مزدوج لإرجاع الاسم للمنتصف';
+      } else if (mode === 'sticker') {
+        canvasHint.textContent = 'اسحب لتحريك الاستيكر المحدد • أو استخدم الأسهم للتحريك الدقيق';
+      } else if (mode === 'photo') {
+        canvasHint.textContent = 'اسحب الصورة للتحريك • البكرة أو إصبعين للتكبير • نقر مزدوج للتوسيط';
+      } else {
+        canvasHint.textContent = 'سحب ذكي: المس الصورة أو الاسم أو الاستيكر مباشرة لتحريكه • البكرة للتكبير';
+      }
     }
 
+    modeAutoBtn.addEventListener('click', () => setDragMode('auto'));
     modePhotoBtn.addEventListener('click', () => setDragMode('photo'));
     modeNameBtn.addEventListener('click', () => setDragMode('name'));
+    modeStickerBtn.addEventListener('click', () => setDragMode('sticker'));
 
     function buildFilterString() {
       if (isComparing) return 'none';
@@ -1204,10 +1742,18 @@
         }
       } else {
         ctx.save();
-        ctx.fillStyle = '#8c8275';
-        ctx.font = `bold ${Math.round(W * 0.032)}px Cairo, sans-serif`;
+        ctx.strokeStyle = 'rgba(212, 163, 89, 0.35)';
+        ctx.lineWidth = Math.max(2, W * 0.003);
+        ctx.setLineDash([12, 10]);
+        ctx.strokeRect(winX + W * 0.06, winY + H * 0.06, winW - W * 0.12, winH - H * 0.12);
+        ctx.setLineDash([]);
+        ctx.fillStyle = '#d4a359';
+        ctx.font = `700 ${Math.round(W * 0.032)}px Cairo, sans-serif`;
         ctx.textAlign = 'center';
-        ctx.fillText('اضغط "رفع الصورة الشخصية" أو اسحب صورتك هنا', W / 2, H * 0.39);
+        ctx.fillText('اضغط "اختيار صورة" أو اسحب صورتك هنا', W / 2, H * 0.37);
+        ctx.fillStyle = '#8c8275';
+        ctx.font = `600 ${Math.round(W * 0.022)}px Cairo, sans-serif`;
+        ctx.fillText('وابحث عن اسمك بالأعلى لوضع رقمك التسلسلي تلقائياً', W / 2, H * 0.42);
         ctx.restore();
       }
 
@@ -1219,8 +1765,8 @@
       // 3. رسم الرقم التسلسلي في الموضعين السفليين (يُترك رقم القالب الأصلي إذا كان 001 ولم تتغير الإعدادات)
       const serialCode = getFormattedSerial();
       const shouldDrawSerial = !(patchSerialChk.checked && serialCode === '001' &&
-        barXRange.value === '13.8' && barYRange.value === '96.0' &&
-        tagXRange.value === '92.0' && tagYRange.value === '97.2');
+        barXRange.value === '13.8' && barYRange.value === '97.2' &&
+        tagXRange.value === '92.2' && tagYRange.value === '97.4');
 
       if (shouldDrawSerial) {
         const barX = W * (parseFloat(barXRange.value) / 100);
@@ -1237,6 +1783,7 @@
         const barFontSize = Math.round(W * 0.0215);
         ctx.font = `700 ${barFontSize}px 'Roboto Mono', monospace`;
         ctx.fillStyle = '#1b1815';
+        ctx.direction = 'ltr';
         ctx.textAlign = 'center';
         ctx.textBaseline = 'middle';
         ctx.fillText(`58 2027 ${serialCode}`, barX, barY);
@@ -1271,6 +1818,7 @@
       ctx.save();
       ctx.font = `${fontSpec.weight} ${finalFontSize}px ${fontSpec.family}`;
       ctx.fillStyle = rawName ? nameColor.value : 'rgba(26, 22, 18, 0.42)';
+      ctx.direction = isArabic ? 'rtl' : 'ltr';
       ctx.textAlign = 'center';
       ctx.textBaseline = 'middle';
 
@@ -1286,6 +1834,143 @@
         ctx.fillText(fullName, 0, 0, W * 0.74);
       }
       ctx.restore();
+
+      // 5. الاستيكرات والطوابع الأرشيفية الاختيارية
+      if (stickers.length > 0) {
+        drawAllStickers(W, H);
+      }
+
+      checkImageQuality();
+    }
+
+    function checkImageQuality() {
+      if (!userImg) {
+        qualityWarning.classList.remove('visible');
+        return;
+      }
+      const winW = canvas.width * PHOTO_WINDOW.wRatio;
+      const drawnW = userImg.width * imgState.scale;
+      if (userImg.width < 480 || userImg.height < 480) {
+        qualityWarning.textContent = `تنبيه: دقة الصورة الأصلية منخفضة (${userImg.width}×${userImg.height})، يُفضل صورة أوضح للطباعة.`;
+        qualityWarning.classList.add('visible');
+      } else if (imgState.scale > 2.2 || drawnW < winW * 0.85) {
+        qualityWarning.textContent = 'تنبيه: الصورة مكبّرة كثيراً أو لا تغطي كامل الإطار، تأكد من وضعها قبل التحميل.';
+        qualityWarning.classList.add('visible');
+      } else {
+        qualityWarning.classList.remove('visible');
+      }
+    }
+
+    function drawAllStickers(W, H) {
+      stickers.forEach((st) => {
+        const sx = W * st.x;
+        const sy = H * st.y;
+        const sc = (W / 960) * st.scale;
+        ctx.save();
+        ctx.translate(sx, sy);
+        ctx.rotate((st.rot * Math.PI) / 180);
+        ctx.scale(sc, sc);
+        ctx.globalAlpha = 0.96;
+
+        if (st.style === 'seal') {
+          ctx.strokeStyle = '#6f261e';
+          ctx.fillStyle = 'rgba(245, 236, 218, 0.92)';
+          ctx.lineWidth = 4;
+          ctx.beginPath();
+          ctx.arc(0, 0, 62, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.stroke();
+          ctx.lineWidth = 1.5;
+          ctx.beginPath();
+          ctx.arc(0, 0, 50, 0, Math.PI * 2);
+          ctx.stroke();
+          ctx.fillStyle = '#6f261e';
+          ctx.textAlign = 'center';
+          ctx.textBaseline = 'middle';
+          ctx.font = `700 15px 'Playfair Display', serif`;
+          ctx.fillText(st.lines[0] || '', 0, -12);
+          ctx.font = `700 13px 'Roboto Mono', monospace`;
+          ctx.fillText(st.lines[1] || '', 0, 12);
+        } else if (st.style === 'stamp') {
+          ctx.fillStyle = '#f4ead5';
+          ctx.strokeStyle = '#7b2920';
+          ctx.lineWidth = 3;
+          ctx.fillRect(-62, -46, 124, 92);
+          ctx.setLineDash([5, 4]);
+          ctx.strokeRect(-56, -40, 112, 80);
+          ctx.setLineDash([]);
+          ctx.fillStyle = '#7b2920';
+          ctx.textAlign = 'center';
+          ctx.textBaseline = 'middle';
+          ctx.font = `700 20px 'Playfair Display', serif`;
+          ctx.fillText(st.lines[0] || 'ISSUE', 0, -14);
+          ctx.font = `700 22px 'Playfair Display', serif`;
+          ctx.fillText(st.lines[1] || 'No. 58', 0, 14);
+        } else {
+          // Paper scrap style: cream, kraft, lined, crimson, dark
+          const lines = st.lines || [st.label];
+          const isAr = /[\u0600-\u06FF]/.test(lines.join(' '));
+          const chosenStFont = (!st.font || st.font === 'auto')
+            ? (isAr ? stickerDefaultArFont.value : stickerDefaultEnFont.value)
+            : st.font;
+          const stWeight = (chosenStFont === 'Rakkas' || chosenStFont === 'Special Elite' || chosenStFont === 'Permanent Marker' || chosenStFont === 'Viner Hand ITC') ? '400' : '700';
+          const fontSize = isAr ? (chosenStFont === 'Aref Ruqaa' ? 23 : 21) : (chosenStFont === 'Viner Hand ITC' ? 22 : 19);
+          const fontStr = `${stWeight} ${fontSize}px '${chosenStFont}', sans-serif`;
+          ctx.font = fontStr;
+          const maxLineW = Math.max(...lines.map(l => ctx.measureText(l).width), 70);
+          const lineH = fontSize * 1.32;
+          const boxW = maxLineW + 34;
+          const boxH = lines.length * lineH + 20;
+
+          const themes = {
+            cream:   { bg: '#f4ead5', fg: '#1b1815', border: 'rgba(85,68,48,0.28)' },
+            kraft:   { bg: '#e2c799', fg: '#1c1610', border: 'rgba(70,50,28,0.3)' },
+            lined:   { bg: '#f7f1e3', fg: '#1e1915', border: 'rgba(70,60,50,0.25)' },
+            crimson: { bg: '#8e2b22', fg: '#f6efe4', border: 'rgba(246,239,228,0.35)' },
+            dark:    { bg: '#1b1815', fg: '#f4ead5', border: 'rgba(212,163,89,0.5)' }
+          };
+          const th = themes[st.style] || themes.cream;
+
+          ctx.shadowColor = 'rgba(0, 0, 0, 0.28)';
+          ctx.shadowBlur = 8;
+          ctx.shadowOffsetX = 2;
+          ctx.shadowOffsetY = 3;
+          ctx.fillStyle = th.bg;
+          ctx.fillRect(-boxW / 2, -boxH / 2, boxW, boxH);
+
+          ctx.shadowColor = 'transparent';
+          ctx.strokeStyle = th.border;
+          ctx.lineWidth = 1.5;
+          ctx.strokeRect(-boxW / 2, -boxH / 2, boxW, boxH);
+
+          // Notebook lines for 'lined' style
+          if (st.style === 'lined') {
+            ctx.strokeStyle = 'rgba(120, 145, 175, 0.28)';
+            ctx.lineWidth = 1;
+            for (let ly = -boxH / 2 + 12; ly < boxH / 2 - 4; ly += 12) {
+              ctx.beginPath();
+              ctx.moveTo(-boxW / 2 + 4, ly);
+              ctx.lineTo(boxW / 2 - 4, ly);
+              ctx.stroke();
+            }
+          }
+
+          // Translucent tape on top for paper scraps
+          if (st.style !== 'crimson' && st.style !== 'dark') {
+            ctx.fillStyle = 'rgba(222, 206, 176, 0.72)';
+            ctx.fillRect(-16, -boxH / 2 - 8, 32, 13);
+          }
+
+          ctx.fillStyle = th.fg;
+          ctx.textAlign = 'center';
+          ctx.textBaseline = 'middle';
+          const startY = -((lines.length - 1) * lineH) / 2;
+          lines.forEach((ln, i) => {
+            ctx.fillText(ln, 0, startY + i * lineH + (isAr ? 1 : 0));
+          });
+        }
+        ctx.restore();
+      });
     }
 
     function loadUserImageFile(file) {
@@ -1297,8 +1982,11 @@
       reader.onload = (ev) => {
         const img = new Image();
         img.onload = () => {
+          rawUserImg = img;
           userImg = img;
           fitImageToWindow();
+          updateStepStatus();
+          pushHistory();
           render();
           showStatus('تم تحميل الصورة بنجاح ✓', 'success', 2200);
         };
@@ -1404,6 +2092,8 @@
           barY: barYRange.value,
           tagX: tagXRange.value,
           tagY: tagYRange.value,
+          stickerArFont: stickerDefaultArFont.value,
+          stickerEnFont: stickerDefaultEnFont.value,
           format: formatSelect.value
         };
         localStorage.setItem(STORAGE_KEY, JSON.stringify(data));
@@ -1437,6 +2127,8 @@
         if (d.barY !== undefined) barYRange.value = d.barY;
         if (d.tagX !== undefined) tagXRange.value = d.tagX;
         if (d.tagY !== undefined) tagYRange.value = d.tagY;
+        if (d.stickerArFont !== undefined) stickerDefaultArFont.value = d.stickerArFont;
+        if (d.stickerEnFont !== undefined) stickerDefaultEnFont.value = d.stickerEnFont;
         if (d.format !== undefined) formatSelect.value = d.format;
       } catch (_) {}
     }
@@ -1450,10 +2142,34 @@
       tagYRange, formatSelect
     ];
 
+    function updateStepStatus() {
+      const hasName = nameInput.value.trim().length > 0;
+      step1Status.textContent = hasName ? `${getFormattedSerial()} — ${nameInput.value.trim()}` : '';
+      step1Status.classList.toggle('visible', hasName);
+      step2Status.classList.toggle('visible', !!userImg);
+    }
+
+    function syncFilterChips() {
+      document.querySelectorAll('#filterChips .filter-chip').forEach(btn => {
+        btn.classList.toggle('active', btn.dataset.filter === filterSelect.value);
+      });
+    }
+
+    document.querySelectorAll('#filterChips .filter-chip').forEach(btn => {
+      btn.addEventListener('click', () => {
+        filterSelect.value = btn.dataset.filter;
+        syncFilterChips();
+        saveSettings();
+        pushHistory();
+        render();
+      });
+    });
+
     persistInputs.forEach(el => {
       const evt = (el.tagName === 'SELECT' || el.type === 'checkbox' || el.type === 'color') ? 'change' : 'input';
       el.addEventListener(evt, () => {
         syncLabels();
+        updateStepStatus();
         saveSettings();
         render();
       });
@@ -1491,8 +2207,8 @@
 
     document.getElementById('centerBtn').addEventListener('click', () => {
       if (dragMode === 'name') {
-        nameXRange.value = 54;
-        nameYRange.value = 76.8;
+        nameXRange.value = 54.5;
+        nameYRange.value = 78;
         syncLabels();
         saveSettings();
       } else {
@@ -1509,6 +2225,7 @@
       satRange.value = 100;
       warmthRange.value = 0;
       vignetteRange.value = 0;
+      syncFilterChips();
       syncLabels();
       saveSettings();
       render();
@@ -1519,17 +2236,25 @@
       document.getElementById('resetFiltersBtn').click();
       texOpacityRange.value = 25;
       fontSizeRange.value = 100;
-      nameXRange.value = 54;
-      nameYRange.value = 76.8;
-      nameRotRange.value = -1.5;
+      nameXRange.value = 54.5;
+      nameYRange.value = 78;
+      nameRotRange.value = 0.5;
       barXRange.value = 13.8;
-      barYRange.value = 96.0;
-      tagXRange.value = 92.0;
-      tagYRange.value = 97.2;
+      barYRange.value = 97.2;
+      tagXRange.value = 92.2;
+      tagYRange.value = 97.4;
+      stickerDefaultArFont.value = 'Aref Ruqaa';
+      stickerDefaultEnFont.value = 'Playfair Display';
       collageChk.checked = false;
-      patchSerialChk.checked = true;
+      patchSerialChk.checked = false;
+      stickers = [];
+      selectedStickerIdx = -1;
+      modeStickerBtn.style.display = 'none';
+      if (typeof renderActiveStickersList === 'function') renderActiveStickersList();
+      if (dragMode === 'sticker') setDragMode('photo');
       syncLabels();
       saveSettings();
+      pushHistory();
       render();
       showStatus('تمت إعادة ضبط الإعدادات ✓', 'info', 2000);
     });
@@ -1558,12 +2283,17 @@
     }
 
     function applyDragDelta(dx, dy) {
-      if (dragMode === 'name') {
+      const target = dragMode === 'auto' ? activeDragTarget : dragMode;
+      if (target === 'name') {
         const newX = Math.min(75, Math.max(30, parseFloat(nameXRange.value) + (dx / canvas.width) * 100));
         const newY = Math.min(85, Math.max(68, parseFloat(nameYRange.value) + (dy / canvas.height) * 100));
         nameXRange.value = newX.toFixed(1);
         nameYRange.value = newY.toFixed(1);
         syncLabels();
+      } else if (target === 'sticker' && selectedStickerIdx >= 0 && stickers[selectedStickerIdx]) {
+        const st = stickers[selectedStickerIdx];
+        st.x = Math.min(0.95, Math.max(0.05, st.x + dx / canvas.width));
+        st.y = Math.min(0.95, Math.max(0.05, st.y + dy / canvas.height));
       } else if (userImg) {
         imgState.x += dx;
         imgState.y += dy;
@@ -1571,14 +2301,60 @@
       render();
     }
 
+    function resolveDragTarget(cx, cy) {
+      if (dragMode !== 'auto') {
+        if (dragMode === 'sticker') selectNearestStickerAt(cx, cy);
+        return dragMode;
+      }
+      // 1. Check if pointer is near any sticker
+      if (stickers.length > 0) {
+        let bestIdx = -1;
+        let bestDist = Infinity;
+        stickers.forEach((st, idx) => {
+          const d = Math.hypot(cx - st.x * canvas.width, cy - st.y * canvas.height);
+          if (d < 85 && d <= bestDist) {
+            bestDist = d;
+            bestIdx = idx;
+          }
+        });
+        if (bestIdx >= 0) {
+          selectSticker(bestIdx);
+          return 'sticker';
+        }
+      }
+      // 2. Check if pointer is on the yellow name ribbon
+      if (cy >= canvas.height * 0.70 && cy <= canvas.height * 0.84) {
+        return 'name';
+      }
+      // 3. Default to photo
+      return 'photo';
+    }
+
+    function selectNearestStickerAt(cx, cy) {
+      if (stickers.length === 0) return;
+      let bestIdx = selectedStickerIdx;
+      let bestDist = Infinity;
+      stickers.forEach((st, idx) => {
+        const d = Math.hypot(cx - st.x * canvas.width, cy - st.y * canvas.height);
+        if (d < 120 && d <= bestDist) {
+          bestDist = d;
+          bestIdx = idx;
+        }
+      });
+      if (bestIdx !== selectedStickerIdx) {
+        selectSticker(bestIdx);
+      }
+    }
+
     canvas.addEventListener('dblclick', () => {
       document.getElementById('centerBtn').click();
     });
 
     canvas.addEventListener('mousedown', (e) => {
-      if (dragMode === 'photo' && !userImg) return;
-      isDragging = true;
       lastPos = getCanvasCoords(e.clientX, e.clientY);
+      activeDragTarget = resolveDragTarget(lastPos.x, lastPos.y);
+      if (activeDragTarget === 'photo' && !userImg) return;
+      isDragging = true;
     });
 
     window.addEventListener('mousemove', (e) => {
@@ -1589,16 +2365,20 @@
     });
 
     window.addEventListener('mouseup', () => {
-      if (isDragging && dragMode === 'name') saveSettings();
+      if (isDragging) {
+        if (activeDragTarget === 'name' || dragMode === 'name') saveSettings();
+        pushHistory();
+      }
       isDragging = false;
     });
 
     canvas.addEventListener('touchstart', (e) => {
-      if (dragMode === 'photo' && !userImg) return;
       if (e.touches.length === 1) {
-        isDragging = true;
         lastPos = getCanvasCoords(e.touches[0].clientX, e.touches[0].clientY);
-      } else if (e.touches.length === 2 && dragMode === 'photo' && userImg) {
+        activeDragTarget = resolveDragTarget(lastPos.x, lastPos.y);
+        if (activeDragTarget === 'photo' && !userImg) return;
+        isDragging = true;
+      } else if (e.touches.length === 2 && userImg) {
         isDragging = false;
         const dx = e.touches[0].clientX - e.touches[1].clientX;
         const dy = e.touches[0].clientY - e.touches[1].clientY;
@@ -1608,13 +2388,13 @@
     }, { passive: true });
 
     canvas.addEventListener('touchmove', (e) => {
-      if (dragMode === 'photo' && !userImg) return;
-      e.preventDefault();
       if (e.touches.length === 1 && isDragging) {
+        e.preventDefault();
         const pos = getCanvasCoords(e.touches[0].clientX, e.touches[0].clientY);
         applyDragDelta(pos.x - lastPos.x, pos.y - lastPos.y);
         lastPos = pos;
-      } else if (e.touches.length === 2 && initialPinchDist && dragMode === 'photo') {
+      } else if (e.touches.length === 2 && initialPinchDist && userImg) {
+        e.preventDefault();
         const dx = e.touches[0].clientX - e.touches[1].clientX;
         const dy = e.touches[0].clientY - e.touches[1].clientY;
         const dist = Math.hypot(dx, dy);
@@ -1627,13 +2407,16 @@
     }, { passive: false });
 
     canvas.addEventListener('touchend', () => {
-      if (isDragging && dragMode === 'name') saveSettings();
+      if (isDragging) {
+        if (activeDragTarget === 'name' || dragMode === 'name') saveSettings();
+        pushHistory();
+      }
       isDragging = false;
       initialPinchDist = null;
     });
 
     canvas.addEventListener('wheel', (e) => {
-      if (!userImg || dragMode !== 'photo') return;
+      if (!userImg || (dragMode !== 'photo' && dragMode !== 'auto')) return;
       e.preventDefault();
       adjustZoom(e.deltaY < 0 ? 0.04 : -0.04);
     }, { passive: false });
@@ -1669,6 +2452,7 @@
       const item = batchQueue[idx];
       nameInput.value = item.name;
       serialInput.value = item.serial;
+      updateStepStatus();
       saveSettings();
       renderBatchList();
       render();
@@ -1735,7 +2519,7 @@
           selectBatchItem(batchIndex + 1);
         } else {
           renderBatchList();
-          showStatus('تم الانتهاء من جميع الأسماء في القائمة! 🎉', 'success', 4000);
+          showStatus('تم الانتهاء من جميع الأسماء في القائمة!', 'success', 4000);
         }
       } else {
         // Auto-increment serial even without a list
@@ -1750,81 +2534,81 @@
 
     // Official Batch 58 Student Directory (001 - 075)
     const BATCH_STUDENTS = [
-      { serial: '001', name: 'احمد باسم عبد المنعم محمد الخولى', enShort: 'Ahmed Basem', en: 'Ahmed Basem Abdelmoneim Mohamed El-Kholy' },
-      { serial: '002', name: 'احمد سعيد طه احمد', enShort: 'Ahmed Saeed', en: 'Ahmed Saeed Taha Ahmed' },
-      { serial: '003', name: 'احمد سلامه محمد السيد ابو بكر', enShort: 'Ahmed Salama', en: 'Ahmed Salama Mohamed El-Sayed Abou Bakr' },
-      { serial: '004', name: 'احمد عادل محمد محمد سليم', enShort: 'Ahmed Adel', en: 'Ahmed Adel Mohamed Mohamed Selim' },
-      { serial: '005', name: 'احمد عبد العاطى احمد عبد الباقي', enShort: 'Ahmed Abdelaty', en: 'Ahmed Abdelaty Ahmed Abdelbaki' },
-      { serial: '006', name: 'احمد عرفه محمد عادل محمد', enShort: 'Ahmed Arafa', en: 'Ahmed Arafa Mohamed Adel Mohamed' },
-      { serial: '007', name: 'احمد على احمد يوسف احمد', enShort: 'Ahmed Ali', en: 'Ahmed Ali Ahmed Youssef Ahmed' },
-      { serial: '008', name: 'احمد فتوح محمد احمد احمد', enShort: 'Ahmed Fotouh', en: 'Ahmed Fotouh Mohamed Ahmed Ahmed' },
-      { serial: '009', name: 'اسامه رضا ابراهيم السيد احمد', enShort: 'Osama Reda', en: 'Osama Reda Ibrahim El-Sayed Ahmed' },
-      { serial: '010', name: 'اسامه صلاح الدين حافظ العبد', enShort: 'Osama Salah', en: 'Osama Salah El-Din Hafez El-Abd' },
-      { serial: '011', name: 'اسلام اشرف مرغنى عبدالله', enShort: 'Islam Ashraf', en: 'Islam Ashraf Morghany Abdallah' },
-      { serial: '012', name: 'السيد احمد السيد بدر', enShort: 'El-Sayed Ahmed', en: 'El-Sayed Ahmed El-Sayed Badr' },
-      { serial: '013', name: 'حسن عصام حسن السباعى محمد ابو طالب', enShort: 'Hassan Essam', en: 'Hassan Essam Hassan El-Sebaey Mohamed Abou Taleb' },
-      { serial: '014', name: 'خالد احمد الزكى محمد', enShort: 'Khaled Ahmed', en: 'Khaled Ahmed El-Zaky Mohamed' },
-      { serial: '015', name: 'خالد محمد يحيى عبد الهادى', enShort: 'Khaled Mohamed', en: 'Khaled Mohamed Yehia Abdelhady' },
-      { serial: '016', name: 'خالد محمود احمد على عمر', enShort: 'Khaled Mahmoud', en: 'Khaled Mahmoud Ahmed Ali Omar' },
-      { serial: '017', name: 'خالد نسيم محيى ابراهيم الهوارى', enShort: 'Khaled Nasim', en: 'Khaled Nasim Mohie Ibrahim El-Hawary' },
-      { serial: '018', name: 'راضى عادل سعيد محمد عقل', enShort: 'Rady Adel', en: 'Rady Adel Saeed Mohamed Akl' },
-      { serial: '019', name: 'زياد عبد الجواد احمد محمد', enShort: 'Ziad Abdelgawad', en: 'Ziad Abdelgawad Ahmed Mohamed' },
-      { serial: '020', name: 'سعد ابراهيم فرحات ابراهيم عيسى', enShort: 'Saad Ibrahim', en: 'Saad Ibrahim Farahat Ibrahim Eissa' },
-      { serial: '021', name: 'عبد الرحمن ايمن السيد احمد', enShort: 'Abdelrahman Ayman', en: 'Abdelrahman Ayman El-Sayed Ahmed' },
-      { serial: '022', name: 'عبد الرحمن عمر الديسطى عمر عبد الله', enShort: 'Abdelrahman Omar', en: 'Abdelrahman Omar El-Diesty Omar Abdallah' },
+      { serial: '001', name: 'أحمد باسم عبد المنعم محمد الخولي', enShort: 'Ahmed Basem', en: 'Ahmed Basem Abdelmoneim Mohamed El-Kholy' },
+      { serial: '002', name: 'أحمد سعيد طه أحمد', enShort: 'Ahmed Saeed', en: 'Ahmed Saeed Taha Ahmed' },
+      { serial: '003', name: 'أحمد سلامة محمد السيد أبو بكر', enShort: 'Ahmed Salama', en: 'Ahmed Salama Mohamed El-Sayed Abou Bakr' },
+      { serial: '004', name: 'أحمد عادل محمد محمد سليم', enShort: 'Ahmed Adel', en: 'Ahmed Adel Mohamed Mohamed Selim' },
+      { serial: '005', name: 'أحمد عبد العاطي أحمد عبد الباقي', enShort: 'Ahmed Abdelaty', en: 'Ahmed Abdelaty Ahmed Abdelbaki' },
+      { serial: '006', name: 'أحمد عرفة محمد عادل محمد', enShort: 'Ahmed Arafa', en: 'Ahmed Arafa Mohamed Adel Mohamed' },
+      { serial: '007', name: 'أحمد علي أحمد يوسف أحمد', enShort: 'Ahmed Ali', en: 'Ahmed Ali Ahmed Youssef Ahmed' },
+      { serial: '008', name: 'أحمد فتوح محمد أحمد أحمد', enShort: 'Ahmed Fotouh', en: 'Ahmed Fotouh Mohamed Ahmed Ahmed' },
+      { serial: '009', name: 'أسامة رضا إبراهيم السيد أحمد', enShort: 'Osama Reda', en: 'Osama Reda Ibrahim El-Sayed Ahmed' },
+      { serial: '010', name: 'أسامة صلاح الدين حافظ العبد', enShort: 'Osama Salah', en: 'Osama Salah El-Din Hafez El-Abd' },
+      { serial: '011', name: 'إسلام أشرف مرغني عبد الله', enShort: 'Islam Ashraf', en: 'Islam Ashraf Morghany Abdallah' },
+      { serial: '012', name: 'السيد أحمد السيد بدر', enShort: 'El-Sayed Ahmed', en: 'El-Sayed Ahmed El-Sayed Badr' },
+      { serial: '013', name: 'حسن عصام حسن السباعي محمد أبو طالب', enShort: 'Hassan Essam', en: 'Hassan Essam Hassan El-Sebaey Mohamed Abou Taleb' },
+      { serial: '014', name: 'خالد أحمد الزكي محمد', enShort: 'Khaled Ahmed', en: 'Khaled Ahmed El-Zaky Mohamed' },
+      { serial: '015', name: 'خالد محمد يحيى عبد الهادي', enShort: 'Khaled Mohamed', en: 'Khaled Mohamed Yehia Abdelhady' },
+      { serial: '016', name: 'خالد محمود أحمد علي عمر', enShort: 'Khaled Mahmoud', en: 'Khaled Mahmoud Ahmed Ali Omar' },
+      { serial: '017', name: 'خالد نسيم محيي إبراهيم الهواري', enShort: 'Khaled Nasim', en: 'Khaled Nasim Mohie Ibrahim El-Hawary' },
+      { serial: '018', name: 'راضي عادل سعيد محمد عقل', enShort: 'Rady Adel', en: 'Rady Adel Saeed Mohamed Akl' },
+      { serial: '019', name: 'زياد عبد الجواد أحمد محمد', enShort: 'Ziad Abdelgawad', en: 'Ziad Abdelgawad Ahmed Mohamed' },
+      { serial: '020', name: 'سعد إبراهيم فرحات إبراهيم عيسى', enShort: 'Saad Ibrahim', en: 'Saad Ibrahim Farahat Ibrahim Eissa' },
+      { serial: '021', name: 'عبد الرحمن أيمن السيد أحمد', enShort: 'Abdelrahman Ayman', en: 'Abdelrahman Ayman El-Sayed Ahmed' },
+      { serial: '022', name: 'عبد الرحمن عمر الديسطي عمر عبد الله', enShort: 'Abdelrahman Omar', en: 'Abdelrahman Omar El-Diesty Omar Abdallah' },
       { serial: '023', name: 'عبد الرحمن محسن عبد الوهاب عبد الرحمن', enShort: 'Abdelrahman Mohsen', en: 'Abdelrahman Mohsen Abdelwahab Abdelrahman' },
-      { serial: '024', name: 'عبد الرحمن مصطفى السيد محمود الدموهى', enShort: 'Abdelrahman Mostafa', en: 'Abdelrahman Mostafa El-Sayed Mahmoud El-Damouhy' },
-      { serial: '025', name: 'عبد القوى عبد الرحمن يوسف عبد الرحمن', enShort: 'Abdelkawy Abdelrahman', en: 'Abdelkawy Abdelrahman Youssef Abdelrahman' },
-      { serial: '026', name: 'عبد الله علاء الدين محمود سنوسى عبد الرحمن', enShort: 'Abdallah Alaa', en: 'Abdallah Alaa El-Din Mahmoud Senousy Abdelrahman' },
-      { serial: '027', name: 'على حسن محمد سالم عطوه', enShort: 'Ali Hassan', en: 'Ali Hassan Mohamed Salem Atwa' },
-      { serial: '028', name: 'على عبد العزيز محمد رجب', enShort: 'Ali Abdelaziz', en: 'Ali Abdelaziz Mohamed Ragab' },
-      { serial: '029', name: 'على ماجد على على محمود زهران', enShort: 'Ali Maged', en: 'Ali Maged Ali Ali Mahmoud Zahran' },
+      { serial: '024', name: 'عبد الرحمن مصطفى السيد محمود الدموهي', enShort: 'Abdelrahman Mostafa', en: 'Abdelrahman Mostafa El-Sayed Mahmoud El-Damouhy' },
+      { serial: '025', name: 'عبد القوي عبد الرحمن يوسف عبد الرحمن', enShort: 'Abdelkawy Abdelrahman', en: 'Abdelkawy Abdelrahman Youssef Abdelrahman' },
+      { serial: '026', name: 'عبد الله علاء الدين محمود سنوسي عبد الرحمن', enShort: 'Abdallah Alaa', en: 'Abdallah Alaa El-Din Mahmoud Senousy Abdelrahman' },
+      { serial: '027', name: 'علي حسن محمد سالم عطوة', enShort: 'Ali Hassan', en: 'Ali Hassan Mohamed Salem Atwa' },
+      { serial: '028', name: 'علي عبد العزيز محمد رجب', enShort: 'Ali Abdelaziz', en: 'Ali Abdelaziz Mohamed Ragab' },
+      { serial: '029', name: 'علي ماجد علي علي محمود زهران', enShort: 'Ali Maged', en: 'Ali Maged Ali Ali Mahmoud Zahran' },
       { serial: '030', name: 'عمر السعيد محمد محمد عمر', enShort: 'Omar El-Saeed', en: 'Omar El-Saeed Mohamed Mohamed Omar' },
-      { serial: '031', name: 'عمر عادل امين مصطفى سويلم', enShort: 'Omar Adel', en: 'Omar Adel Amin Mostafa Sweilam' },
-      { serial: '032', name: 'عمر عزت الشحات عبد المعطى سيد احمد', enShort: 'Omar Ezzat', en: 'Omar Ezzat El-Shahat Abdelmoaty Sayed Ahmed' },
-      { serial: '033', name: 'عمر نسيم عبد المولى ابراهيم الدخاخنى', enShort: 'Omar Nasim', en: 'Omar Nasim Abdelmawla Ibrahim El-Dakhakhny' },
-      { serial: '034', name: 'عمرو رزق عيد عيد البصراطى', enShort: 'Amr Rezk', en: 'Amr Rezk Eid Eid El-Bosraty' },
-      { serial: '035', name: 'عمرو ماضي احمد محمد ماضي', enShort: 'Amr Mady', en: 'Amr Mady Ahmed Mohamed Mady' },
-      { serial: '036', name: 'مازن ايمن محمد العربى عبد الحليم الفحل', enShort: 'Mazen Ayman', en: 'Mazen Ayman Mohamed El-Araby Abdelhalim El-Fahl' },
-      { serial: '037', name: 'مالك محمد عطيه العراقى', enShort: 'Malek Mohamed', en: 'Malek Mohamed Atia El-Eraky' },
-      { serial: '038', name: 'محمد احمد السيد عبد الفتاح رزق', enShort: 'Mohamed Ahmed', en: 'Mohamed Ahmed El-Sayed Abdelfattah Rezk' },
-      { serial: '039', name: 'محمد احمد محمود حسين نجا', enShort: 'Mohamed Ahmed', en: 'Mohamed Ahmed Mahmoud Hussein Naga' },
-      { serial: '040', name: 'محمد اسماعيل خضر اسماعيل عطيه', enShort: 'Mohamed Ismail', en: 'Mohamed Ismail Khedr Ismail Atia' },
-      { serial: '041', name: 'محمد اسماعيل عبد الحليم احمد', enShort: 'Mohamed Ismail', en: 'Mohamed Ismail Abdelhalim Ahmed' },
-      { serial: '042', name: 'محمد اسماعيل محمد ابراهيم محمد عوض', enShort: 'Mohamed Ismail', en: 'Mohamed Ismail Mohamed Ibrahim Mohamed Awad' },
-      { serial: '043', name: 'محمد اشرف سيد حسن سيد', enShort: 'Mohamed Ashraf', en: 'Mohamed Ashraf Sayed Hassan Sayed' },
-      { serial: '044', name: 'محمد امجد محب سعفان', enShort: 'Mohamed Amgad', en: 'Mohamed Amgad Moheb Saafan' },
-      { serial: '045', name: 'محمد ايمن شمس الدين محمد شمس الدين', enShort: 'Muhammad Ayman Shams el-Deen', en: 'Muhammad Ayman Shams el-Deen Muhammad Shams el-Deen' },
-      { serial: '046', name: 'محمد ايمن محمد عبد الوهاب', enShort: 'Mohamed Ayman', en: 'Mohamed Ayman Mohamed Abdelwahab' },
+      { serial: '031', name: 'عمر عادل أمين مصطفى سويلم', enShort: 'Omar Adel', en: 'Omar Adel Amin Mostafa Sweilam' },
+      { serial: '032', name: 'عمر عزت الشحات عبد المعطي سيد أحمد', enShort: 'Omar Ezzat', en: 'Omar Ezzat El-Shahat Abdelmoaty Sayed Ahmed' },
+      { serial: '033', name: 'عمر نسيم عبد المولى إبراهيم الدخاخني', enShort: 'Omar Nasim', en: 'Omar Nasim Abdelmawla Ibrahim El-Dakhakhny' },
+      { serial: '034', name: 'عمرو رزق عيد عيد البصراطي', enShort: 'Amr Rezk', en: 'Amr Rezk Eid Eid El-Bosraty' },
+      { serial: '035', name: 'عمرو ماضي أحمد محمد ماضي', enShort: 'Amr Mady', en: 'Amr Mady Ahmed Mohamed Mady' },
+      { serial: '036', name: 'مازن أيمن محمد العربي عبد الحليم الفحل', enShort: 'Mazen Ayman', en: 'Mazen Ayman Mohamed El-Araby Abdelhalim El-Fahl' },
+      { serial: '037', name: 'مالك محمد عطية العراقي', enShort: 'Malek Mohamed', en: 'Malek Mohamed Atia El-Eraky' },
+      { serial: '038', name: 'محمد أحمد السيد عبد الفتاح رزق', enShort: 'Mohamed Ahmed', en: 'Mohamed Ahmed El-Sayed Abdelfattah Rezk' },
+      { serial: '039', name: 'محمد أحمد محمود حسين نجا', enShort: 'Mohamed Ahmed', en: 'Mohamed Ahmed Mahmoud Hussein Naga' },
+      { serial: '040', name: 'محمد إسماعيل خضر إسماعيل عطية', enShort: 'Mohamed Ismail', en: 'Mohamed Ismail Khedr Ismail Atia' },
+      { serial: '041', name: 'محمد إسماعيل عبد الحليم أحمد', enShort: 'Mohamed Ismail', en: 'Mohamed Ismail Abdelhalim Ahmed' },
+      { serial: '042', name: 'محمد إسماعيل محمد إبراهيم محمد عوض', enShort: 'Mohamed Ismail', en: 'Mohamed Ismail Mohamed Ibrahim Mohamed Awad' },
+      { serial: '043', name: 'محمد أشرف سيد حسن سيد', enShort: 'Mohamed Ashraf', en: 'Mohamed Ashraf Sayed Hassan Sayed' },
+      { serial: '044', name: 'محمد أمجد محب سعفان', enShort: 'Mohamed Amgad', en: 'Mohamed Amgad Moheb Saafan' },
+      { serial: '045', name: 'محمد أيمن شمس الدين محمد شمس الدين', enShort: 'Muhammad Ayman Shams el-Deen', en: 'Muhammad Ayman Shams el-Deen Muhammad Shams el-Deen' },
+      { serial: '046', name: 'محمد أيمن محمد عبد الوهاب', enShort: 'Mohamed Ayman', en: 'Mohamed Ayman Mohamed Abdelwahab' },
       { serial: '047', name: 'محمد جابر سيد عبد العزيز', enShort: 'Mohamed Gaber', en: 'Mohamed Gaber Sayed Abdelaziz' },
-      { serial: '048', name: 'محمد جمال عبد المولى الكفراوى', enShort: 'Mohamed Gamal', en: 'Mohamed Gamal Abdelmawla El-Kafrawy' },
+      { serial: '048', name: 'محمد جمال عبد المولى الكفراوي', enShort: 'Mohamed Gamal', en: 'Mohamed Gamal Abdelmawla El-Kafrawy' },
       { serial: '049', name: 'محمد حسن محمد حسن عليان', enShort: 'Mohamed Hassan', en: 'Mohamed Hassan Mohamed Hassan Elian' },
-      { serial: '050', name: 'محمد زكريا ابراهيم المساح', enShort: 'Mohamed Zakaria', en: 'Mohamed Zakaria Ibrahim El-Masah' },
-      { serial: '051', name: 'محمد سعيد محمد محمد ابراهيم', enShort: 'Mohamed Saeed', en: 'Mohamed Saeed Mohamed Mohamed Ibrahim' },
-      { serial: '052', name: 'محمد سيد احمد عبد العاطى خليفه', enShort: 'Mohamed Sayed', en: 'Mohamed Sayed Ahmed Abdelaty Khalifa' },
-      { serial: '053', name: 'محمد صالح احمد عبد السلام', enShort: 'Mohamed Saleh', en: 'Mohamed Saleh Ahmed Abdelsalam' },
+      { serial: '050', name: 'محمد زكريا إبراهيم المساح', enShort: 'Mohamed Zakaria', en: 'Mohamed Zakaria Ibrahim El-Masah' },
+      { serial: '051', name: 'محمد سعيد محمد محمد إبراهيم', enShort: 'Mohamed Saeed', en: 'Mohamed Saeed Mohamed Mohamed Ibrahim' },
+      { serial: '052', name: 'محمد سيد أحمد عبد العاطي خليفة', enShort: 'Mohamed Sayed', en: 'Mohamed Sayed Ahmed Abdelaty Khalifa' },
+      { serial: '053', name: 'محمد صالح أحمد عبد السلام', enShort: 'Mohamed Saleh', en: 'Mohamed Saleh Ahmed Abdelsalam' },
       { serial: '054', name: 'محمد عاكف السيد عيسى', enShort: 'Mohamed Akef', en: 'Mohamed Akef El-Sayed Eissa' },
-      { serial: '055', name: 'محمد عبد الحميد محمد حسن ابو عبده', enShort: 'Mohamed Abdelhamid', en: 'Mohamed Abdelhamid Mohamed Hassan Abou Abdo' },
+      { serial: '055', name: 'محمد عبد الحميد محمد حسن أبو عبده', enShort: 'Mohamed Abdelhamid', en: 'Mohamed Abdelhamid Mohamed Hassan Abou Abdo' },
       { serial: '056', name: 'محمد عبد المنعم عبد الجواد علي', enShort: 'Mohamed Abdelmoneim', en: 'Mohamed Abdelmoneim Abdelgawad Ali' },
-      { serial: '057', name: 'محمد عزيز عبد العظيم القلاوى', enShort: 'Mohamed Aziz', en: 'Mohamed Aziz Abdelazim El-Kalawy' },
-      { serial: '058', name: 'محمد على الشاذلى محمد الشاذلى الشيخ', enShort: 'Mohamed Ali', en: 'Mohamed Ali El-Shazly Mohamed El-Shazly El-Sheikh' },
-      { serial: '059', name: 'محمد ماهر ابراهيم مصطفى صقر', enShort: 'Mohamed Maher', en: 'Mohamed Maher Ibrahim Mostafa Sakr' },
+      { serial: '057', name: 'محمد عزيز عبد العظيم القلاوي', enShort: 'Mohamed Aziz', en: 'Mohamed Aziz Abdelazim El-Kalawy' },
+      { serial: '058', name: 'محمد علي الشاذلي محمد الشاذلي الشيخ', enShort: 'Mohamed Ali', en: 'Mohamed Ali El-Shazly Mohamed El-Shazly El-Sheikh' },
+      { serial: '059', name: 'محمد ماهر إبراهيم مصطفى صقر', enShort: 'Mohamed Maher', en: 'Mohamed Maher Ibrahim Mostafa Sakr' },
       { serial: '060', name: 'محمد محمد جابر محمد عيسى', enShort: 'Mohamed Mohamed', en: 'Mohamed Mohamed Gaber Mohamed Eissa' },
-      { serial: '061', name: 'محمود ابراهيم عبد الفتاح جمعه', enShort: 'Mahmoud Ibrahim', en: 'Mahmoud Ibrahim Abdelfattah Gomaa' },
-      { serial: '062', name: 'محمود رضا عبد الحفيظ عبد الغنى الخبيرى', enShort: 'Mahmoud Reda', en: 'Mahmoud Reda Abdelhafiz Abdelghany El-Khebairy' },
-      { serial: '063', name: 'محمود عبد العال عطيه احمد', enShort: 'Mahmoud Abdelaal', en: 'Mahmoud Abdelaal Atia Ahmed' },
+      { serial: '061', name: 'محمود إبراهيم عبد الفتاح جمعة', enShort: 'Mahmoud Ibrahim', en: 'Mahmoud Ibrahim Abdelfattah Gomaa' },
+      { serial: '062', name: 'محمود رضا عبد الحفيظ عبد الغني الخبيري', enShort: 'Mahmoud Reda', en: 'Mahmoud Reda Abdelhafiz Abdelghany El-Khebairy' },
+      { serial: '063', name: 'محمود عبد العال عطية أحمد', enShort: 'Mahmoud Abdelaal', en: 'Mahmoud Abdelaal Atia Ahmed' },
       { serial: '064', name: 'مدحت صالح راغب حسين', enShort: 'Medhat Saleh', en: 'Medhat Saleh Ragheb Hussein' },
       { serial: '065', name: 'مروان محمد صلاح يونس', enShort: 'Marwan Mohamed', en: 'Marwan Mohamed Salah Younis' },
       { serial: '066', name: 'مصطفى محمد محمود عبد الحميد', enShort: 'Mostafa Mohamed', en: 'Mostafa Mohamed Mahmoud Abdelhamid' },
       { serial: '067', name: 'معاذ رأفت محمد علي', enShort: 'Moaz Raafat', en: 'Moaz Raafat Mohamed Ali' },
-      { serial: '068', name: 'مؤمن احمد حواش رضوان خليل', enShort: 'Momen Ahmed', en: 'Momen Ahmed Hawash Radwan Khalil' },
-      { serial: '069', name: 'يوسف ابراهيم عبد الحكيم حافظ', enShort: 'Youssef Ibrahim', en: 'Youssef Ibrahim Abdelhakim Hafez' },
-      { serial: '070', name: 'يوسف ابراهيم عبد القوى عجلان', enShort: 'Youssef Ibrahim', en: 'Youssef Ibrahim Abdelkawy Aglan' },
-      { serial: '071', name: 'يوسف ابراهيم محمد محمود القرعلى', enShort: 'Youssef Ibrahim', en: 'Youssef Ibrahim Mohamed Mahmoud El-Karaaly' },
-      { serial: '072', name: 'يوسف حماده على السيد', enShort: 'Youssef Hamada', en: 'Youssef Hamada Ali El-Sayed' },
-      { serial: '073', name: 'احمد حافظ احمد', enShort: 'Ahmed Hafez', en: 'Ahmed Hafez Ahmed' },
-      { serial: '074', name: 'عاصم احمد السيد محمد', enShort: 'Assem Ahmed', en: 'Assem Ahmed El-Sayed Mohamed' },
-      { serial: '075', name: 'محمد حسين احمد محمد', enShort: 'Mohamed Hussein', en: 'Mohamed Hussein Ahmed Mohamed' }
+      { serial: '068', name: 'مؤمن أحمد حواش رضوان خليل', enShort: 'Momen Ahmed', en: 'Momen Ahmed Hawash Radwan Khalil' },
+      { serial: '069', name: 'يوسف إبراهيم عبد الحكيم حافظ', enShort: 'Youssef Ibrahim', en: 'Youssef Ibrahim Abdelhakim Hafez' },
+      { serial: '070', name: 'يوسف إبراهيم عبد القوي عجلان', enShort: 'Youssef Ibrahim', en: 'Youssef Ibrahim Abdelkawy Aglan' },
+      { serial: '071', name: 'يوسف إبراهيم محمد محمود القرعلي', enShort: 'Youssef Ibrahim', en: 'Youssef Ibrahim Mohamed Mahmoud El-Karaaly' },
+      { serial: '072', name: 'يوسف حمادة علي السيد', enShort: 'Youssef Hamada', en: 'Youssef Hamada Ali El-Sayed' },
+      { serial: '073', name: 'أحمد حافظ أحمد', enShort: 'Ahmed Hafez', en: 'Ahmed Hafez Ahmed' },
+      { serial: '074', name: 'عاصم أحمد السيد محمد', enShort: 'Assem Ahmed', en: 'Assem Ahmed El-Sayed Mohamed' },
+      { serial: '075', name: 'محمد حسين أحمد محمد', enShort: 'Mohamed Hussein', en: 'Mohamed Hussein Ahmed Mohamed' }
     ];
 
     const studentSearchInput = document.getElementById('studentSearchInput');
@@ -1897,6 +2681,7 @@
           nameInput.value = getStudentDisplayName(s);
           studentSearchInput.value = '';
           studentResultsEl.innerHTML = '';
+          updateStepStatus();
           saveSettings();
           render();
           showStatus(`تم اختيار ${s.serial} — ${nameInput.value} ✓`, 'success', 2500);
@@ -1906,6 +2691,23 @@
     }
 
     studentSearchInput.addEventListener('input', renderStudentSearchResults);
+
+    function refreshSelectedStudentName() {
+      const curSerial = getFormattedSerial();
+      const matched = BATCH_STUDENTS.find(s => s.serial === curSerial);
+      if (matched) {
+        nameInput.value = getStudentDisplayName(matched);
+        updateStepStatus();
+        saveSettings();
+        render();
+      }
+      if (studentSearchInput.value.trim()) {
+        renderStudentSearchResults();
+      }
+    }
+
+    useEnglishNameChk.addEventListener('change', refreshSelectedStudentName);
+    shortNameChk.addEventListener('change', refreshSelectedStudentName);
 
     loadAll75Btn.addEventListener('click', () => {
       batchQueue = BATCH_STUDENTS.map(s => ({
@@ -1917,9 +2719,674 @@
       showStatus('تم تحميل قائمة الدفعة كاملة (75 طالب) ✓', 'success', 3000);
     });
 
+    // ---- Undo / Redo & Arrow Key Nudging ----
+    const undoStack = [];
+    const redoStack = [];
+    const MAX_HISTORY = 25;
+
+    function captureSnapshot() {
+      return JSON.stringify({
+        imgState,
+        stickers,
+        selectedStickerIdx,
+        bright: brightRange.value,
+        contrast: contrastRange.value,
+        sat: satRange.value,
+        warmth: warmthRange.value,
+        vignette: vignetteRange.value,
+        filter: filterSelect.value,
+        nameX: nameXRange.value,
+        nameY: nameYRange.value,
+        nameRot: nameRotRange.value,
+        fontSize: fontSizeRange.value
+      });
+    }
+
+    function applySnapshot(jsonStr) {
+      const s = JSON.parse(jsonStr);
+      imgState = { ...s.imgState };
+      stickers = (s.stickers || []).map(st => ({ ...st, lines: [...st.lines] }));
+      selectedStickerIdx = s.selectedStickerIdx ?? -1;
+      brightRange.value = s.bright;
+      contrastRange.value = s.contrast;
+      satRange.value = s.sat;
+      warmthRange.value = s.warmth;
+      vignetteRange.value = s.vignette;
+      filterSelect.value = s.filter;
+      nameXRange.value = s.nameX;
+      nameYRange.value = s.nameY;
+      nameRotRange.value = s.nameRot;
+      fontSizeRange.value = s.fontSize;
+      zoomRange.value = imgState.scale.toFixed(2);
+      rotateRange.value = imgState.rotation;
+      modeStickerBtn.style.display = stickers.length > 0 ? 'inline-block' : 'none';
+      if (stickers.length === 0 && dragMode === 'sticker') setDragMode('photo');
+      if (typeof renderActiveStickersList === 'function') renderActiveStickersList();
+      syncFilterChips();
+      syncLabels();
+      updateStepStatus();
+      saveSettings();
+      render();
+    }
+
+    function updateHistoryButtons() {
+      undoBtn.disabled = undoStack.length <= 1;
+      redoBtn.disabled = redoStack.length === 0;
+    }
+
+    function pushHistory() {
+      const snap = captureSnapshot();
+      if (undoStack.length > 0 && undoStack[undoStack.length - 1] === snap) return;
+      undoStack.push(snap);
+      if (undoStack.length > MAX_HISTORY) undoStack.shift();
+      redoStack.length = 0;
+      updateHistoryButtons();
+    }
+
+    function doUndo() {
+      if (undoStack.length <= 1) return;
+      const current = undoStack.pop();
+      redoStack.push(current);
+      applySnapshot(undoStack[undoStack.length - 1]);
+      updateHistoryButtons();
+    }
+
+    function doRedo() {
+      if (redoStack.length === 0) return;
+      const next = redoStack.pop();
+      undoStack.push(next);
+      applySnapshot(next);
+      updateHistoryButtons();
+    }
+
+    undoBtn.addEventListener('click', doUndo);
+    redoBtn.addEventListener('click', doRedo);
+
+    window.addEventListener('keydown', (e) => {
+      const tag = document.activeElement?.tagName;
+      const isTyping = tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT';
+      if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'z' && !isTyping) {
+        e.preventDefault();
+        if (e.shiftKey) doRedo(); else doUndo();
+        return;
+      }
+      if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'y' && !isTyping) {
+        e.preventDefault();
+        doRedo();
+        return;
+      }
+      if (isTyping || cropModal.classList.contains('open')) return;
+      const step = e.shiftKey ? 16 : 4;
+      if (e.key === 'ArrowLeft') { e.preventDefault(); applyDragDelta(-step, 0); }
+      if (e.key === 'ArrowRight') { e.preventDefault(); applyDragDelta(step, 0); }
+      if (e.key === 'ArrowUp') { e.preventDefault(); applyDragDelta(0, -step); }
+      if (e.key === 'ArrowDown') { e.preventDefault(); applyDragDelta(0, step); }
+    });
+
+    // ---- Auto-Enhance ----
+    document.getElementById('autoEnhanceBtn').addEventListener('click', () => {
+      if (!userImg) {
+        showStatus('ارفع صورة أولاً لاستخدام التحسين التلقائي.', 'error');
+        return;
+      }
+      const sampleCanvas = document.createElement('canvas');
+      sampleCanvas.width = 64;
+      sampleCanvas.height = 64;
+      const sCtx = sampleCanvas.getContext('2d');
+      sCtx.drawImage(userImg, 0, 0, 64, 64);
+      const px = sCtx.getImageData(8, 8, 48, 48).data;
+      let sum = 0;
+      let minL = 255;
+      let maxL = 0;
+      const count = px.length / 4;
+      for (let i = 0; i < px.length; i += 4) {
+        const lum = 0.299 * px[i] + 0.587 * px[i + 1] + 0.114 * px[i + 2];
+        sum += lum;
+        if (lum < minL) minL = lum;
+        if (lum > maxL) maxL = lum;
+      }
+      const avg = sum / count;
+      const targetBright = Math.round(Math.min(128, Math.max(85, 100 + (126 - avg) * 0.35)));
+      const spread = maxL - minL;
+      const targetContrast = spread < 150 ? Math.min(125, Math.round(108 + (150 - spread) * 0.12)) : 104;
+
+      brightRange.value = targetBright;
+      contrastRange.value = targetContrast;
+      satRange.value = 104;
+      syncLabels();
+      saveSettings();
+      pushHistory();
+      render();
+      showStatus('تم تطبيق التحسين التلقائي للإضاءة والتباين ✓', 'success', 2500);
+    });
+
+    // ---- Stickers (All Batch 58 Poster Quotes & Stamps) ----
+    const STICKER_PRESETS = [
+      { id: 'mishmohandes', label: 'مشمهندس قد الدنيا', lines: ['مشمهندس', 'قد الدنيا'], style: 'kraft', rot: -6 },
+      { id: 'mara_ana', label: 'مرة أنا وصديقي', lines: ['مرة أنا', 'وصديقي'], style: 'cream', rot: 4 },
+      { id: 'vir', label: 'V = I R', lines: ['V = I R'], style: 'lined', rot: -3 },
+      { id: 'ctrl_c', label: 'كترل سي', lines: ['كترل سي'], style: 'kraft', rot: -5 },
+      { id: 'mish_aref', label: 'مش عارف؟ ما تحلّش!', lines: ['مش عارف؟', 'ما تحلّش!'], style: 'lined', rot: -4 },
+      { id: 'short_circuit', label: 'جابت شورت سيركت', lines: ['خلاااص ... دماااغغيي', 'جابت شورت سيركت'], style: 'cream', rot: 3 },
+      { id: 'bonus', label: 'بونص خمسة إلا تلاتة', lines: ['بونص', 'خمسة إلا تلاتة', 'عشان صراحتك'], style: 'lined', rot: -5 },
+      { id: 'minus5', label: 'اسمك وماينص نفسك خمسة', lines: ['اسمك وماينص', 'نفسك خمسة'], style: 'cream', rot: -3 },
+      { id: 'ala_elfetra', label: 'على الفطرة', lines: ['على الفطرة'], style: 'cream', rot: 2 },
+      { id: 'alex', label: 'اسكندرية يا اسكندرية', lines: ['اسكندرية', 'يا اسكندرية'], style: 'cream', rot: -4 },
+      { id: 'hamada', label: 'حمادة وميادة', lines: ['حمادة وميادة'], style: 'cream', rot: 3 },
+      { id: 'leeeeh', label: 'ليييييييييييه!!؟', lines: ['ليييييييييييه!!؟'], style: 'lined', rot: 6 },
+      { id: 'matlab', label: 'إنه الماتلاب يا سادة!', lines: ['إنه الماتلاب', 'يا سادة!'], style: 'cream', rot: 4 },
+      { id: 'monshagilito', label: 'مونشجليتو', lines: ['مونشجليتو'], style: 'cream', rot: -4 },
+      { id: 'sanayee_cad', label: 'صنايعي كاد', lines: ['صنايعي كاد'], style: 'crimson', rot: -3 },
+      { id: 'no_problema', label: 'نو بروبليما', lines: ['نو بروبليما'], style: 'cream', rot: -2 },
+      { id: 'gedan', label: 'جدا جدا جدا جدا جدا', lines: ['جدا جدا جدا جدا جدا'], style: 'cream', rot: -2 },
+      { id: 'avo', label: 'بطارية الأفو خلصااااااانة', lines: ['بطارية الأفو', 'خلصااااااانة'], style: 'cream', rot: 4 },
+      { id: 'sharia', label: 'ده اللي بيحولك شريعه', lines: ['ده اللي بيحولك شريعه', 'بعد ما تسقط سنتين ورا بعض'], style: 'lined', rot: -4 },
+      { id: 'one_of_kind', label: 'ONE OF A KIND', lines: ['ONE OF A KIND'], style: 'cream', rot: -4 },
+      { id: 'issue58', label: 'ISSUE No. 58', lines: ['ISSUE', 'No. 58'], style: 'stamp', rot: 5 },
+      { id: 'class27', label: 'CLASS OF 2027', lines: ['CLASS OF 2027'], style: 'crimson', rot: -2 },
+      { id: 'alazhar', label: 'AL-AZHAR UNIVERSITY', lines: ['AL-AZHAR', 'UNIVERSITY'], style: 'seal', rot: -6 },
+      { id: 'power_eng', label: 'Electrical Power Eng.', lines: ['Electrical Power', 'Engineering'], style: 'kraft', rot: -3 },
+      { id: 'eng58', label: 'ENGINEER 58', lines: ['ENGINEER 58'], style: 'dark', rot: -4 },
+      { id: 'grad', label: 'GRADUATED', lines: ['GRADUATED'], style: 'crimson', rot: 3 }
+    ];
+
+    const stickerGridEl = document.getElementById('stickerGrid');
+    const activeStickersListEl = document.getElementById('activeStickersList');
+    const customStickerInput = document.getElementById('customStickerInput');
+    const stickerDefaultArFont = document.getElementById('stickerDefaultArFont');
+    const stickerDefaultEnFont = document.getElementById('stickerDefaultEnFont');
+    const stickerFontSelect = document.getElementById('stickerFontSelect');
+
+    function renderActiveStickersList() {
+      activeStickersListEl.innerHTML = '';
+      if (stickers.length === 0) {
+        activeStickersListEl.innerHTML = '<div class="batch-empty" style="padding:6px;">لا توجد استيكرات مضافة حالياً</div>';
+        return;
+      }
+      stickers.forEach((st, idx) => {
+        const div = document.createElement('div');
+        div.className = `batch-item${idx === selectedStickerIdx ? ' active' : ''}`;
+        const tSpan = document.createElement('span');
+        tSpan.textContent = st.label;
+        const delBtn = document.createElement('span');
+        delBtn.className = 'serial-pill';
+        delBtn.textContent = 'حذف';
+        delBtn.addEventListener('click', (e) => {
+          e.stopPropagation();
+          stickers.splice(idx, 1);
+          if (selectedStickerIdx >= stickers.length) selectedStickerIdx = stickers.length - 1;
+          modeStickerBtn.style.display = stickers.length > 0 ? 'inline-block' : 'none';
+          if (stickers.length === 0 && dragMode === 'sticker') setDragMode('photo');
+          renderActiveStickersList();
+          pushHistory();
+          render();
+        });
+        div.appendChild(tSpan);
+        div.appendChild(delBtn);
+        div.addEventListener('click', () => {
+          selectSticker(idx);
+          setDragMode('sticker');
+        });
+        activeStickersListEl.appendChild(div);
+      });
+    }
+
+    function selectSticker(idx) {
+      selectedStickerIdx = idx;
+      if (idx >= 0 && stickers[idx]) {
+        const st = stickers[idx];
+        stickerScaleRange.value = Math.round(st.scale * 100);
+        stickerScaleVal.textContent = stickerScaleRange.value + '%';
+        stickerRotRange.value = st.rot;
+        stickerRotVal.textContent = st.rot + '°';
+        stickerFontSelect.value = st.font || 'auto';
+      }
+      renderActiveStickersList();
+    }
+
+    function addSticker(preset) {
+      const offset = (stickers.length % 5) * 0.05;
+      stickers.push({
+        id: preset.id,
+        label: preset.label,
+        lines: [...preset.lines],
+        style: preset.style,
+        font: 'auto',
+        x: 0.22 + offset,
+        y: 0.16 + offset,
+        scale: 1,
+        rot: preset.rot ?? -4
+      });
+      modeStickerBtn.style.display = 'inline-block';
+      selectSticker(stickers.length - 1);
+      setDragMode('sticker');
+      pushHistory();
+      render();
+    }
+
+    const SWATCH_COLORS = {
+      cream: '#f4ead5',
+      kraft: '#e2c799',
+      lined: '#d8e0e8',
+      crimson: '#8e2b22',
+      dark: '#1b1815',
+      seal: '#6f261e',
+      stamp: '#7b2920'
+    };
+
+    STICKER_PRESETS.forEach(p => {
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'sticker-btn';
+      const sw = document.createElement('span');
+      sw.className = 'sticker-swatch';
+      sw.style.background = SWATCH_COLORS[p.style] || '#f4ead5';
+      const lbl = document.createElement('span');
+      lbl.textContent = p.label;
+      btn.appendChild(sw);
+      btn.appendChild(lbl);
+      btn.addEventListener('click', () => addSticker(p));
+      stickerGridEl.appendChild(btn);
+    });
+
+    document.getElementById('addCustomStickerBtn').addEventListener('click', () => {
+      const txt = customStickerInput.value.trim();
+      if (!txt) return;
+      addSticker({
+        id: 'custom_' + Date.now(),
+        label: txt,
+        lines: [txt],
+        style: 'cream',
+        rot: -3
+      });
+      customStickerInput.value = '';
+    });
+
+    stickerDefaultArFont.addEventListener('change', () => { saveSettings(); render(); });
+    stickerDefaultEnFont.addEventListener('change', () => { saveSettings(); render(); });
+
+    stickerFontSelect.addEventListener('change', () => {
+      if (selectedStickerIdx >= 0 && stickers[selectedStickerIdx]) {
+        stickers[selectedStickerIdx].font = stickerFontSelect.value;
+        pushHistory();
+        render();
+      }
+    });
+
+    stickerScaleRange.addEventListener('input', () => {
+      stickerScaleVal.textContent = stickerScaleRange.value + '%';
+      if (selectedStickerIdx >= 0 && stickers[selectedStickerIdx]) {
+        stickers[selectedStickerIdx].scale = parseInt(stickerScaleRange.value, 10) / 100;
+        render();
+      }
+    });
+
+    stickerRotRange.addEventListener('input', () => {
+      stickerRotVal.textContent = stickerRotRange.value + '°';
+      if (selectedStickerIdx >= 0 && stickers[selectedStickerIdx]) {
+        stickers[selectedStickerIdx].rot = parseInt(stickerRotRange.value, 10);
+        render();
+      }
+    });
+
+    document.getElementById('removeStickerBtn').addEventListener('click', () => {
+      if (selectedStickerIdx < 0 || !stickers[selectedStickerIdx]) return;
+      stickers.splice(selectedStickerIdx, 1);
+      selectedStickerIdx = stickers.length - 1;
+      modeStickerBtn.style.display = stickers.length > 0 ? 'inline-block' : 'none';
+      if (stickers.length === 0 && dragMode === 'sticker') setDragMode('photo');
+      selectSticker(selectedStickerIdx);
+      pushHistory();
+      render();
+    });
+
+    document.getElementById('clearStickersBtn').addEventListener('click', () => {
+      stickers = [];
+      selectedStickerIdx = -1;
+      modeStickerBtn.style.display = 'none';
+      if (dragMode === 'sticker') setDragMode('photo');
+      renderActiveStickersList();
+      pushHistory();
+      render();
+    });
+
+    // ---- Web Share API ----
+    shareBtn.addEventListener('click', async () => {
+      if (!navigator.share) {
+        showStatus('المشاركة المباشرة غير مدعومة في هذا المتصفح — استخدم زر التحميل.', 'info', 3500);
+        return;
+      }
+      const format = formatSelect.value;
+      const serialCode = getFormattedSerial();
+      const rawName = (nameInput.value.trim() || 'Batch58_Archive').replace(/[^a-zA-Z0-9\u0600-\u06FF_-]/g, '_');
+      const fileName = `${serialCode}_${rawName}.${format}`;
+      const mimeType = format === 'jpeg' ? 'image/jpeg' : 'image/png';
+      const quality = format === 'jpeg' ? 0.94 : 1.0;
+
+      canvas.toBlob(async (blob) => {
+        if (!blob) return;
+        const file = new File([blob], fileName, { type: mimeType });
+        if (navigator.canShare && !navigator.canShare({ files: [file] })) {
+          showStatus('جهازك لا يدعم مشاركة الملفات مباشرة — استخدم زر التحميل.', 'info', 3500);
+          return;
+        }
+        try {
+          await navigator.share({
+            files: [file],
+            title: 'Batch 58 — The Graduation Archive',
+            text: `بوستر التخرج — ${nameInput.value.trim() || 'Batch 58'}`
+          });
+          showStatus('تمت المشاركة بنجاح ✓', 'success', 2500);
+        } catch (err) {
+          if (err.name !== 'AbortError') {
+            showStatus('تعذرت المشاركة، جرب زر التحميل.', 'error', 2500);
+          }
+        }
+      }, mimeType, quality);
+    });
+
+    // ---- Interactive Cropper Modal ----
+    const cropModal = document.getElementById('cropModal');
+    const cropCanvas = document.getElementById('cropCanvas');
+    const cropCtx = cropCanvas.getContext('2d');
+    let cropSrcImg = null;
+    let cropAspect = 0.75; // 3:4 default matching frame
+    let cropBox = { x: 0, y: 0, w: 100, h: 100 };
+    let cropDragMode = null; // 'move' | 'tl' | 'tr' | 'bl' | 'br'
+    let cropDragStart = { x: 0, y: 0, box: null };
+
+    function openCropper() {
+      const src = rawUserImg || userImg;
+      if (!src) {
+        showStatus('ارفع صورة أولاً لاستخدام أداة القص.', 'error');
+        return;
+      }
+      cropSrcImg = src;
+      cropCanvas.width = src.width;
+      cropCanvas.height = src.height;
+      initCropBox();
+      cropModal.classList.add('open');
+      renderCropCanvas();
+    }
+
+    function initCropBox() {
+      const W = cropCanvas.width;
+      const H = cropCanvas.height;
+      if (cropAspect > 0) {
+        let w = W * 0.84;
+        let h = w / cropAspect;
+        if (h > H * 0.84) {
+          h = H * 0.84;
+          w = h * cropAspect;
+        }
+        cropBox = { x: (W - w) / 2, y: (H - h) / 2, w, h };
+      } else {
+        cropBox = { x: W * 0.08, y: H * 0.08, w: W * 0.84, h: H * 0.84 };
+      }
+    }
+
+    function renderCropCanvas() {
+      if (!cropSrcImg) return;
+      const W = cropCanvas.width;
+      const H = cropCanvas.height;
+      cropCtx.clearRect(0, 0, W, H);
+      cropCtx.drawImage(cropSrcImg, 0, 0);
+
+      // Darken outside crop box
+      cropCtx.save();
+      cropCtx.fillStyle = 'rgba(0, 0, 0, 0.62)';
+      cropCtx.beginPath();
+      cropCtx.rect(0, 0, W, H);
+      cropCtx.rect(cropBox.x, cropBox.y, cropBox.w, cropBox.h);
+      cropCtx.fill('evenodd');
+      cropCtx.restore();
+
+      // Crop border & rule-of-thirds grid
+      cropCtx.save();
+      cropCtx.strokeStyle = '#d4a359';
+      cropCtx.lineWidth = Math.max(2, W * 0.004);
+      cropCtx.strokeRect(cropBox.x, cropBox.y, cropBox.w, cropBox.h);
+
+      cropCtx.strokeStyle = 'rgba(255, 255, 255, 0.25)';
+      cropCtx.lineWidth = Math.max(1, W * 0.002);
+      for (let i = 1; i <= 2; i++) {
+        cropCtx.beginPath();
+        cropCtx.moveTo(cropBox.x + (cropBox.w * i) / 3, cropBox.y);
+        cropCtx.lineTo(cropBox.x + (cropBox.w * i) / 3, cropBox.y + cropBox.h);
+        cropCtx.stroke();
+        cropCtx.beginPath();
+        cropCtx.moveTo(cropBox.x, cropBox.y + (cropBox.h * i) / 3);
+        cropCtx.lineTo(cropBox.x + cropBox.w, cropBox.y + (cropBox.h * i) / 3);
+        cropCtx.stroke();
+      }
+
+      // Corner handles
+      const hs = Math.max(12, W * 0.025);
+      cropCtx.fillStyle = '#d4a359';
+      [
+        [cropBox.x, cropBox.y],
+        [cropBox.x + cropBox.w, cropBox.y],
+        [cropBox.x, cropBox.y + cropBox.h],
+        [cropBox.x + cropBox.w, cropBox.y + cropBox.h]
+      ].forEach(([hx, hy]) => {
+        cropCtx.fillRect(hx - hs / 2, hy - hs / 2, hs, hs);
+      });
+      cropCtx.restore();
+    }
+
+    function getCropCoords(clientX, clientY) {
+      const rect = cropCanvas.getBoundingClientRect();
+      return {
+        x: (clientX - rect.left) * (cropCanvas.width / rect.width),
+        y: (clientY - rect.top) * (cropCanvas.height / rect.height)
+      };
+    }
+
+    function detectCropHandle(px, py) {
+      const tol = Math.max(26, cropCanvas.width * 0.055);
+      const { x, y, w, h } = cropBox;
+      if (Math.hypot(px - x, py - y) < tol) return 'tl';
+      if (Math.hypot(px - (x + w), py - y) < tol) return 'tr';
+      if (Math.hypot(px - x, py - (y + h)) < tol) return 'bl';
+      if (Math.hypot(px - (x + w), py - (y + h)) < tol) return 'br';
+      if (px >= x && px <= x + w && py >= y && py <= y + h) return 'move';
+      return null;
+    }
+
+    function onCropStart(clientX, clientY) {
+      const p = getCropCoords(clientX, clientY);
+      cropDragMode = detectCropHandle(p.x, p.y);
+      cropDragStart = { x: p.x, y: p.y, box: { ...cropBox } };
+    }
+
+    function onCropMove(clientX, clientY) {
+      if (!cropDragMode) return;
+      const p = getCropCoords(clientX, clientY);
+      const dx = p.x - cropDragStart.x;
+      const dy = p.y - cropDragStart.y;
+      const b = cropDragStart.box;
+      const W = cropCanvas.width;
+      const H = cropCanvas.height;
+      const minS = Math.max(60, Math.min(W, H) * 0.12);
+
+      if (cropDragMode === 'move') {
+        cropBox.x = Math.min(W - b.w, Math.max(0, b.x + dx));
+        cropBox.y = Math.min(H - b.h, Math.max(0, b.y + dy));
+      } else {
+        let nx = b.x, ny = b.y, nw = b.w, nh = b.h;
+        if (cropDragMode.includes('l')) { nx = Math.min(b.x + b.w - minS, Math.max(0, b.x + dx)); nw = b.x + b.w - nx; }
+        if (cropDragMode.includes('r')) { nw = Math.min(W - b.x, Math.max(minS, b.w + dx)); }
+        if (cropDragMode.includes('t')) { ny = Math.min(b.y + b.h - minS, Math.max(0, b.y + dy)); nh = b.y + b.h - ny; }
+        if (cropDragMode.includes('b')) { nh = Math.min(H - b.y, Math.max(minS, b.h + dy)); }
+
+        if (cropAspect > 0) {
+          nh = nw / cropAspect;
+          if (ny + nh > H) { nh = H - ny; nw = nh * cropAspect; }
+        }
+        cropBox = { x: nx, y: ny, w: nw, h: nh };
+      }
+      renderCropCanvas();
+    }
+
+    cropCanvas.addEventListener('mousedown', (e) => onCropStart(e.clientX, e.clientY));
+    window.addEventListener('mousemove', (e) => { if (cropDragMode) onCropMove(e.clientX, e.clientY); });
+    window.addEventListener('mouseup', () => { cropDragMode = null; });
+    cropCanvas.addEventListener('touchstart', (e) => {
+      if (e.touches[0]) onCropStart(e.touches[0].clientX, e.touches[0].clientY);
+    }, { passive: true });
+    cropCanvas.addEventListener('touchmove', (e) => {
+      if (!cropDragMode) return;
+      e.preventDefault();
+      if (e.touches[0]) onCropMove(e.touches[0].clientX, e.touches[0].clientY);
+    }, { passive: false });
+    cropCanvas.addEventListener('touchend', () => { cropDragMode = null; });
+
+    document.querySelectorAll('.crop-tools [data-aspect]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.crop-tools [data-aspect]').forEach(b => b.classList.remove('active-state'));
+        btn.classList.add('active-state');
+        cropAspect = parseFloat(btn.dataset.aspect);
+        initCropBox();
+        renderCropCanvas();
+      });
+    });
+
+    document.getElementById('cropRotateBtn').addEventListener('click', () => {
+      if (!cropSrcImg) return;
+      const rCanvas = document.createElement('canvas');
+      rCanvas.width = cropSrcImg.height;
+      rCanvas.height = cropSrcImg.width;
+      const rCtx = rCanvas.getContext('2d');
+      rCtx.translate(rCanvas.width / 2, rCanvas.height / 2);
+      rCtx.rotate(Math.PI / 2);
+      rCtx.drawImage(cropSrcImg, -cropSrcImg.width / 2, -cropSrcImg.height / 2);
+      const rotated = new Image();
+      rotated.onload = () => {
+        cropSrcImg = rotated;
+        cropCanvas.width = rotated.width;
+        cropCanvas.height = rotated.height;
+        initCropBox();
+        renderCropCanvas();
+      };
+      rotated.src = rCanvas.toDataURL('image/png');
+    });
+
+    document.getElementById('applyCropBtn').addEventListener('click', () => {
+      if (!cropSrcImg) return;
+      const out = document.createElement('canvas');
+      out.width = Math.max(1, Math.round(cropBox.w));
+      out.height = Math.max(1, Math.round(cropBox.h));
+      out.getContext('2d').drawImage(
+        cropSrcImg,
+        cropBox.x, cropBox.y, cropBox.w, cropBox.h,
+        0, 0, out.width, out.height
+      );
+      const croppedImg = new Image();
+      croppedImg.onload = () => {
+        userImg = croppedImg;
+        fitImageToWindow();
+        pushHistory();
+        render();
+        cropModal.classList.remove('open');
+        showStatus('تم قص الصورة وتطبيقها بنجاح ✓', 'success', 2200);
+      };
+      croppedImg.src = out.toDataURL('image/png');
+    });
+
+    document.getElementById('openCropBtn').addEventListener('click', openCropper);
+    document.getElementById('tabCropBtn').addEventListener('click', openCropper);
+    document.getElementById('closeCropBtn').addEventListener('click', () => cropModal.classList.remove('open'));
+    document.getElementById('cancelCropBtn').addEventListener('click', () => cropModal.classList.remove('open'));
+
+    document.getElementById('waCopyBtn').addEventListener('click', () => {
+      if (navigator.clipboard) {
+        navigator.clipboard.writeText('@moaysh8').then(() => {
+          showStatus('تم نسخ معرّف واتساب @moaysh8 ✓', 'success', 2200);
+        });
+      }
+    });
+
+    document.getElementById('factoryResetBtn').addEventListener('click', () => {
+      if (!confirm('هل تريد مسح كل التعديلات وإعادة الموقع لحالته الافتراضية؟')) return;
+      try { localStorage.removeItem(STORAGE_KEY); } catch (_) {}
+
+      rawUserImg = null;
+      userImg = null;
+      photoInput.value = '';
+      studentSearchInput.value = '';
+      studentResultsEl.innerHTML = '';
+      useEnglishNameChk.checked = true;
+      shortNameChk.checked = true;
+
+      imgState = {
+        x: canvas.width / 2,
+        y: canvas.height * 0.40,
+        scale: 1,
+        rotation: 0,
+        flipX: 1
+      };
+      zoomRange.value = 1;
+      rotateRange.value = 0;
+      texOpacityRange.value = 25;
+
+      filterSelect.value = 'vintage';
+      brightRange.value = 100;
+      contrastRange.value = 100;
+      satRange.value = 100;
+      warmthRange.value = 0;
+      vignetteRange.value = 0;
+
+      serialInput.value = '001';
+      prefixSelect.value = '';
+      nameInput.value = '';
+      fontSelect.value = 'auto';
+      nameColor.value = '#1a1612';
+      fontSizeRange.value = 100;
+      nameXRange.value = 54.5;
+      nameYRange.value = 78;
+      nameRotRange.value = 0.5;
+      collageChk.checked = false;
+      patchSerialChk.checked = false;
+
+      barXRange.value = 13.8;
+      barYRange.value = 97.2;
+      tagXRange.value = 92.2;
+      tagYRange.value = 97.4;
+
+      stickerDefaultArFont.value = 'Aref Ruqaa';
+      stickerDefaultEnFont.value = 'Playfair Display';
+      stickerFontSelect.value = 'auto';
+      stickers = [];
+      selectedStickerIdx = -1;
+      modeStickerBtn.style.display = 'none';
+      renderActiveStickersList();
+
+      batchQueue = [];
+      batchIndex = -1;
+      batchTextarea.value = '';
+      batchStartSerial.value = 1;
+      renderBatchList();
+
+      formatSelect.value = 'png';
+      setDragMode('auto');
+      syncFilterChips();
+      syncLabels();
+      updateStepStatus();
+
+      undoStack.length = 0;
+      redoStack.length = 0;
+      pushHistory();
+      render();
+      showStatus('تمت إعادة الموقع للحالة الافتراضية ✓', 'info', 2500);
+    });
+
     // Init
     loadSettings();
+    setDragMode('auto');
+    syncFilterChips();
     syncLabels();
+    updateStepStatus();
+    pushHistory();
     render();
     if (document.fonts && document.fonts.ready) {
       document.fonts.ready.then(() => render());
