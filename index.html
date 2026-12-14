@@ -12,6 +12,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@700&family=Aref+Ruqaa:wght@700&family=Cairo:wght@400;600;700;800&family=Caveat:wght@700&family=Courier+Prime:wght@400;700&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Permanent+Marker&family=Playfair+Display:ital,wght@0,700;1,700&family=Rakkas&family=Roboto+Mono:wght@700&family=Special+Elite&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/cropperjs/1.6.2/cropper.min.css" />
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/cropperjs/1.6.2/cropper.min.js" defer></script>
   <style>
     /* فعّل هذا الجزء إذا وضعت ملف الخط بجانب index.html لضمان عمله على كل الأجهزة */
     /*
@@ -327,6 +329,37 @@
       max-width: 540px;
       display: flex;
       justify-content: center;
+      padding: 8px;
+      background: #0e0c0a;
+      border: 1px solid rgba(212, 163, 89, 0.16);
+      border-radius: 3px;
+    }
+
+    body.light-theme .canvas-stage {
+      background: #dfd0b4;
+    }
+
+    canvas {
+      width: 100%;
+      height: auto;
+      border-radius: 4px;
+      cursor: grab;
+      touch-action: none;
+      background: #221f1b;
+      display: block;
+      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.55);
+    }
+
+    .canvas-info-bar {
+      width: 100%;
+      max-width: 540px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: 6px;
+      font-family: 'Courier Prime', 'Roboto Mono', monospace;
+      font-size: 0.7rem;
+      color: var(--muted);
     }
 
     .template-switcher {
@@ -1013,17 +1046,36 @@
     }
 
     .status {
-      font-size: 0.8rem;
+      position: fixed;
+      top: 20px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 9999;
+      font-size: 0.85rem;
+      font-weight: 600;
       text-align: center;
-      min-height: 20px;
-      padding: 4px 8px;
-      border-radius: 6px;
-      transition: 0.2s;
+      padding: 10px 18px;
+      border-radius: 4px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.45);
+      backdrop-filter: blur(8px);
+      max-width: min(92vw, 460px);
+      width: max-content;
+      transition: opacity 0.22s ease, transform 0.22s ease;
+      pointer-events: auto;
     }
 
-    .status.error { color: var(--danger); background: rgba(224, 122, 95, 0.1); }
-    .status.success { color: var(--success); background: rgba(104, 182, 132, 0.12); }
-    .status.info { color: var(--accent); }
+    .status:empty {
+      opacity: 0;
+      pointer-events: none;
+      transform: translateX(-50%) translateY(-14px);
+    }
+
+    .status.error { color: var(--danger); border-color: var(--danger); background: var(--surface); }
+    .status.success { color: var(--success); border-color: var(--success); background: var(--surface); }
+    .status.info { color: var(--accent); border-color: var(--accent); background: var(--surface); }
 
     .quality-warning {
       display: none;
@@ -1288,6 +1340,67 @@
 
     canvas.tpl-fading { opacity: 0.45; transition: opacity 0.15s ease; }
 
+    .sub-header {
+      font-size: 0.72rem;
+      font-weight: 700;
+      color: var(--muted);
+      letter-spacing: 0.5px;
+      padding-bottom: 4px;
+      border-bottom: 1px dashed var(--border);
+      margin-top: 2px;
+    }
+
+    .filter-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .filter-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      flex-shrink: 0;
+      border: 1px solid rgba(255,255,255,0.25);
+    }
+
+    .color-presets {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      margin-top: 4px;
+    }
+
+    .color-swatch-btn {
+      width: 22px;
+      height: 22px;
+      padding: 0;
+      border-radius: 2px;
+      border: 1px solid var(--border);
+      cursor: pointer;
+    }
+    .color-swatch-btn:hover { transform: scale(1.1); border-color: var(--accent); }
+
+    .mobile-float-cta {
+      display: none;
+      position: fixed;
+      bottom: 14px;
+      left: 14px;
+      z-index: 90;
+      padding: 9px 14px;
+      background: var(--accent);
+      color: #12100e;
+      border: 1px solid rgba(0,0,0,0.25);
+      border-radius: 3px;
+      font-size: 0.78rem;
+      font-weight: 800;
+      box-shadow: 0 8px 22px rgba(0,0,0,0.5);
+    }
+    body.light-theme .mobile-float-cta { color: #fdf8ef; }
+    @media (max-width: 940px) {
+      .mobile-float-cta.visible { display: inline-flex; align-items: center; gap: 5px; }
+    }
+
     @media (prefers-reduced-motion: reduce) {
       *, *::before, *::after {
         animation-duration: 0.01ms !important;
@@ -1414,15 +1527,15 @@
     .social-icon-btn {
       display: inline-flex;
       align-items: center;
-      gap: 6px;
-      padding: 6px 10px;
-      border-radius: 8px;
+      justify-content: center;
+      width: 34px;
+      height: 34px;
+      padding: 0;
+      border-radius: 3px;
       background: var(--card);
       border: 1px solid var(--border);
       color: var(--muted);
       text-decoration: none;
-      font-size: 0.74rem;
-      font-weight: 600;
       transition: 0.2s;
       cursor: pointer;
     }
@@ -1478,6 +1591,7 @@
   </style>
 </head>
 <body>
+  <div class="status" id="statusMsg"></div>
 
   <div class="issue-bar">
     <span dir="ltr">VOL. 01 • ISSUE 58 • 75 STUDENTS</span>
@@ -1498,10 +1612,10 @@
         <span class="template-label">النموذج:</span>
         <div class="template-pills" id="templatePills">
           <button type="button" class="tpl-btn active" data-tpl="1" data-src="frame.png" title="النموذج 1 (frame.png)">1</button>
-          <button type="button" class="tpl-btn" data-tpl="2" data-src="frame2.png" title="محجوز — أضف frame2.png لتفعيله" disabled>2</button>
-          <button type="button" class="tpl-btn" data-tpl="3" data-src="frame3.png" title="محجوز — أضف frame3.png لتفعيله" disabled>3</button>
-          <button type="button" class="tpl-btn" data-tpl="4" data-src="frame4.png" title="محجوز — أضف frame4.png لتفعيله" disabled>4</button>
-          <button type="button" class="tpl-btn" data-tpl="5" data-src="frame5.png" title="محجوز — أضف frame5.png لتفعيله" disabled>5</button>
+          <button type="button" class="tpl-btn" data-tpl="2" data-src="frame2.png" title="محجوز — أضف frame2.png لتفعيله" disabled>2<svg viewBox="0 0 24 24" style="width:9px;height:9px;margin-right:2px;stroke:currentColor;fill:none;stroke-width:2.4;"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg></button>
+          <button type="button" class="tpl-btn" data-tpl="3" data-src="frame3.png" title="محجوز — أضف frame3.png لتفعيله" disabled>3<svg viewBox="0 0 24 24" style="width:9px;height:9px;margin-right:2px;stroke:currentColor;fill:none;stroke-width:2.4;"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg></button>
+          <button type="button" class="tpl-btn" data-tpl="4" data-src="frame4.png" title="محجوز — أضف frame4.png لتفعيله" disabled>4<svg viewBox="0 0 24 24" style="width:9px;height:9px;margin-right:2px;stroke:currentColor;fill:none;stroke-width:2.4;"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg></button>
+          <button type="button" class="tpl-btn" data-tpl="5" data-src="frame5.png" title="محجوز — أضف frame5.png لتفعيله" disabled>5<svg viewBox="0 0 24 24" style="width:9px;height:9px;margin-right:2px;stroke:currentColor;fill:none;stroke-width:2.4;"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg></button>
           <!-- لتفعيل زر القالب المخصص مستقبلاً: احذف style الخاص بالإغلاق أو غيّر pointer-events إلى auto -->
           <label class="tpl-btn" id="customFrameLabel" for="frameInput" title="مغلق حالياً" style="border-style:dashed; opacity:0.35; cursor:not-allowed; pointer-events:none;">+</label>
           <button type="button" class="tpl-btn" id="openGuideBtn" title="دليل الاستخدام السريع" style="color:var(--accent);">؟</button>
@@ -1511,6 +1625,10 @@
       <div class="canvas-stage">
         <canvas id="editorCanvas" width="960" height="1280"></canvas>
         <div class="drop-overlay">أفلت الصورة هنا لوضعها في القالب</div>
+      </div>
+      <div class="canvas-info-bar" dir="ltr">
+        <span id="canvasDimInfo">960 × 1280 px</span>
+        <span id="canvasZoomInfo">Zoom: 100%</span>
       </div>
 
       <div class="canvas-toolbar">
@@ -1585,15 +1703,44 @@
       <div class="tabs">
         <button type="button" class="tab-btn active" data-tab="tab-photo"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5L5 21"/></svg><span>الصورة</span></button>
         <button type="button" class="tab-btn" data-tab="tab-name"><svg viewBox="0 0 24 24"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg><span>الاسم</span></button>
-        <button type="button" class="tab-btn" data-tab="tab-stickers"><svg viewBox="0 0 24 24"><path d="M12 2l3 6 6 .9-4.5 4.3 1.1 6.2L12 16.5 6.4 19.4l1.1-6.2L3 8.9 9 8z"/></svg><span>الاستيكرات</span></button>
+        <button type="button" class="tab-btn" data-tab="tab-stickers"><svg viewBox="0 0 24 24"><path d="M12 2l3 6 6 .9-4.5 4.3 1.1 6.2L12 16.5 6.4 19.4l1.1-6.2L3 8.9 9 8z"/></svg><span>الاستيكرات <span id="stickerCountBadge"></span></span></button>
         <button type="button" class="tab-btn" data-tab="tab-batch"><svg viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg><span>جماعي</span></button>
       </div>
 
       <!-- تبويب 1: الصورة والألوان -->
       <div class="tab-content active" id="tab-photo">
+        <div class="sub-header">القص والحجم</div>
         <div class="grid-2">
           <button type="button" class="btn-secondary" id="tabCropBtn">قص وتدوير الصورة</button>
           <button type="button" class="btn-secondary" id="fitBtn">ملء الإطار تلقائياً</button>
+        </div>
+
+        <div class="grid-2" style="align-items:end;">
+          <button type="button" class="btn-secondary" id="removeBgBtn" style="height:38px;">عزل الخلفية (AI)</button>
+          <div class="control-group">
+            <label for="bgFillSelect">خلفية العزل</label>
+            <select id="bgFillSelect">
+              <option value="transparent" selected>شفاف (لون الإطار)</option>
+              <option value="#dfd1b8">بيج أرشيفي</option>
+              <option value="#2b2620">رمادي داكن</option>
+              <option value="#4a3728">بني كلاسيكي</option>
+            </select>
+          </div>
+        </div>
+        <div class="grid-2" style="align-items:center;">
+          <label class="checkbox-row">
+            <input type="checkbox" id="cutoutBorderChk" />
+            <span>إطار قصاصة كولاج حول الشخص</span>
+          </label>
+          <select id="cutoutBorderColor">
+            <option value="#f8f2e6" selected>أبيض ورقي</option>
+            <option value="#efe3ca">كريمي أرشيفي</option>
+            <option value="#d4a359">ذهبي</option>
+          </select>
+        </div>
+        <div id="bgProgressWrap" style="display:none; flex-direction:column; gap:4px;">
+          <div class="quick-progress-track"><div class="quick-progress-fill" id="bgProgressFill"></div></div>
+          <div id="bgProgressText" style="font-size:0.74rem; color:var(--muted); text-align:center;">جاري تحضير نموذج الذكاء الاصطناعي...</div>
         </div>
 
         <div class="grid-2">
@@ -1612,7 +1759,7 @@
           <input type="range" id="texOpacityRange" min="0" max="100" step="5" value="25" />
         </div>
 
-        <div class="divider"></div>
+        <div class="sub-header">الألوان والفلاتر</div>
 
         <div class="control-group">
           <div style="display:flex; justify-content:space-between; align-items:center;">
@@ -1621,13 +1768,13 @@
           </div>
           <input type="hidden" id="filterSelect" value="vintage" />
           <div class="filter-chips" id="filterChips">
-            <button type="button" class="filter-chip active" data-filter="vintage">عتيق دافئ</button>
-            <button type="button" class="filter-chip" data-filter="warm_film">فيلم دافئ</button>
-            <button type="button" class="filter-chip" data-filter="archive_high">تباين عالي</button>
-            <button type="button" class="filter-chip" data-filter="bw">أبيض وأسود</button>
-            <button type="button" class="filter-chip" data-filter="sepia">سيبيا</button>
-            <button type="button" class="filter-chip" data-filter="soft">هادئ</button>
-            <button type="button" class="filter-chip" data-filter="none">أصلي</button>
+            <button type="button" class="filter-chip active" data-filter="vintage"><span class="filter-dot" style="background:#c49a5c;"></span><span>عتيق دافئ</span></button>
+            <button type="button" class="filter-chip" data-filter="warm_film"><span class="filter-dot" style="background:#d99b52;"></span><span>فيلم دافئ</span></button>
+            <button type="button" class="filter-chip" data-filter="archive_high"><span class="filter-dot" style="background:#7a6248;"></span><span>تباين عالي</span></button>
+            <button type="button" class="filter-chip" data-filter="bw"><span class="filter-dot" style="background:#888888;"></span><span>أبيض وأسود</span></button>
+            <button type="button" class="filter-chip" data-filter="sepia"><span class="filter-dot" style="background:#8c633e;"></span><span>سيبيا</span></button>
+            <button type="button" class="filter-chip" data-filter="soft"><span class="filter-dot" style="background:#a69b8d;"></span><span>هادئ</span></button>
+            <button type="button" class="filter-chip" data-filter="none"><span class="filter-dot" style="background:#ffffff;"></span><span>أصلي</span></button>
           </div>
         </div>
 
@@ -1708,6 +1855,13 @@
           <div class="control-group">
             <label for="nameColor">لون الاسم</label>
             <input type="color" id="nameColor" value="#1a1612" />
+            <div class="color-presets" id="nameColorPresets">
+              <button type="button" class="color-swatch-btn" data-color="#1a1612" style="background:#1a1612;" title="أسود فحمي"></button>
+              <button type="button" class="color-swatch-btn" data-color="#4a2c18" style="background:#4a2c18;" title="بني داكن"></button>
+              <button type="button" class="color-swatch-btn" data-color="#8e2b22" style="background:#8e2b22;" title="أحمر أرشيفي"></button>
+              <button type="button" class="color-swatch-btn" data-color="#1b2a4a" style="background:#1b2a4a;" title="كحلي"></button>
+              <button type="button" class="color-swatch-btn" data-color="#a67428" style="background:#a67428;" title="ذهبي"></button>
+            </div>
           </div>
         </div>
 
@@ -1792,7 +1946,8 @@
           </div>
         </div>
 
-        <div class="sticker-grid" id="stickerGrid" style="max-height:200px; overflow-y:auto; padding:2px;"></div>
+        <input type="text" id="stickerSearchInput" placeholder="ابحث عن استيكر..." />
+        <div class="sticker-grid" id="stickerGrid" style="max-height:190px; overflow-y:auto; padding:2px;"></div>
 
         <div class="upload-row" style="grid-template-columns:1fr auto;">
           <input type="text" id="customStickerInput" placeholder="أو اكتب استيكر مخصص..." maxlength="36" />
@@ -1803,20 +1958,34 @@
           <div class="batch-empty" style="padding:6px;">لا توجد استيكرات مضافة حالياً</div>
         </div>
 
-        <div class="control-group">
-          <label for="stickerFontSelect">تخصيص خط الاستيكر المحدد</label>
-          <select id="stickerFontSelect">
-            <option value="auto" selected>تلقائي (يتبع الخط العام)</option>
-            <option value="Aref Ruqaa">رقعة عربي (Aref Ruqaa)</option>
-            <option value="Cairo">عربي حديث (Cairo)</option>
-            <option value="Rakkas">أفيشات عربي (Rakkas)</option>
-            <option value="Amiri">أرشيفي كلاسيكي (Amiri)</option>
-            <option value="Playfair Display">كلاسيكي إنجليزي (Playfair)</option>
-            <option value="Special Elite">آلة كاتبة عتيقة (Special Elite)</option>
-            <option value="Caveat">يدوي إنجليزي (Caveat)</option>
-            <option value="Permanent Marker">توقيع جريء (Permanent Marker)</option>
-            <option value="Viner Hand ITC">Viner Hand ITC</option>
-          </select>
+        <div class="grid-2">
+          <div class="control-group">
+            <label for="stickerFontSelect">خط الاستيكر المحدد</label>
+            <select id="stickerFontSelect">
+              <option value="auto" selected>تلقائي (يتبع الخط العام)</option>
+              <option value="Aref Ruqaa">رقعة عربي (Aref Ruqaa)</option>
+              <option value="Cairo">عربي حديث (Cairo)</option>
+              <option value="Rakkas">أفيشات عربي (Rakkas)</option>
+              <option value="Amiri">أرشيفي كلاسيكي (Amiri)</option>
+              <option value="Playfair Display">كلاسيكي إنجليزي (Playfair)</option>
+              <option value="Special Elite">آلة كاتبة عتيقة (Special Elite)</option>
+              <option value="Caveat">يدوي إنجليزي (Caveat)</option>
+              <option value="Permanent Marker">توقيع جريء (Permanent Marker)</option>
+              <option value="Viner Hand ITC">Viner Hand ITC</option>
+            </select>
+          </div>
+          <div class="control-group">
+            <label for="stickerPaperSelect">نوع ورقة الاستيكر</label>
+            <select id="stickerPaperSelect">
+              <option value="cream">ورق كريمي</option>
+              <option value="kraft">ورق كرافت</option>
+              <option value="lined">ورق مسطّر</option>
+              <option value="crimson">أحمر أرشيفي</option>
+              <option value="dark">أسود داكن</option>
+              <option value="seal">ختم دائري</option>
+              <option value="stamp">طابع بريد</option>
+            </select>
+          </div>
         </div>
 
         <div class="grid-2">
@@ -1825,9 +1994,13 @@
             <input type="range" id="stickerScaleRange" min="45" max="170" step="5" value="100" />
           </div>
           <div class="control-group">
-            <label>ميلان الاستيكر <span id="stickerRotVal">-5°</span></label>
-            <input type="range" id="stickerRotRange" min="-45" max="45" step="1" value="-5" />
+            <label>حجم نص الاستيكر <span id="stickerTextScaleVal">100%</span></label>
+            <input type="range" id="stickerTextScaleRange" min="60" max="150" step="5" value="100" />
           </div>
+        </div>
+        <div class="control-group">
+          <label>ميلان الاستيكر <span id="stickerRotVal">-5°</span></label>
+          <input type="range" id="stickerRotRange" min="-45" max="45" step="1" value="-5" />
         </div>
 
         <div class="grid-2">
@@ -1886,10 +2059,12 @@
 
         <div class="divider" style="margin:2px 0;"></div>
         <button type="button" class="btn-secondary btn-sm" id="factoryResetBtn" style="width:100%; background:transparent; border-color:rgba(255,255,255,0.08); color:#7b7367; font-size:0.74rem;">إعادة الموقع للحالة الافتراضية (مسح كل التعديلات)</button>
-        <div class="status" id="statusMsg"></div>
+
       </div>
     </div>
   </div>
+
+  <button type="button" class="mobile-float-cta" id="mobileFloatCta">إرسال للدرايف ↑</button>
 
   <!-- التذييل وحقوق الطبع والنشر وحسابات التواصل -->
   <footer class="site-footer">
@@ -1904,27 +2079,21 @@
         <div class="social-links" dir="ltr">
           <a class="social-icon-btn" href="https://www.facebook.com/moaysh8" target="_blank" rel="noopener noreferrer" title="Facebook: @moaysh8" aria-label="Facebook">
             <svg viewBox="0 0 24 24"><path d="M14 13.5h2.5l1-4H14v-2c0-1.03 0-2 2-2h1.5V2.14c-.326-.043-1.557-.14-2.857-.14C11.928 2 10 3.657 10 6.7v2.8H7v4h3V22h4v-8.5z"/></svg>
-            <span>Facebook</span>
           </a>
           <button type="button" class="social-icon-btn" id="waCopyBtn" title="WhatsApp: @moaysh8 (اضغط للنسخ)" aria-label="WhatsApp">
             <svg viewBox="0 0 24 24"><path d="M12.04 2c-5.46 0-9.91 4.45-9.91 9.91 0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.816 9.816 0 0 0 12.04 2zm5.82 14.13c-.24.68-1.41 1.3-1.95 1.38-.5.08-1.13.11-1.82-.11-.42-.13-.96-.31-1.65-.61-2.9-1.25-4.79-4.17-4.94-4.36-.14-.19-1.18-1.57-1.18-3 0-1.43.75-2.13 1.01-2.42.27-.29.58-.36.78-.36.19 0 .39 0 .56.01.18.01.42-.07.66.5.24.58.82 2 .89 2.15.07.15.12.32.02.51-.1.19-.15.32-.29.49-.15.17-.31.38-.44.51-.15.15-.3.31-.13.6.17.29.75 1.24 1.62 2.01 1.11.99 2.05 1.3 2.34 1.44.29.15.46.12.63-.07.17-.19.72-.84.91-1.13.19-.29.39-.24.65-.15.27.1 1.69.8 1.98.94.29.15.48.22.55.34.07.12.07.7-.17 1.38z"/></svg>
-            <span>WhatsApp</span>
           </button>
           <a class="social-icon-btn" href="https://www.instagram.com/moaysh8" target="_blank" rel="noopener noreferrer" title="Instagram: @moaysh8" aria-label="Instagram">
             <svg viewBox="0 0 24 24"><path d="M7.8 2h8.4C19.4 2 22 4.6 22 7.8v8.4a5.8 5.8 0 0 1-5.8 5.8H7.8C4.6 22 2 19.4 2 16.2V7.8A5.8 5.8 0 0 1 7.8 2m-.2 2A3.6 3.6 0 0 0 4 7.6v8.8C4 18.39 5.61 20 7.6 20h8.8a3.6 3.6 0 0 0 3.6-3.6V7.6C20 5.61 18.39 4 16.4 4H7.6m9.65 1.5a1.25 1.25 0 0 1 1.25 1.25A1.25 1.25 0 0 1 17.25 8 1.25 1.25 0 0 1 16 6.75a1.25 1.25 0 0 1 1.25-1.25M12 7a5 5 0 0 1 5 5 5 5 0 0 1-5 5 5 5 0 0 1-5-5 5 5 0 0 1 5-5m0 2a3 3 0 0 0-3 3 3 3 0 0 0 3 3 3 3 0 0 0 3-3 3 3 0 0 0-3-3z"/></svg>
-            <span>Instagram</span>
           </a>
           <a class="social-icon-btn" href="https://x.com/moaysh8" target="_blank" rel="noopener noreferrer" title="X (Twitter): @moaysh8" aria-label="X / Twitter">
             <svg viewBox="0 0 24 24"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
-            <span>X</span>
           </a>
           <a class="social-icon-btn" href="https://www.youtube.com/@moaysh8" target="_blank" rel="noopener noreferrer" title="YouTube: @moaysh8" aria-label="YouTube">
             <svg viewBox="0 0 24 24"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg>
-            <span>YouTube</span>
           </a>
           <a class="social-icon-btn" href="https://www.linkedin.com/in/moaymanshams" target="_blank" rel="noopener noreferrer" title="LinkedIn: moaymanshams" aria-label="LinkedIn">
             <svg viewBox="0 0 24 24"><path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z"/></svg>
-            <span>LinkedIn</span>
           </a>
         </div>
       </div>
@@ -2003,9 +2172,12 @@
         <button type="button" class="btn-secondary btn-sm" data-aspect="1">مربع (1:1)</button>
         <button type="button" class="btn-secondary btn-sm" data-aspect="0">قص حر (Free)</button>
         <button type="button" class="btn-secondary btn-sm" id="cropRotateBtn">تدوير 90° ↻</button>
+        <button type="button" class="btn-secondary btn-sm" id="cropFlipBtn">عكس</button>
+        <button type="button" class="btn-secondary btn-sm" id="cropZoomInBtn">+</button>
+        <button type="button" class="btn-secondary btn-sm" id="cropZoomOutBtn">-</button>
       </div>
-      <div class="crop-canvas-wrap">
-        <canvas id="cropCanvas"></canvas>
+      <div class="crop-canvas-wrap" style="min-height:260px;">
+        <img id="cropTargetImg" alt="Crop" style="max-width:100%; max-height:54vh; display:block;" />
       </div>
       <div class="grid-2">
         <button type="button" class="btn-secondary" id="cancelCropBtn">إلغاء</button>
@@ -2167,6 +2339,20 @@
     const frameImg = new Image();
     let frameLoaded = false;
     let frameFailed = false;
+    const frameBgImg = new Image();
+    let frameBgLoaded = false;
+    frameBgImg.onload = () => {
+      frameBgLoaded = true;
+      render();
+    };
+    frameBgImg.onerror = () => {
+      frameBgLoaded = false;
+    };
+    function loadFrameBg(src) {
+      frameBgLoaded = false;
+      if (!src || src.startsWith('data:')) return;
+      frameBgImg.src = src.replace(/(\.[^.]+)$/, '_bg$1');
+    }
     frameImg.onload = () => {
       frameLoaded = true;
       frameFailed = false;
@@ -2182,6 +2368,7 @@
       render();
     };
     frameImg.src = 'frame.png';
+    loadFrameBg('frame.png');
 
     // Auto-detect additional templates (frame2.png .. frame5.png)
     document.querySelectorAll('#templatePills .tpl-btn[data-tpl]').forEach(btn => {
@@ -2200,6 +2387,7 @@
         btn.classList.add('active');
         frameLoaded = false;
         frameFailed = false;
+        loadFrameBg(btn.dataset.src);
         canvas.classList.add('tpl-fading');
         frameImg.src = src;
         setTimeout(() => canvas.classList.remove('tpl-fading'), 220);
@@ -2215,6 +2403,7 @@
 
     let rawUserImg = null;
     let userImg = null;
+    let cutoutUserImg = null;
     let isComparing = false;
     let splitCompareActive = false;
     let splitRatio = 0.5;
@@ -2439,6 +2628,11 @@
       ctx.clearRect(0, 0, W, H);
       ctx.fillStyle = '#26221d';
       ctx.fillRect(0, 0, W, H);
+
+      // 0. الطبقة الخلفية للقالب (إن وُجدت)
+      if (frameBgLoaded && frameBgImg.complete && frameBgImg.naturalWidth > 0) {
+        ctx.drawImage(frameBgImg, 0, 0, W, H);
+      }
 
       const winX = W * PHOTO_WINDOW.xRatio;
       const winY = H * PHOTO_WINDOW.yRatio;
@@ -2676,6 +2870,11 @@
         fontPrevEl.style.fontFamily = fontSpec.family;
       }
 
+      const dimEl = document.getElementById('canvasDimInfo');
+      if (dimEl) dimEl.textContent = `${W} × ${H} px`;
+      const zInfoEl = document.getElementById('canvasZoomInfo');
+      if (zInfoEl) zInfoEl.textContent = `Zoom: ${Math.round(imgState.scale * 100)}%`;
+
       checkImageQuality();
     }
 
@@ -2708,6 +2907,14 @@
         ctx.scale(sc, sc);
         ctx.globalAlpha = 0.96;
 
+        const lines = st.lines || [st.label];
+        const isAr = /[\u0600-\u06FF]/.test(lines.join(' '));
+        const chosenStFont = (!st.font || st.font === 'auto')
+          ? (isAr ? stickerDefaultArFont.value : stickerDefaultEnFont.value)
+          : st.font;
+        const stWeight = (chosenStFont === 'Rakkas' || chosenStFont === 'Special Elite' || chosenStFont === 'Permanent Marker' || chosenStFont === 'Viner Hand ITC') ? '400' : '700';
+        const txtScale = st.fontScale || 1;
+
         if (st.style === 'seal') {
           ctx.strokeStyle = '#6f261e';
           ctx.fillStyle = 'rgba(245, 236, 218, 0.92)';
@@ -2723,40 +2930,43 @@
           ctx.fillStyle = '#6f261e';
           ctx.textAlign = 'center';
           ctx.textBaseline = 'middle';
-          ctx.font = `700 15px 'Playfair Display', serif`;
-          ctx.fillText(st.lines[0] || '', 0, -12);
-          ctx.font = `700 13px 'Roboto Mono', monospace`;
-          ctx.fillText(st.lines[1] || '', 0, 12);
+          const sealFontSize = Math.round((isAr ? 16 : 15) * txtScale);
+          ctx.font = `${stWeight} ${sealFontSize}px '${chosenStFont}', sans-serif`;
+          const lineH = sealFontSize * 1.25;
+          const startY = -((lines.length - 1) * lineH) / 2;
+          lines.forEach((ln, i) => {
+            ctx.fillText(ln, 0, startY + i * lineH, 92);
+          });
         } else if (st.style === 'stamp') {
           ctx.fillStyle = '#f4ead5';
           ctx.strokeStyle = '#7b2920';
           ctx.lineWidth = 3;
-          ctx.fillRect(-62, -46, 124, 92);
+          ctx.fillRect(-66, -48, 132, 96);
           ctx.setLineDash([5, 4]);
-          ctx.strokeRect(-56, -40, 112, 80);
+          ctx.strokeRect(-60, -42, 120, 84);
           ctx.setLineDash([]);
           ctx.fillStyle = '#7b2920';
           ctx.textAlign = 'center';
           ctx.textBaseline = 'middle';
-          ctx.font = `700 20px 'Playfair Display', serif`;
-          ctx.fillText(st.lines[0] || 'ISSUE', 0, -14);
-          ctx.font = `700 22px 'Playfair Display', serif`;
-          ctx.fillText(st.lines[1] || 'No. 58', 0, 14);
+          const stampFontSize = Math.round((isAr ? 18 : 19) * txtScale);
+          ctx.font = `${stWeight} ${stampFontSize}px '${chosenStFont}', sans-serif`;
+          const lineH = stampFontSize * 1.25;
+          const startY = -((lines.length - 1) * lineH) / 2;
+          lines.forEach((ln, i) => {
+            ctx.fillText(ln, 0, startY + i * lineH, 110);
+          });
         } else {
           // Paper scrap style: cream, kraft, lined, crimson, dark
-          const lines = st.lines || [st.label];
-          const isAr = /[\u0600-\u06FF]/.test(lines.join(' '));
-          const chosenStFont = (!st.font || st.font === 'auto')
-            ? (isAr ? stickerDefaultArFont.value : stickerDefaultEnFont.value)
-            : st.font;
-          const stWeight = (chosenStFont === 'Rakkas' || chosenStFont === 'Special Elite' || chosenStFont === 'Permanent Marker' || chosenStFont === 'Viner Hand ITC') ? '400' : '700';
-          const fontSize = isAr ? (chosenStFont === 'Aref Ruqaa' ? 23 : 21) : (chosenStFont === 'Viner Hand ITC' ? 22 : 19);
-          const fontStr = `${stWeight} ${fontSize}px '${chosenStFont}', sans-serif`;
-          ctx.font = fontStr;
+          const baseSz = isAr ? (chosenStFont === 'Aref Ruqaa' ? 23 : 21) : (chosenStFont === 'Viner Hand ITC' ? 22 : 19);
+          ctx.font = `${stWeight} ${baseSz}px '${chosenStFont}', sans-serif`;
           const maxLineW = Math.max(...lines.map(l => ctx.measureText(l).width), 70);
-          const lineH = fontSize * 1.32;
+          const baseLineH = baseSz * 1.32;
           const boxW = maxLineW + 34;
-          const boxH = lines.length * lineH + 20;
+          const boxH = lines.length * baseLineH + 20;
+
+          const fontSize = Math.round(baseSz * txtScale);
+          const lineH = fontSize * 1.25;
+          ctx.font = `${stWeight} ${fontSize}px '${chosenStFont}', sans-serif`;
 
           const themes = {
             cream:   { bg: '#f4ead5', fg: '#1b1815', border: 'rgba(85,68,48,0.28)' },
@@ -2802,7 +3012,7 @@
           ctx.textBaseline = 'middle';
           const startY = -((lines.length - 1) * lineH) / 2;
           lines.forEach((ln, i) => {
-            ctx.fillText(ln, 0, startY + i * lineH + (isAr ? 1 : 0));
+            ctx.fillText(ln, 0, startY + i * lineH + (isAr ? 1 : 0), boxW - 14);
           });
         }
         ctx.restore();
@@ -2820,6 +3030,7 @@
         img.onload = () => {
           rawUserImg = img;
           userImg = img;
+          cutoutUserImg = null;
           fitImageToWindow();
           updateStepStatus();
           pushHistory();
@@ -3812,9 +4023,17 @@
     const customStickerInput = document.getElementById('customStickerInput');
     const stickerDefaultArFont = document.getElementById('stickerDefaultArFont');
     const stickerDefaultEnFont = document.getElementById('stickerDefaultEnFont');
+    const stickerTextScaleRange = document.getElementById('stickerTextScaleRange');
+    const stickerTextScaleVal = document.getElementById('stickerTextScaleVal');
     const stickerFontSelect = document.getElementById('stickerFontSelect');
+    const stickerPaperSelect = document.getElementById('stickerPaperSelect');
+    const stickerSearchInput = document.getElementById('stickerSearchInput');
+    const stickerCountBadge = document.getElementById('stickerCountBadge');
 
     function renderActiveStickersList() {
+      if (stickerCountBadge) {
+        stickerCountBadge.textContent = stickers.length > 0 ? `(${stickers.length})` : '';
+      }
       activeStickersListEl.innerHTML = '';
       if (stickers.length === 0) {
         activeStickersListEl.innerHTML = '<div class="batch-empty" style="padding:6px;">لا توجد استيكرات مضافة حالياً</div>';
@@ -3853,9 +4072,16 @@
         const st = stickers[idx];
         stickerScaleRange.value = Math.round(st.scale * 100);
         stickerScaleVal.textContent = stickerScaleRange.value + '%';
+        updateRangeFill(stickerScaleRange);
+        stickerTextScaleRange.value = Math.round((st.fontScale || 1) * 100);
+        stickerTextScaleVal.textContent = stickerTextScaleRange.value + '%';
+        updateRangeFill(stickerTextScaleRange);
         stickerRotRange.value = st.rot;
         stickerRotVal.textContent = st.rot + '°';
         stickerFontSelect.value = st.font || 'auto';
+        stickerFontSelect.dispatchEvent(new Event('change'));
+        stickerPaperSelect.value = st.style || 'cream';
+        stickerPaperSelect.dispatchEvent(new Event('change'));
       }
       renderActiveStickersList();
     }
@@ -3925,6 +4151,54 @@
 
     stickerDefaultArFont.addEventListener('change', () => { saveSettings(); render(); });
     stickerDefaultEnFont.addEventListener('change', () => { saveSettings(); render(); });
+
+    stickerPaperSelect.addEventListener('change', () => {
+      if (selectedStickerIdx >= 0 && stickers[selectedStickerIdx]) {
+        stickers[selectedStickerIdx].style = stickerPaperSelect.value;
+        pushHistory();
+        render();
+      }
+    });
+
+    if (stickerSearchInput) {
+      stickerSearchInput.addEventListener('input', () => {
+        const q = normalizeArabic(stickerSearchInput.value);
+        stickerGridEl.querySelectorAll('.sticker-btn').forEach(btn => {
+          const hit = !q || normalizeArabic(btn.textContent).includes(q);
+          btn.style.display = hit ? 'flex' : 'none';
+        });
+      });
+    }
+
+    document.querySelectorAll('#nameColorPresets .color-swatch-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        nameColor.value = btn.dataset.color;
+        saveSettings();
+        render();
+      });
+    });
+
+    stickerTextScaleRange.addEventListener('input', () => {
+      stickerTextScaleVal.textContent = stickerTextScaleRange.value + '%';
+      updateRangeFill(stickerTextScaleRange);
+      if (selectedStickerIdx >= 0 && stickers[selectedStickerIdx]) {
+        stickers[selectedStickerIdx].fontScale = parseInt(stickerTextScaleRange.value, 10) / 100;
+        render();
+      }
+    });
+
+    const mobileFloatCta = document.getElementById('mobileFloatCta');
+    const driveBtnEl = document.getElementById('uploadDriveBtn');
+    if (mobileFloatCta && driveBtnEl && 'IntersectionObserver' in window) {
+      const obs = new IntersectionObserver((entries) => {
+        const isDriveBtnVisible = entries[0].isIntersecting;
+        mobileFloatCta.classList.toggle('visible', !isDriveBtnVisible);
+      }, { threshold: 0.1 });
+      obs.observe(driveBtnEl);
+      mobileFloatCta.addEventListener('click', () => {
+        driveBtnEl.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      });
+    }
 
     stickerFontSelect.addEventListener('change', () => {
       if (selectedStickerIdx >= 0 && stickers[selectedStickerIdx]) {
@@ -4006,15 +4280,12 @@
       }, mimeType, quality));
     });
 
-    // ---- Interactive Cropper Modal ----
+    // ---- Professional Cropper.js Modal ----
     const cropModal = document.getElementById('cropModal');
-    const cropCanvas = document.getElementById('cropCanvas');
-    const cropCtx = cropCanvas.getContext('2d');
-    let cropSrcImg = null;
-    let cropAspect = 0.75; // 3:4 default matching frame
-    let cropBox = { x: 0, y: 0, w: 100, h: 100 };
-    let cropDragMode = null; // 'move' | 'tl' | 'tr' | 'bl' | 'br'
-    let cropDragStart = { x: 0, y: 0, box: null };
+    const cropTargetImg = document.getElementById('cropTargetImg');
+    let cropperInst = null;
+    let cropAspect = 0.75;
+    let cropScaleX = 1;
 
     function openCropper() {
       const src = rawUserImg || userImg;
@@ -4022,193 +4293,80 @@
         showStatus('ارفع صورة أولاً لاستخدام أداة القص.', 'error');
         return;
       }
-      cropSrcImg = src;
-      cropCanvas.width = src.width;
-      cropCanvas.height = src.height;
-      initCropBox();
+      if (cropperInst) {
+        cropperInst.destroy();
+        cropperInst = null;
+      }
+      cropScaleX = 1;
+      cropTargetImg.src = src.src;
       cropModal.classList.add('open');
-      renderCropCanvas();
-    }
 
-    function initCropBox() {
-      const W = cropCanvas.width;
-      const H = cropCanvas.height;
-      if (cropAspect > 0) {
-        let w = W * 0.84;
-        let h = w / cropAspect;
-        if (h > H * 0.84) {
-          h = H * 0.84;
-          w = h * cropAspect;
+      const initCropper = () => {
+        if (typeof window.Cropper === 'undefined') {
+          showStatus('تعذر تحميل محرك القص — تأكد من الاتصال بالإنترنت.', 'error');
+          return;
         }
-        cropBox = { x: (W - w) / 2, y: (H - h) / 2, w, h };
-      } else {
-        cropBox = { x: W * 0.08, y: H * 0.08, w: W * 0.84, h: H * 0.84 };
-      }
-    }
-
-    function renderCropCanvas() {
-      if (!cropSrcImg) return;
-      const W = cropCanvas.width;
-      const H = cropCanvas.height;
-      cropCtx.clearRect(0, 0, W, H);
-      cropCtx.drawImage(cropSrcImg, 0, 0);
-
-      // Darken outside crop box
-      cropCtx.save();
-      cropCtx.fillStyle = 'rgba(0, 0, 0, 0.62)';
-      cropCtx.beginPath();
-      cropCtx.rect(0, 0, W, H);
-      cropCtx.rect(cropBox.x, cropBox.y, cropBox.w, cropBox.h);
-      cropCtx.fill('evenodd');
-      cropCtx.restore();
-
-      // Crop border & rule-of-thirds grid
-      cropCtx.save();
-      cropCtx.strokeStyle = '#d4a359';
-      cropCtx.lineWidth = Math.max(2, W * 0.004);
-      cropCtx.strokeRect(cropBox.x, cropBox.y, cropBox.w, cropBox.h);
-
-      cropCtx.strokeStyle = 'rgba(255, 255, 255, 0.25)';
-      cropCtx.lineWidth = Math.max(1, W * 0.002);
-      for (let i = 1; i <= 2; i++) {
-        cropCtx.beginPath();
-        cropCtx.moveTo(cropBox.x + (cropBox.w * i) / 3, cropBox.y);
-        cropCtx.lineTo(cropBox.x + (cropBox.w * i) / 3, cropBox.y + cropBox.h);
-        cropCtx.stroke();
-        cropCtx.beginPath();
-        cropCtx.moveTo(cropBox.x, cropBox.y + (cropBox.h * i) / 3);
-        cropCtx.lineTo(cropBox.x + cropBox.w, cropBox.y + (cropBox.h * i) / 3);
-        cropCtx.stroke();
-      }
-
-      // Corner handles
-      const hs = Math.max(12, W * 0.025);
-      cropCtx.fillStyle = '#d4a359';
-      [
-        [cropBox.x, cropBox.y],
-        [cropBox.x + cropBox.w, cropBox.y],
-        [cropBox.x, cropBox.y + cropBox.h],
-        [cropBox.x + cropBox.w, cropBox.y + cropBox.h]
-      ].forEach(([hx, hy]) => {
-        cropCtx.fillRect(hx - hs / 2, hy - hs / 2, hs, hs);
-      });
-      cropCtx.restore();
-    }
-
-    function getCropCoords(clientX, clientY) {
-      const rect = cropCanvas.getBoundingClientRect();
-      return {
-        x: (clientX - rect.left) * (cropCanvas.width / rect.width),
-        y: (clientY - rect.top) * (cropCanvas.height / rect.height)
+        cropperInst = new window.Cropper(cropTargetImg, {
+          aspectRatio: cropAspect > 0 ? cropAspect : NaN,
+          viewMode: 1,
+          autoCropArea: 0.88,
+          background: false,
+          responsive: true
+        });
       };
-    }
 
-    function detectCropHandle(px, py) {
-      const tol = Math.max(26, cropCanvas.width * 0.055);
-      const { x, y, w, h } = cropBox;
-      if (Math.hypot(px - x, py - y) < tol) return 'tl';
-      if (Math.hypot(px - (x + w), py - y) < tol) return 'tr';
-      if (Math.hypot(px - x, py - (y + h)) < tol) return 'bl';
-      if (Math.hypot(px - (x + w), py - (y + h)) < tol) return 'br';
-      if (px >= x && px <= x + w && py >= y && py <= y + h) return 'move';
-      return null;
-    }
-
-    function onCropStart(clientX, clientY) {
-      const p = getCropCoords(clientX, clientY);
-      cropDragMode = detectCropHandle(p.x, p.y);
-      cropDragStart = { x: p.x, y: p.y, box: { ...cropBox } };
-    }
-
-    function onCropMove(clientX, clientY) {
-      if (!cropDragMode) return;
-      const p = getCropCoords(clientX, clientY);
-      const dx = p.x - cropDragStart.x;
-      const dy = p.y - cropDragStart.y;
-      const b = cropDragStart.box;
-      const W = cropCanvas.width;
-      const H = cropCanvas.height;
-      const minS = Math.max(60, Math.min(W, H) * 0.12);
-
-      if (cropDragMode === 'move') {
-        cropBox.x = Math.min(W - b.w, Math.max(0, b.x + dx));
-        cropBox.y = Math.min(H - b.h, Math.max(0, b.y + dy));
+      if (cropTargetImg.complete) {
+        setTimeout(initCropper, 50);
       } else {
-        let nx = b.x, ny = b.y, nw = b.w, nh = b.h;
-        if (cropDragMode.includes('l')) { nx = Math.min(b.x + b.w - minS, Math.max(0, b.x + dx)); nw = b.x + b.w - nx; }
-        if (cropDragMode.includes('r')) { nw = Math.min(W - b.x, Math.max(minS, b.w + dx)); }
-        if (cropDragMode.includes('t')) { ny = Math.min(b.y + b.h - minS, Math.max(0, b.y + dy)); nh = b.y + b.h - ny; }
-        if (cropDragMode.includes('b')) { nh = Math.min(H - b.y, Math.max(minS, b.h + dy)); }
-
-        if (cropAspect > 0) {
-          nh = nw / cropAspect;
-          if (ny + nh > H) { nh = H - ny; nw = nh * cropAspect; }
-        }
-        cropBox = { x: nx, y: ny, w: nw, h: nh };
+        cropTargetImg.onload = () => setTimeout(initCropper, 50);
       }
-      renderCropCanvas();
     }
 
-    cropCanvas.addEventListener('mousedown', (e) => onCropStart(e.clientX, e.clientY));
-    window.addEventListener('mousemove', (e) => { if (cropDragMode) onCropMove(e.clientX, e.clientY); });
-    window.addEventListener('mouseup', () => { cropDragMode = null; });
-    cropCanvas.addEventListener('touchstart', (e) => {
-      if (e.touches[0]) onCropStart(e.touches[0].clientX, e.touches[0].clientY);
-    }, { passive: true });
-    cropCanvas.addEventListener('touchmove', (e) => {
-      if (!cropDragMode) return;
-      e.preventDefault();
-      if (e.touches[0]) onCropMove(e.touches[0].clientX, e.touches[0].clientY);
-    }, { passive: false });
-    cropCanvas.addEventListener('touchend', () => { cropDragMode = null; });
+    function closeCropper() {
+      if (cropperInst) {
+        cropperInst.destroy();
+        cropperInst = null;
+      }
+      cropModal.classList.remove('open');
+    }
 
     document.querySelectorAll('.crop-tools [data-aspect]').forEach(btn => {
       btn.addEventListener('click', () => {
         document.querySelectorAll('.crop-tools [data-aspect]').forEach(b => b.classList.remove('active-state'));
         btn.classList.add('active-state');
         cropAspect = parseFloat(btn.dataset.aspect);
-        initCropBox();
-        renderCropCanvas();
+        if (cropperInst) cropperInst.setAspectRatio(cropAspect > 0 ? cropAspect : NaN);
       });
     });
 
     document.getElementById('cropRotateBtn').addEventListener('click', () => {
-      if (!cropSrcImg) return;
-      const rCanvas = document.createElement('canvas');
-      rCanvas.width = cropSrcImg.height;
-      rCanvas.height = cropSrcImg.width;
-      const rCtx = rCanvas.getContext('2d');
-      rCtx.translate(rCanvas.width / 2, rCanvas.height / 2);
-      rCtx.rotate(Math.PI / 2);
-      rCtx.drawImage(cropSrcImg, -cropSrcImg.width / 2, -cropSrcImg.height / 2);
-      const rotated = new Image();
-      rotated.onload = () => {
-        cropSrcImg = rotated;
-        cropCanvas.width = rotated.width;
-        cropCanvas.height = rotated.height;
-        initCropBox();
-        renderCropCanvas();
-      };
-      rotated.src = rCanvas.toDataURL('image/png');
+      if (cropperInst) cropperInst.rotate(90);
+    });
+    document.getElementById('cropFlipBtn').addEventListener('click', () => {
+      if (cropperInst) {
+        cropScaleX *= -1;
+        cropperInst.scaleX(cropScaleX);
+      }
+    });
+    document.getElementById('cropZoomInBtn').addEventListener('click', () => {
+      if (cropperInst) cropperInst.zoom(0.12);
+    });
+    document.getElementById('cropZoomOutBtn').addEventListener('click', () => {
+      if (cropperInst) cropperInst.zoom(-0.12);
     });
 
     document.getElementById('applyCropBtn').addEventListener('click', () => {
-      if (!cropSrcImg) return;
-      const out = document.createElement('canvas');
-      out.width = Math.max(1, Math.round(cropBox.w));
-      out.height = Math.max(1, Math.round(cropBox.h));
-      out.getContext('2d').drawImage(
-        cropSrcImg,
-        cropBox.x, cropBox.y, cropBox.w, cropBox.h,
-        0, 0, out.width, out.height
-      );
+      if (!cropperInst) return;
+      const out = cropperInst.getCroppedCanvas({ imageSmoothingQuality: 'high' });
+      if (!out) return;
       const croppedImg = new Image();
       croppedImg.onload = () => {
         userImg = croppedImg;
         fitImageToWindow();
+        updateStepStatus();
         pushHistory();
         render();
-        cropModal.classList.remove('open');
+        closeCropper();
         dropZone.classList.remove('snap-flash');
         void dropZone.offsetWidth;
         dropZone.classList.add('snap-flash');
@@ -4219,8 +4377,149 @@
 
     document.getElementById('openCropBtn').addEventListener('click', openCropper);
     document.getElementById('tabCropBtn').addEventListener('click', openCropper);
-    document.getElementById('closeCropBtn').addEventListener('click', () => cropModal.classList.remove('open'));
-    document.getElementById('cancelCropBtn').addEventListener('click', () => cropModal.classList.remove('open'));
+    document.getElementById('closeCropBtn').addEventListener('click', closeCropper);
+    document.getElementById('cancelCropBtn').addEventListener('click', closeCropper);
+
+    const cutoutBorderChk = document.getElementById('cutoutBorderChk');
+    const cutoutBorderColor = document.getElementById('cutoutBorderColor');
+
+    function applyCutoutBackground() {
+      if (!cutoutUserImg) return;
+      const bgChoice = bgFillSelect.value;
+      const useBorder = cutoutBorderChk.checked;
+      const borderCol = cutoutBorderColor.value || '#f8f2e6';
+      const pad = useBorder ? Math.max(10, Math.round(cutoutUserImg.width * 0.014)) : 0;
+
+      const compC = document.createElement('canvas');
+      compC.width = cutoutUserImg.width + pad * 2;
+      compC.height = cutoutUserImg.height + pad * 2;
+      const cCtx = compC.getContext('2d');
+
+      if (bgChoice !== 'transparent') {
+        cCtx.fillStyle = bgChoice;
+        cCtx.fillRect(0, 0, compC.width, compC.height);
+      }
+
+      if (useBorder) {
+        const silC = document.createElement('canvas');
+        silC.width = compC.width;
+        silC.height = compC.height;
+        const sCtx = silC.getContext('2d');
+        sCtx.filter = `blur(${Math.max(4, Math.round(pad * 0.55))}px)`;
+        sCtx.drawImage(cutoutUserImg, pad, pad);
+        sCtx.filter = 'none';
+
+        const imgData = sCtx.getImageData(0, 0, silC.width, silC.height);
+        const d = imgData.data;
+        const r = parseInt(borderCol.slice(1, 3), 16);
+        const g = parseInt(borderCol.slice(3, 5), 16);
+        const b = parseInt(borderCol.slice(5, 7), 16);
+        for (let i = 0; i < d.length; i += 4) {
+          if (d[i + 3] > 28) {
+            d[i] = r;
+            d[i + 1] = g;
+            d[i + 2] = b;
+            d[i + 3] = 255;
+          } else {
+            d[i + 3] = 0;
+          }
+        }
+        sCtx.putImageData(imgData, 0, 0);
+
+        cCtx.save();
+        cCtx.shadowColor = 'rgba(0, 0, 0, 0.28)';
+        cCtx.shadowBlur = Math.max(6, Math.round(pad * 0.7));
+        cCtx.shadowOffsetY = 3;
+        cCtx.drawImage(silC, 0, 0);
+        cCtx.restore();
+      }
+
+      cCtx.drawImage(cutoutUserImg, pad, pad);
+      const finalImg = new Image();
+      finalImg.onload = () => {
+        userImg = finalImg;
+        fitImageToWindow();
+        pushHistory();
+        render();
+      };
+      finalImg.src = compC.toDataURL('image/png');
+    }
+
+    const removeBgBtn = document.getElementById('removeBgBtn');
+    const bgFillSelect = document.getElementById('bgFillSelect');
+    const bgProgressWrap = document.getElementById('bgProgressWrap');
+    const bgProgressFill = document.getElementById('bgProgressFill');
+    const bgProgressText = document.getElementById('bgProgressText');
+
+    bgFillSelect.addEventListener('change', applyCutoutBackground);
+    cutoutBorderChk.addEventListener('change', applyCutoutBackground);
+    cutoutBorderColor.addEventListener('change', applyCutoutBackground);
+
+    removeBgBtn.addEventListener('click', async () => {
+      const src = userImg || rawUserImg;
+      if (!src) {
+        showStatus('ارفع صورة أولاً لاستخدام عزل الخلفية.', 'error');
+        return;
+      }
+      removeBgBtn.disabled = true;
+      bgProgressWrap.style.display = 'flex';
+      bgProgressFill.style.width = '10%';
+      bgProgressText.textContent = 'جاري تحميل محرك الذكاء الاصطناعي (أول مرة فقط)...';
+
+      try {
+        const mod = await import('https://esm.sh/@imgly/background-removal@1.4.5');
+        const removeBackground = mod.default || mod.removeBackground;
+
+        // Resize to max 1200px for fast, reliable in-browser AI processing
+        const maxDim = 1200;
+        const scale = Math.min(1, maxDim / Math.max(src.width, src.height));
+        const tmpC = document.createElement('canvas');
+        tmpC.width = Math.round(src.width * scale);
+        tmpC.height = Math.round(src.height * scale);
+        tmpC.getContext('2d').drawImage(src, 0, 0, tmpC.width, tmpC.height);
+        const srcBlob = await new Promise(r => tmpC.toBlob(r, 'image/png'));
+
+        const isLocal = location.hostname === 'localhost' || location.hostname === '127.0.0.1';
+        let publicPath = 'https://staticimgly.com/@imgly/background-removal-data/1.4.5/dist/';
+        if (isLocal) {
+          try {
+            const chk = await fetch('./ai-models/resources.json', { method: 'HEAD' });
+            if (chk.ok) publicPath = new URL('./ai-models/', location.href).href;
+          } catch (e) {}
+        }
+        const resultBlob = await removeBackground(srcBlob, {
+          model: 'small',
+          publicPath,
+          progress: (key, current, total) => {
+            if (total > 0) {
+              const pct = Math.min(98, Math.max(12, Math.round((current / total) * 100)));
+              bgProgressFill.style.width = pct + '%';
+              bgProgressText.textContent = `جاري عزل الخلفية... ${pct}%`;
+            }
+          }
+        });
+
+        const cutUrl = URL.createObjectURL(resultBlob);
+        const cutImg = new Image();
+        cutImg.onload = () => {
+          URL.revokeObjectURL(cutUrl);
+          cutoutUserImg = cutImg;
+          applyCutoutBackground();
+          showStatus('تم عزل الخلفية بنجاح ✓', 'success', 2800);
+        };
+        cutImg.src = cutUrl;
+      } catch (err) {
+        if (location.protocol === 'file:') {
+          showStatus('عزل الخلفية يعمل من رابط الموقع (GitHub Pages) وليس من فتح الملف محلياً.', 'error', 5000);
+        } else {
+          showStatus(`تعذر عزل الخلفية (${err.message || 'خطأ شبكة'}) — تأكد من الاتصال بالإنترنت.`, 'error', 4500);
+        }
+      } finally {
+        removeBgBtn.disabled = false;
+        bgProgressWrap.style.display = 'none';
+        bgProgressFill.style.width = '0%';
+      }
+    });
 
     document.getElementById('waCopyBtn').addEventListener('click', () => {
       if (navigator.clipboard) {
@@ -4597,6 +4896,9 @@
       document.fonts.ready.then(() => render());
     }
     fetchCurrentTurn();
+    if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
+      navigator.serviceWorker.register('./sw.js').catch(() => {});
+    }
   </script>
 </body>
 </html>
