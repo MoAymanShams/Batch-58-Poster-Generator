@@ -15,6 +15,27 @@
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/cropperjs/1.6.2/cropper.min.css" />
   <script src="https://cdnjs.cloudflare.com/ajax/libs/cropperjs/1.6.2/cropper.min.js" defer></script>
   <style>
+    @font-face {
+      font-family: 'Thmanyah Serif Display';
+      src: url('fonts/thmanyahserifdisplay-Regular.woff2') format('woff2');
+      font-weight: 400;
+      font-style: normal;
+      font-display: swap;
+    }
+    @font-face {
+      font-family: 'Thmanyah Serif Display';
+      src: url('fonts/thmanyahserifdisplay-Bold.woff2') format('woff2');
+      font-weight: 700;
+      font-style: normal;
+      font-display: swap;
+    }
+    @font-face {
+      font-family: 'Thmanyah Sans';
+      src: url('fonts/thmanyahsans-Bold.woff2') format('woff2');
+      font-weight: 700;
+      font-style: normal;
+      font-display: swap;
+    }
     /* فعّل هذا الجزء إذا وضعت ملف الخط بجانب index.html لضمان عمله على كل الأجهزة */
     /*
     @font-face {
@@ -420,6 +441,10 @@
       cursor: not-allowed;
       background: #14120f;
       color: var(--muted);
+    }
+
+    .tpl-btn:not(:disabled) svg {
+      display: none;
     }
 
     canvas {
@@ -1715,34 +1740,6 @@
           <button type="button" class="btn-secondary" id="fitBtn">ملء الإطار تلقائياً</button>
         </div>
 
-        <div class="grid-2" style="align-items:end;">
-          <button type="button" class="btn-secondary" id="removeBgBtn" style="height:38px;">عزل الخلفية (AI)</button>
-          <div class="control-group">
-            <label for="bgFillSelect">خلفية العزل</label>
-            <select id="bgFillSelect">
-              <option value="transparent" selected>شفاف (لون الإطار)</option>
-              <option value="#dfd1b8">بيج أرشيفي</option>
-              <option value="#2b2620">رمادي داكن</option>
-              <option value="#4a3728">بني كلاسيكي</option>
-            </select>
-          </div>
-        </div>
-        <div class="grid-2" style="align-items:center;">
-          <label class="checkbox-row">
-            <input type="checkbox" id="cutoutBorderChk" />
-            <span>إطار قصاصة كولاج حول الشخص</span>
-          </label>
-          <select id="cutoutBorderColor">
-            <option value="#f8f2e6" selected>أبيض ورقي</option>
-            <option value="#efe3ca">كريمي أرشيفي</option>
-            <option value="#d4a359">ذهبي</option>
-          </select>
-        </div>
-        <div id="bgProgressWrap" style="display:none; flex-direction:column; gap:4px;">
-          <div class="quick-progress-track"><div class="quick-progress-fill" id="bgProgressFill"></div></div>
-          <div id="bgProgressText" style="font-size:0.74rem; color:var(--muted); text-align:center;">جاري تحضير نموذج الذكاء الاصطناعي...</div>
-        </div>
-
         <div class="grid-2">
           <div class="control-group">
             <label>التكبير <span id="zoomVal">100%</span></label>
@@ -1757,6 +1754,70 @@
         <div class="control-group">
           <label>شفافية الملمس الورقي <span id="texOpacityVal">25%</span></label>
           <input type="range" id="texOpacityRange" min="0" max="100" step="5" value="25" />
+        </div>
+
+        <div class="grid-2" style="align-items:center; gap:8px;">
+          <label class="checkbox-row">
+            <input type="checkbox" id="vintagePhotoBorderChk" checked />
+            <span>إطار صورة مطبوعة</span>
+          </label>
+          <select id="vintagePhotoStyle">
+            <option value="collage_tape" selected>كولاج ممزق + لاصق</option>
+            <option value="polaroid">بولارويد معتّق + لاصق</option>
+            <option value="torn_photo">ورق ممزق بدون لاصق</option>
+            <option value="scalloped">حافة موجية قديمة</option>
+          </select>
+        </div>
+
+        <div class="sub-header">إزالة الخلفية والكولاج</div>
+        <div style="display:flex; flex-direction:column; gap:10px; padding:10px; border:1px solid var(--border); border-radius:4px; background:rgba(255,255,255,0.02);">
+          <div class="grid-2" style="align-items:end; gap:8px;">
+            <button type="button" class="btn-secondary" id="removeBgBtn" style="height:36px;">إزالة الخلفية (AI)</button>
+            <div class="control-group">
+              <label for="bgFillSelect">لون الخلفية</label>
+              <select id="bgFillSelect">
+                <option value="transparent" selected>شفاف (لون الإطار)</option>
+                <option value="#dfd1b8">بيج أرشيفي</option>
+                <option value="#2b2620">رمادي داكن</option>
+                <option value="#4a3728">بني كلاسيكي</option>
+              </select>
+            </div>
+          </div>
+
+          <div id="bgProgressWrap" style="display:none; flex-direction:column; gap:4px;">
+            <div class="quick-progress-track"><div class="quick-progress-fill" id="bgProgressFill"></div></div>
+            <div id="bgProgressText" style="font-size:0.74rem; color:var(--muted); text-align:center;">جاري تحضير نموذج الذكاء الاصطناعي...</div>
+          </div>
+
+          <label class="checkbox-row" style="margin-top:2px;">
+            <input type="checkbox" id="cutoutBorderChk" />
+            <span>إطار قصاصة كولاج حول الشخص</span>
+          </label>
+
+          <div id="cutoutOptionsBox" style="display:none; flex-direction:column; gap:8px; padding-top:8px; border-top:1px dashed var(--border);">
+            <div class="grid-2" style="gap:8px;">
+              <div class="control-group">
+                <label for="cutoutBorderColor">لون الإطار</label>
+                <select id="cutoutBorderColor">
+                  <option value="#f8f2e6" selected>أبيض ورقي</option>
+                  <option value="#efe3ca">كريمي أرشيفي</option>
+                  <option value="#d4a359">ذهبي</option>
+                </select>
+              </div>
+              <div class="control-group">
+                <label for="cutoutBorderStyle">نمط الحافة</label>
+                <select id="cutoutBorderStyle">
+                  <option value="torn" selected>ورق ممزق يدوياً</option>
+                  <option value="double">مزدوج بطبقتين</option>
+                  <option value="smooth">ناعم كلاسيكي</option>
+                </select>
+              </div>
+            </div>
+            <div class="control-group">
+              <label>سماكة الإطار <span id="cutoutBorderWidthVal">15px</span></label>
+              <input type="range" id="cutoutBorderWidth" min="6" max="34" step="1" value="15" />
+            </div>
+          </div>
         </div>
 
         <div class="sub-header">الألوان والفلاتر</div>
@@ -1841,6 +1902,8 @@
             <label for="fontSelect">نوع الخط</label>
             <select id="fontSelect">
               <option value="auto" selected>تلقائي حسب اللغة</option>
+              <option value="Thmanyah Serif Display">ثمانية كلاسيكي (Thmanyah Serif)</option>
+              <option value="Thmanyah Sans">ثمانية حديث (Thmanyah Sans)</option>
               <option value="Viner Hand ITC">Viner Hand ITC</option>
               <option value="Caveat">يدوي إنجليزي (Caveat)</option>
               <option value="Special Elite">آلة كاتبة عتيقة (Special Elite)</option>
@@ -1882,16 +1945,16 @@
           <div class="inner">
             <div class="control-group">
               <label>ميلان الاسم <span id="nameRotVal">0.5°</span></label>
-              <input type="range" id="nameRotRange" min="-10" max="10" step="0.5" value="0.5" />
+              <input type="range" id="nameRotRange" min="-25" max="25" step="0.5" value="0.5" />
             </div>
             <div class="grid-2">
               <div class="control-group">
                 <label>موضع الاسم أفقياً <span id="nameXVal">53.5%</span></label>
-                <input type="range" id="nameXRange" min="30" max="75" step="0.5" value="53.5" />
+                <input type="range" id="nameXRange" min="5" max="95" step="0.5" value="53.5" />
               </div>
               <div class="control-group">
                 <label>موضع الاسم عمودياً <span id="nameYVal">78%</span></label>
-                <input type="range" id="nameYRange" min="68" max="85" step="0.5" value="78" />
+                <input type="range" id="nameYRange" min="5" max="95" step="0.5" value="78" />
               </div>
             </div>
             <label class="checkbox-row">
@@ -1901,21 +1964,21 @@
             <div class="grid-2">
               <div class="control-group">
                 <label>الباركود X <span id="barXVal">13.8%</span></label>
-                <input type="range" id="barXRange" min="5" max="25" step="0.2" value="13.8" />
+                <input type="range" id="barXRange" min="5" max="95" step="0.2" value="13.8" />
               </div>
               <div class="control-group">
                 <label>الباركود Y <span id="barYVal">97.2%</span></label>
-                <input type="range" id="barYRange" min="90" max="99" step="0.2" value="97.2" />
+                <input type="range" id="barYRange" min="5" max="99" step="0.2" value="97.2" />
               </div>
             </div>
             <div class="grid-2">
               <div class="control-group">
                 <label>البطاقة الحمراء X <span id="tagXVal">92.2%</span></label>
-                <input type="range" id="tagXRange" min="82" max="98" step="0.2" value="92.2" />
+                <input type="range" id="tagXRange" min="5" max="95" step="0.2" value="92.2" />
               </div>
               <div class="control-group">
                 <label>البطاقة الحمراء Y <span id="tagYVal">97.4%</span></label>
-                <input type="range" id="tagYRange" min="90" max="99" step="0.2" value="97.4" />
+                <input type="range" id="tagYRange" min="5" max="99" step="0.2" value="97.4" />
               </div>
             </div>
           </div>
@@ -2311,15 +2374,15 @@
       const imgData = tCtx.getImageData(0, 0, width, height);
       const data = imgData.data;
       for (let i = 0; i < data.length; i += 4) {
-        const noise = (Math.random() - 0.5) * 26;
+        const noise = (Math.random() - 0.5) * 44;
         data[i] = Math.min(255, Math.max(0, data[i] + noise));
-        data[i + 1] = Math.min(255, Math.max(0, data[i + 1] + noise - 2));
-        data[i + 2] = Math.min(255, Math.max(0, data[i + 2] + noise - 5));
+        data[i + 1] = Math.min(255, Math.max(0, data[i + 1] + noise - 4));
+        data[i + 2] = Math.min(255, Math.max(0, data[i + 2] + noise - 9));
       }
       tCtx.putImageData(imgData, 0, 0);
 
       // Subtle paper fibers
-      tCtx.strokeStyle = 'rgba(130, 105, 75, 0.08)';
+      tCtx.strokeStyle = 'rgba(115, 88, 55, 0.14)';
       tCtx.lineWidth = 1;
       for (let i = 0; i < 160; i++) {
         const x = Math.random() * width;
@@ -2387,6 +2450,7 @@
         btn.classList.add('active');
         frameLoaded = false;
         frameFailed = false;
+        applyTemplateConfig(btn.dataset.tpl);
         loadFrameBg(btn.dataset.src);
         canvas.classList.add('tpl-fading');
         frameImg.src = src;
@@ -2421,12 +2485,69 @@
     let stickers = []; // [{ id, label, lines, style, x, y, scale, rot }]
     let selectedStickerIdx = -1;
 
+    let currentTemplateId = '1';
     const PHOTO_WINDOW = {
       xRatio: 0.045,
       yRatio: 0.045,
       wRatio: 0.91,
       hRatio: 0.68
     };
+    const TEMPLATE_DEFAULTS = {
+      '1': {
+        photoWindow: { xRatio: 0.045, yRatio: 0.045, wRatio: 0.91, hRatio: 0.68 },
+        barX: '13.8', barY: '97.2', tagX: '92.2', tagY: '97.4',
+        nameX: '53.5', nameY: '78', nameRot: '0.5', nameColor: '#1a1612', fontSize: '100',
+        snapX: 54.5,
+        cutoutBorder: false, cutoutColor: '#f8f2e6', cutoutStyle: 'torn', cutoutWidth: '15', warmth: '0',
+        vintageBorder: false
+      },
+      '2': {
+        photoWindow: { xRatio: 0.14, yRatio: 0.13, wRatio: 0.72, hRatio: 0.50 },
+        barX: '13.8', barY: '97.2', tagX: '89.4', tagY: '93.8',
+        nameX: '61.5', nameY: '64.5', nameRot: '-3', nameColor: '#141d29', fontSize: '112',
+        snapX: 61.5,
+        cutoutBorder: true, cutoutColor: '#efe3ca', cutoutStyle: 'torn', cutoutWidth: '14', warmth: '12',
+        vintageBorder: true
+      }
+    };
+
+    function getTemplateDefaults(tplId) {
+      return TEMPLATE_DEFAULTS[String(tplId || '1')] || TEMPLATE_DEFAULTS['1'];
+    }
+
+    function applyTemplateConfig(tplId) {
+      currentTemplateId = String(tplId || '1');
+      const cfg = getTemplateDefaults(currentTemplateId);
+      Object.assign(PHOTO_WINDOW, cfg.photoWindow);
+      barXRange.value = cfg.barX;
+      barYRange.value = cfg.barY;
+      tagXRange.value = cfg.tagX;
+      tagYRange.value = cfg.tagY;
+      nameXRange.value = cfg.nameX;
+      nameYRange.value = cfg.nameY;
+      nameRotRange.value = cfg.nameRot;
+      nameColor.value = cfg.nameColor;
+      fontSelect.value = 'auto';
+      fontSizeRange.value = cfg.fontSize;
+      warmthRange.value = cfg.warmth;
+      if (typeof cutoutBorderChk !== 'undefined' && cutoutBorderChk) {
+        cutoutBorderChk.checked = cfg.cutoutBorder;
+        cutoutBorderColor.value = cfg.cutoutColor;
+        cutoutBorderStyle.value = cfg.cutoutStyle;
+        cutoutBorderWidth.value = cfg.cutoutWidth;
+        if (cutoutBorderWidthVal) cutoutBorderWidthVal.textContent = `${cfg.cutoutWidth}px`;
+        if (typeof syncCutoutOptionsUI === 'function') syncCutoutOptionsUI();
+      }
+      if (typeof vintagePhotoBorderChk !== 'undefined' && vintagePhotoBorderChk) {
+        vintagePhotoBorderChk.checked = !!cfg.vintageBorder;
+      }
+      if (typeof syncLabels === 'function') syncLabels();
+      if (typeof cutoutUserImg !== 'undefined' && cutoutUserImg && typeof applyCutoutBackground === 'function') {
+        applyCutoutBackground(true);
+      } else if (userImg) {
+        fitImageToWindow();
+      }
+    }
 
     function setDragMode(mode) {
       dragMode = mode;
@@ -2492,7 +2613,17 @@
 
     function getFontStack(chosenFont, isArabic) {
       if (chosenFont === 'auto') {
-        chosenFont = isArabic ? 'Cairo' : 'Viner Hand ITC';
+        if (currentTemplateId === '2') {
+          chosenFont = 'Thmanyah Serif Display';
+        } else {
+          chosenFont = isArabic ? 'Cairo' : 'Viner Hand ITC';
+        }
+      }
+      if (chosenFont === 'Thmanyah Serif Display') {
+        return { family: `'Thmanyah Serif Display', 'Playfair Display', 'Amiri', serif`, baseRatio: 0.062, weight: '700' };
+      }
+      if (chosenFont === 'Thmanyah Sans') {
+        return { family: `'Thmanyah Sans', 'Cairo', sans-serif`, baseRatio: 0.060, weight: '700' };
       }
       if (chosenFont === 'Viner Hand ITC') {
         return { family: `'Viner Hand ITC', 'Caveat', cursive`, baseRatio: 0.078, weight: '400' };
@@ -2621,6 +2752,84 @@
       return /^\d+$/.test(clean) ? clean.padStart(3, '0') : clean;
     }
 
+    function traceScallopedRectPath(c, x, y, w, h, amp, step) {
+      c.beginPath();
+      const nx = Math.max(6, Math.round(w / step));
+      const ny = Math.max(6, Math.round(h / step));
+      const dx = w / nx;
+      const dy = h / ny;
+      c.moveTo(x, y);
+      for (let i = 0; i < nx; i++) {
+        c.quadraticCurveTo(x + (i + 0.5) * dx, y - amp, x + (i + 1) * dx, y);
+      }
+      for (let i = 0; i < ny; i++) {
+        c.quadraticCurveTo(x + w + amp, y + (i + 0.5) * dy, x + w, y + (i + 1) * dy);
+      }
+      for (let i = nx; i > 0; i--) {
+        c.quadraticCurveTo(x + (i - 0.5) * dx, y + h + amp, x + (i - 1) * dx, y + h);
+      }
+      for (let i = ny; i > 0; i--) {
+        c.quadraticCurveTo(x - amp, y + (i - 0.5) * dy, x, y + (i - 1) * dy);
+      }
+      c.closePath();
+    }
+
+    function traceTornRectPath(c, x, y, w, h, amp, step) {
+      c.beginPath();
+      const nx = Math.max(12, Math.round(w / step));
+      const ny = Math.max(12, Math.round(h / step));
+      const dx = w / nx;
+      const dy = h / ny;
+      const jit = (idx, seed) => (Math.sin(idx * 2.7 + seed) * 0.55 + Math.cos(idx * 5.3 - seed * 1.4) * 0.45) * amp;
+      c.moveTo(x, y);
+      for (let i = 1; i < nx; i++) c.lineTo(x + i * dx, y + jit(i, 1.1));
+      c.lineTo(x + w, y);
+      for (let i = 1; i < ny; i++) c.lineTo(x + w + jit(i, 2.3), y + i * dy);
+      c.lineTo(x + w, y + h);
+      for (let i = nx - 1; i > 0; i--) c.lineTo(x + i * dx, y + h + jit(i, 3.7));
+      c.lineTo(x, y + h);
+      for (let i = ny - 1; i > 0; i--) c.lineTo(x + jit(i, 4.9), y + i * dy);
+      c.closePath();
+    }
+
+    function drawPhotoMaskingTape(c, cx, cy, tapeW, tapeH) {
+      c.save();
+      c.translate(cx, cy);
+      c.rotate((-4 * Math.PI) / 180);
+      c.shadowColor = 'rgba(0, 0, 0, 0.24)';
+      c.shadowBlur = Math.max(4, tapeH * 0.25);
+      c.shadowOffsetY = 2;
+      c.beginPath();
+      const hw = tapeW / 2;
+      const hh = tapeH / 2;
+      const teeth = 5;
+      c.moveTo(-hw, -hh);
+      c.lineTo(hw, -hh);
+      for (let i = 0; i <= teeth; i++) {
+        c.lineTo(hw + (i % 2 === 0 ? 3 : -2), -hh + (i / teeth) * tapeH);
+      }
+      c.lineTo(-hw, hh);
+      for (let i = teeth; i >= 0; i--) {
+        c.lineTo(-hw + (i % 2 === 0 ? -3 : 2), -hh + (i / teeth) * tapeH);
+      }
+      c.closePath();
+      c.fillStyle = 'rgba(208, 170, 110, 0.74)';
+      c.fill();
+      c.strokeStyle = 'rgba(155, 118, 66, 0.35)';
+      c.lineWidth = 1;
+      c.stroke();
+      c.restore();
+    }
+
+    const vintagePhotoBorderChk = document.getElementById('vintagePhotoBorderChk');
+    const vintagePhotoStyle = document.getElementById('vintagePhotoStyle');
+    if (vintagePhotoBorderChk) {
+      vintagePhotoBorderChk.addEventListener('change', () => render());
+    }
+    if (vintagePhotoStyle) {
+      vintagePhotoStyle.addEventListener('change', () => render());
+    }
+
     function render() {
       const W = canvas.width;
       const H = canvas.height;
@@ -2634,39 +2843,92 @@
         ctx.drawImage(frameBgImg, 0, 0, W, H);
       }
 
+      const isTwoLayer = frameBgLoaded && frameBgImg.complete && frameBgImg.naturalWidth > 0;
       const winX = W * PHOTO_WINDOW.xRatio;
       const winY = H * PHOTO_WINDOW.yRatio;
       const winW = W * PHOTO_WINDOW.wRatio;
       const winH = H * PHOTO_WINDOW.hRatio;
+      const clipX0 = isTwoLayer ? 0 : winX;
+      const clipY0 = isTwoLayer ? 0 : winY;
+      const clipW0 = isTwoLayer ? W : winW;
+      const clipH0 = isTwoLayer ? H : winH;
 
       // 1. صورة الطالب
       if (userImg) {
+        const useVintagePrintBorder = !cutoutUserImg && vintagePhotoBorderChk && vintagePhotoBorderChk.checked;
         const drawPhotoClipped = (clipX, clipW, useFilter) => {
           ctx.save();
           ctx.beginPath();
-          ctx.rect(clipX, winY, clipW, winH);
+          ctx.rect(clipX, clipY0, clipW, clipH0);
           ctx.clip();
-          if (useFilter && 'filter' in ctx) {
-            ctx.filter = buildFilterString();
-          }
           ctx.translate(imgState.x, imgState.y);
           ctx.rotate((imgState.rotation * Math.PI) / 180);
           ctx.scale(imgState.scale * imgState.flipX, imgState.scale);
-          ctx.drawImage(userImg, -userImg.width / 2, -userImg.height / 2);
+
+          const uw = userImg.width;
+          const uh = userImg.height;
+          const vStyle = vintagePhotoStyle ? vintagePhotoStyle.value : 'collage_tape';
+          let bPad = 0;
+          let bottomPad = 0;
+          if (useVintagePrintBorder) {
+            bPad = Math.max(22, Math.round(Math.min(uw, uh) * 0.052));
+            bottomPad = vStyle === 'polaroid' ? Math.round(bPad * 2.5) : bPad;
+            const fx = -uw / 2 - bPad;
+            const fy = -uh / 2 - bPad;
+            const fw = uw + bPad * 2;
+            const fh = uh + bPad + bottomPad;
+
+            ctx.save();
+            ctx.shadowColor = 'rgba(0, 0, 0, 0.42)';
+            ctx.shadowBlur = Math.max(14, bPad * 0.75);
+            ctx.shadowOffsetY = Math.max(6, bPad * 0.25);
+
+            if (vStyle === 'scalloped') {
+              traceScallopedRectPath(ctx, fx, fy, fw, fh, Math.max(4, Math.round(bPad * 0.24)), Math.max(16, Math.round(bPad * 0.85)));
+            } else if (vStyle === 'polaroid') {
+              ctx.beginPath();
+              ctx.rect(fx, fy, fw, fh);
+            } else {
+              traceTornRectPath(ctx, fx, fy, fw, fh, Math.max(4, Math.round(bPad * 0.16)), Math.max(14, Math.round(bPad * 0.65)));
+            }
+
+            const pGrad = ctx.createRadialGradient(0, 0, Math.min(uw, uh) * 0.25, 0, 0, Math.max(fw, fh) * 0.68);
+            pGrad.addColorStop(0, '#efe1c1');
+            pGrad.addColorStop(0.78, '#e6d3ad');
+            pGrad.addColorStop(1, '#d1b98c');
+            ctx.fillStyle = pGrad;
+            ctx.fill();
+            ctx.restore();
+
+            ctx.save();
+            ctx.strokeStyle = 'rgba(95, 70, 42, 0.5)';
+            ctx.lineWidth = Math.max(1.5, bPad * 0.07);
+            ctx.strokeRect(-uw / 2, -uh / 2, uw, uh);
+            ctx.restore();
+          }
+
+          if (useFilter && 'filter' in ctx) {
+            ctx.filter = buildFilterString();
+          }
+          ctx.drawImage(userImg, -uw / 2, -uh / 2);
+
+          if (useVintagePrintBorder && (vStyle === 'collage_tape' || vStyle === 'polaroid')) {
+            drawPhotoMaskingTape(ctx, 0, -uh / 2 - bPad * 0.75, Math.max(70, uw * 0.24), Math.max(22, bPad * 0.85));
+          }
           ctx.restore();
         };
 
         if (splitCompareActive) {
-          const splitX = winX + winW * splitRatio;
-          drawPhotoClipped(winX, splitX - winX, false);
-          drawPhotoClipped(splitX, winX + winW - splitX, true);
+          const splitX = clipX0 + clipW0 * splitRatio;
+          drawPhotoClipped(clipX0, splitX - clipX0, false);
+          drawPhotoClipped(splitX, clipX0 + clipW0 - splitX, true);
         } else {
-          drawPhotoClipped(winX, winW, true);
+          drawPhotoClipped(clipX0, clipW0, true);
         }
 
-        // Vignette داخل نافذة الصورة
+        // Vignette داخل نافذة الصورة (في القالب ذي الطبقة الواحدة فقط لتجنب قصّ حاد)
         const vig = parseInt(vignetteRange.value, 10) / 100;
-        if (!isComparing && vig > 0) {
+        if (!isComparing && !isTwoLayer && vig > 0) {
           ctx.save();
           ctx.beginPath();
           ctx.rect(winX, winY, winW, winH);
@@ -2685,9 +2947,19 @@
         const texOp = parseInt(texOpacityRange.value, 10) / 100;
         if (!isComparing && texOp > 0) {
           ctx.save();
-          ctx.beginPath();
-          ctx.rect(winX, winY, winW, winH);
-          ctx.clip();
+          if (isTwoLayer) {
+            ctx.translate(imgState.x, imgState.y);
+            ctx.rotate((imgState.rotation * Math.PI) / 180);
+            ctx.scale(imgState.scale * imgState.flipX, imgState.scale);
+            ctx.beginPath();
+            ctx.rect(-userImg.width / 2, -userImg.height / 2, userImg.width, userImg.height);
+            ctx.clip();
+            ctx.setTransform(1, 0, 0, 1, 0, 0);
+          } else {
+            ctx.beginPath();
+            ctx.rect(winX, winY, winW, winH);
+            ctx.clip();
+          }
           ctx.globalAlpha = texOp;
           ctx.globalCompositeOperation = 'multiply';
           const texSource = hasExternalTexture ? textureImg : proceduralTex;
@@ -2737,11 +3009,11 @@
 
         // أ) تحت الباركود أسفل اليسار: 58 2027 XXX
         ctx.save();
-        if (patchSerialChk.checked) {
+        if (patchSerialChk.checked && currentTemplateId !== '2') {
           ctx.fillStyle = '#efe5d6';
           ctx.fillRect(barX - W * 0.088, barY - H * 0.013, W * 0.176, H * 0.025);
         }
-        const barFontSize = Math.round(W * 0.0215);
+        const barFontSize = Math.round(W * (currentTemplateId === '2' ? 0.0185 : 0.0215));
         ctx.font = `700 ${barFontSize}px 'Roboto Mono', monospace`;
         ctx.fillStyle = '#1b1815';
         ctx.direction = 'ltr';
@@ -2750,17 +3022,19 @@
         ctx.fillText(`58 2027 ${serialCode}`, barX, barY);
         ctx.restore();
 
-        // ب) داخل البطاقة الحمراء أسفل اليمين: XXX
+        // ب) أسفل اليمين: XXX
         ctx.save();
         ctx.translate(tagX, tagY);
-        ctx.rotate((-2 * Math.PI) / 180);
-        if (patchSerialChk.checked) {
+        ctx.rotate(((currentTemplateId === '2' ? 0 : -2) * Math.PI) / 180);
+        if (patchSerialChk.checked && currentTemplateId !== '2') {
           ctx.fillStyle = '#943227';
           ctx.fillRect(-W * 0.036, -H * 0.013, W * 0.072, H * 0.025);
         }
-        const tagFontSize = Math.round(W * 0.0225);
-        ctx.font = `700 ${tagFontSize}px 'Playfair Display', Georgia, serif`;
-        ctx.fillStyle = '#f5efe6';
+        const tagFontSize = Math.round(W * (currentTemplateId === '2' ? 0.060 : 0.0225));
+        ctx.font = currentTemplateId === '2'
+          ? `700 ${tagFontSize}px 'Thmanyah Serif Display', 'Playfair Display', Georgia, serif`
+          : `700 ${tagFontSize}px 'Playfair Display', Georgia, serif`;
+        ctx.fillStyle = currentTemplateId === '2' ? '#141d29' : '#f5efe6';
         ctx.textAlign = 'center';
         ctx.textBaseline = 'middle';
         ctx.fillText(serialCode, 0, 0);
@@ -2774,7 +3048,7 @@
       const fontSpec = getFontStack(fontSelect.value, isArabic);
 
       const scaleFactor = fontSizeRange.value / 100;
-      const finalFontSize = Math.round(W * fontSpec.baseRatio * scaleFactor);
+      let finalFontSize = Math.round(W * fontSpec.baseRatio * scaleFactor);
 
       ctx.save();
       ctx.font = `${fontSpec.weight} ${finalFontSize}px ${fontSpec.family}`;
@@ -2789,10 +3063,54 @@
 
       ctx.translate(nameX, nameY);
       ctx.rotate(nameAngle);
+      const maxNameW = W * (currentTemplateId === '2' ? 0.62 : 0.74);
+      const maxNameH = H * (currentTemplateId === '2' ? 0.145 : 0.085);
+      const minFontSize = Math.max(16, Math.round(W * 0.026));
+
       if (collageChk.checked) {
-        drawCollageName(fullName, isArabic, fontSpec, finalFontSize, W * 0.74, !rawName);
+        drawCollageName(fullName, isArabic, fontSpec, finalFontSize, maxNameW, !rawName);
       } else {
-        ctx.fillText(fullName, 0, 0, W * 0.74);
+        const singleW = ctx.measureText(fullName).width;
+        if (singleW <= maxNameW) {
+          ctx.fillText(fullName, 0, 0);
+        } else {
+          const singleFitSize = Math.max(minFontSize, Math.floor(finalFontSize * (maxNameW / singleW)));
+          const words = fullName.split(/\s+/);
+          if (currentTemplateId === '2' && words.length >= 2 && singleFitSize < finalFontSize * 0.85) {
+            let bestIdx = 1;
+            let bestMax = Infinity;
+            for (let i = 1; i < words.length; i++) {
+              const l1 = words.slice(0, i).join(' ');
+              const l2 = words.slice(i).join(' ');
+              const m = Math.max(ctx.measureText(l1).width, ctx.measureText(l2).width);
+              if (m < bestMax) {
+                bestMax = m;
+                bestIdx = i;
+              }
+            }
+            const line1 = words.slice(0, bestIdx).join(' ');
+            const line2 = words.slice(bestIdx).join(' ');
+            let twoLineSize = finalFontSize;
+            while (twoLineSize > minFontSize) {
+              ctx.font = `${fontSpec.weight} ${twoLineSize}px ${fontSpec.family}`;
+              const wMax = Math.max(ctx.measureText(line1).width, ctx.measureText(line2).width);
+              if (wMax <= maxNameW && twoLineSize * 2.16 <= maxNameH) break;
+              twoLineSize -= 2;
+            }
+            finalFontSize = twoLineSize;
+            ctx.font = `${fontSpec.weight} ${finalFontSize}px ${fontSpec.family}`;
+            const lineGap = finalFontSize * 1.08;
+            const blockW = Math.max(ctx.measureText(line1).width, ctx.measureText(line2).width);
+            ctx.textAlign = isArabic ? 'right' : 'left';
+            const anchorX = isArabic ? blockW / 2 : -blockW / 2;
+            ctx.fillText(line1, anchorX, -lineGap * 0.5);
+            ctx.fillText(line2, anchorX, lineGap * 0.5);
+          } else {
+            finalFontSize = singleFitSize;
+            ctx.font = `${fontSpec.weight} ${finalFontSize}px ${fontSpec.family}`;
+            ctx.fillText(fullName, 0, 0, maxNameW);
+          }
+        }
       }
       ctx.restore();
 
@@ -2824,14 +3142,15 @@
       if (isDragging) {
         const target = dragMode === 'auto' ? activeDragTarget : dragMode;
         if (target === 'name') {
-          if (Math.abs(parseFloat(nameXRange.value) - 54.5) < 0.6) {
+          const snapX = getTemplateDefaults(currentTemplateId).snapX;
+          if (Math.abs(parseFloat(nameXRange.value) - snapX) < 0.6) {
             ctx.save();
             ctx.strokeStyle = 'rgba(212, 163, 89, 0.55)';
             ctx.lineWidth = 1.5;
             ctx.setLineDash([5, 5]);
             ctx.beginPath();
-            ctx.moveTo(W * 0.545, H * 0.70);
-            ctx.lineTo(W * 0.545, H * 0.84);
+            ctx.moveTo(W * (snapX / 100), Math.max(0, nameY - H * 0.08));
+            ctx.lineTo(W * (snapX / 100), Math.min(H, nameY + H * 0.08));
             ctx.stroke();
             ctx.restore();
           }
@@ -3297,8 +3616,10 @@
 
     document.getElementById('centerBtn').addEventListener('click', () => {
       if (dragMode === 'name') {
-        nameXRange.value = 53.5;
-        nameYRange.value = 78;
+        const cfg = getTemplateDefaults(currentTemplateId);
+        nameXRange.value = cfg.nameX;
+        nameYRange.value = cfg.nameY;
+        nameRotRange.value = cfg.nameRot;
         syncLabels();
         saveSettings();
       } else {
@@ -3325,14 +3646,7 @@
       fitImageToWindow();
       document.getElementById('resetFiltersBtn').click();
       texOpacityRange.value = 25;
-      fontSizeRange.value = 100;
-      nameXRange.value = 53.5;
-      nameYRange.value = 78;
-      nameRotRange.value = 0.5;
-      barXRange.value = 13.8;
-      barYRange.value = 97.2;
-      tagXRange.value = 92.2;
-      tagYRange.value = 97.4;
+      applyTemplateConfig(currentTemplateId);
       stickerDefaultArFont.value = 'Aref Ruqaa';
       stickerDefaultEnFont.value = 'Playfair Display';
       collageChk.checked = false;
@@ -3382,9 +3696,10 @@
         const winW = canvas.width * PHOTO_WINDOW.wRatio;
         splitRatio = Math.min(0.95, Math.max(0.05, splitRatio + dx / winW));
       } else if (target === 'name') {
-        let newX = Math.min(75, Math.max(30, parseFloat(nameXRange.value) + (dx / canvas.width) * 100));
-        if (Math.abs(newX - 54.5) < 0.5) newX = 54.5;
-        const newY = Math.min(85, Math.max(68, parseFloat(nameYRange.value) + (dy / canvas.height) * 100));
+        const snapX = getTemplateDefaults(currentTemplateId).snapX;
+        let newX = Math.min(95, Math.max(5, parseFloat(nameXRange.value) + (dx / canvas.width) * 100));
+        if (Math.abs(newX - snapX) < 0.5) newX = snapX;
+        const newY = Math.min(95, Math.max(5, parseFloat(nameYRange.value) + (dy / canvas.height) * 100));
         nameXRange.value = newX.toFixed(1);
         nameYRange.value = newY.toFixed(1);
         syncLabels();
@@ -3428,8 +3743,10 @@
           return 'sticker';
         }
       }
-      // 2. Check if pointer is on the yellow name ribbon
-      if (cy >= canvas.height * 0.70 && cy <= canvas.height * 0.84) {
+      // 2. Check if pointer is near the current name position
+      const curNameX = canvas.width * (parseFloat(nameXRange.value) / 100);
+      const curNameY = canvas.height * (parseFloat(nameYRange.value) / 100);
+      if (Math.abs(cx - curNameX) <= canvas.width * 0.34 && Math.abs(cy - curNameY) <= canvas.height * 0.085) {
         return 'name';
       }
       // 3. Default to photo
@@ -3600,9 +3917,11 @@
     function withCleanExport(fn) {
       const prevSplit = splitCompareActive;
       const prevComp = isComparing;
-      if (prevSplit || prevComp) {
+      const prevDrag = isDragging;
+      if (prevSplit || prevComp || prevDrag) {
         splitCompareActive = false;
         isComparing = false;
+        isDragging = false;
         render();
       }
       try {
@@ -4382,13 +4701,93 @@
 
     const cutoutBorderChk = document.getElementById('cutoutBorderChk');
     const cutoutBorderColor = document.getElementById('cutoutBorderColor');
+    const cutoutBorderStyle = document.getElementById('cutoutBorderStyle');
+    const cutoutBorderWidth = document.getElementById('cutoutBorderWidth');
+    const cutoutBorderWidthVal = document.getElementById('cutoutBorderWidthVal');
+    const cutoutOptionsBox = document.getElementById('cutoutOptionsBox');
 
-    function applyCutoutBackground() {
+    function syncCutoutOptionsUI() {
+      if (cutoutOptionsBox && cutoutBorderChk) {
+        cutoutOptionsBox.style.display = cutoutBorderChk.checked ? 'flex' : 'none';
+      }
+    }
+    syncCutoutOptionsUI();
+
+    function buildCutoutMaskCanvas(srcImg, w, h, pad, blurPx, hexCol, isTorn, seedOffset) {
+      const silC = document.createElement('canvas');
+      silC.width = w;
+      silC.height = h;
+      const sCtx = silC.getContext('2d');
+      sCtx.filter = `blur(${Math.max(3, blurPx)}px)`;
+      sCtx.drawImage(srcImg, pad, pad);
+      sCtx.filter = 'none';
+
+      const imgData = sCtx.getImageData(0, 0, w, h);
+      const d = imgData.data;
+      const r0 = parseInt(hexCol.slice(1, 3), 16);
+      const g0 = parseInt(hexCol.slice(3, 5), 16);
+      const b0 = parseInt(hexCol.slice(5, 7), 16);
+
+      for (let y = 0; y < h; y++) {
+        for (let x = 0; x < w; x++) {
+          const i = (y * w + x) * 4;
+          let thresh = 28;
+          if (isTorn) {
+            const wave =
+              Math.sin(x * 0.085 + y * 0.03 + seedOffset) * 14 +
+              Math.cos(y * 0.11 - x * 0.04) * 11 +
+              Math.sin((x + y) * 0.23) * 6;
+            thresh = 36 + wave;
+          }
+          if (d[i + 3] > thresh) {
+            const grain = (((x * 374761393 + y * 668265263) ^ (x * y)) & 15) - 7;
+            const edgeDist = d[i + 3] - thresh;
+            const edgeShade = isTorn && edgeDist < 22 ? Math.round(((22 - edgeDist) / 22) * 26) : 0;
+            d[i] = Math.min(255, Math.max(0, r0 + grain - Math.round(edgeShade * 0.7)));
+            d[i + 1] = Math.min(255, Math.max(0, g0 + grain - Math.round(edgeShade * 0.95)));
+            d[i + 2] = Math.min(255, Math.max(0, b0 + grain - Math.round(edgeShade * 1.25)));
+            d[i + 3] = 255;
+          } else {
+            d[i + 3] = 0;
+          }
+        }
+      }
+      sCtx.putImageData(imgData, 0, 0);
+      return silC;
+    }
+
+    function polishCutoutSubject(srcImg) {
+      const c = document.createElement('canvas');
+      c.width = srcImg.width;
+      c.height = srcImg.height;
+      const ctxP = c.getContext('2d');
+      ctxP.drawImage(srcImg, 0, 0);
+      const imgData = ctxP.getImageData(0, 0, c.width, c.height);
+      const d = imgData.data;
+      for (let i = 0; i < d.length; i += 4) {
+        const a = d[i + 3];
+        if (a < 26) {
+          d[i + 3] = 0;
+        } else if (a < 210) {
+          d[i + 3] = Math.round(((a - 26) / 184) * 255);
+        }
+      }
+      ctxP.putImageData(imgData, 0, 0);
+      return c;
+    }
+
+    function applyCutoutBackground(shouldFit = false) {
       if (!cutoutUserImg) return;
       const bgChoice = bgFillSelect.value;
       const useBorder = cutoutBorderChk.checked;
       const borderCol = cutoutBorderColor.value || '#f8f2e6';
-      const pad = useBorder ? Math.max(10, Math.round(cutoutUserImg.width * 0.014)) : 0;
+      const borderStyle = cutoutBorderStyle ? cutoutBorderStyle.value : 'torn';
+      const userWidth = cutoutBorderWidth ? parseInt(cutoutBorderWidth.value, 10) : 15;
+      if (cutoutBorderWidthVal) cutoutBorderWidthVal.textContent = `${userWidth}px`;
+
+      const scaleFactor = Math.max(1, cutoutUserImg.width / 800);
+      const basePad = useBorder ? Math.round(userWidth * scaleFactor) : 0;
+      const pad = borderStyle === 'double' ? Math.round(basePad * 1.35) : basePad;
 
       const compC = document.createElement('canvas');
       compC.width = cutoutUserImg.width + pad * 2;
@@ -4400,45 +4799,41 @@
         cCtx.fillRect(0, 0, compC.width, compC.height);
       }
 
+      const polishedSubject = polishCutoutSubject(cutoutUserImg);
+
       if (useBorder) {
-        const silC = document.createElement('canvas');
-        silC.width = compC.width;
-        silC.height = compC.height;
-        const sCtx = silC.getContext('2d');
-        sCtx.filter = `blur(${Math.max(4, Math.round(pad * 0.55))}px)`;
-        sCtx.drawImage(cutoutUserImg, pad, pad);
-        sCtx.filter = 'none';
-
-        const imgData = sCtx.getImageData(0, 0, silC.width, silC.height);
-        const d = imgData.data;
-        const r = parseInt(borderCol.slice(1, 3), 16);
-        const g = parseInt(borderCol.slice(3, 5), 16);
-        const b = parseInt(borderCol.slice(5, 7), 16);
-        for (let i = 0; i < d.length; i += 4) {
-          if (d[i + 3] > 28) {
-            d[i] = r;
-            d[i + 1] = g;
-            d[i + 2] = b;
-            d[i + 3] = 255;
-          } else {
-            d[i + 3] = 0;
-          }
+        const isTorn = borderStyle === 'torn' || borderStyle === 'double';
+        if (borderStyle === 'double') {
+          const backCol = borderCol === '#d4a359' ? '#1c2430' : '#c7974a';
+          const backMask = buildCutoutMaskCanvas(
+            polishedSubject, compC.width, compC.height, pad, Math.round(pad * 0.72), backCol, true, 1.7
+          );
+          cCtx.save();
+          cCtx.shadowColor = 'rgba(0, 0, 0, 0.34)';
+          cCtx.shadowBlur = Math.max(8, Math.round(basePad * 0.75));
+          cCtx.shadowOffsetY = 4;
+          cCtx.drawImage(backMask, 2, 3);
+          cCtx.restore();
         }
-        sCtx.putImageData(imgData, 0, 0);
 
+        const mainMask = buildCutoutMaskCanvas(
+          polishedSubject, compC.width, compC.height, pad, Math.round(basePad * 0.55), borderCol, isTorn, 0.4
+        );
         cCtx.save();
-        cCtx.shadowColor = 'rgba(0, 0, 0, 0.28)';
-        cCtx.shadowBlur = Math.max(6, Math.round(pad * 0.7));
-        cCtx.shadowOffsetY = 3;
-        cCtx.drawImage(silC, 0, 0);
+        if (borderStyle !== 'double') {
+          cCtx.shadowColor = 'rgba(0, 0, 0, 0.34)';
+          cCtx.shadowBlur = Math.max(8, Math.round(basePad * 0.75));
+          cCtx.shadowOffsetY = 4;
+        }
+        cCtx.drawImage(mainMask, 0, 0);
         cCtx.restore();
       }
 
-      cCtx.drawImage(cutoutUserImg, pad, pad);
+      cCtx.drawImage(polishedSubject, pad, pad);
       const finalImg = new Image();
       finalImg.onload = () => {
         userImg = finalImg;
-        fitImageToWindow();
+        if (shouldFit === true) fitImageToWindow();
         pushHistory();
         render();
       };
@@ -4452,13 +4847,21 @@
     const bgProgressText = document.getElementById('bgProgressText');
 
     bgFillSelect.addEventListener('change', applyCutoutBackground);
-    cutoutBorderChk.addEventListener('change', applyCutoutBackground);
+    cutoutBorderChk.addEventListener('change', () => {
+      syncCutoutOptionsUI();
+      applyCutoutBackground();
+    });
     cutoutBorderColor.addEventListener('change', applyCutoutBackground);
+    cutoutBorderStyle.addEventListener('change', applyCutoutBackground);
+    cutoutBorderWidth.addEventListener('input', () => {
+      cutoutBorderWidthVal.textContent = `${cutoutBorderWidth.value}px`;
+    });
+    cutoutBorderWidth.addEventListener('change', applyCutoutBackground);
 
     removeBgBtn.addEventListener('click', async () => {
       const src = userImg || rawUserImg;
       if (!src) {
-        showStatus('ارفع صورة أولاً لاستخدام عزل الخلفية.', 'error');
+        showStatus('ارفع صورة أولاً لاستخدام إزالة الخلفية.', 'error');
         return;
       }
       removeBgBtn.disabled = true;
@@ -4494,7 +4897,7 @@
             if (total > 0) {
               const pct = Math.min(98, Math.max(12, Math.round((current / total) * 100)));
               bgProgressFill.style.width = pct + '%';
-              bgProgressText.textContent = `جاري عزل الخلفية... ${pct}%`;
+              bgProgressText.textContent = `جاري إزالة الخلفية... ${pct}%`;
             }
           }
         });
@@ -4505,14 +4908,14 @@
           URL.revokeObjectURL(cutUrl);
           cutoutUserImg = cutImg;
           applyCutoutBackground();
-          showStatus('تم عزل الخلفية بنجاح ✓', 'success', 2800);
+          showStatus('تمت إزالة الخلفية بنجاح ✓', 'success', 2800);
         };
         cutImg.src = cutUrl;
       } catch (err) {
         if (location.protocol === 'file:') {
-          showStatus('عزل الخلفية يعمل من رابط الموقع (GitHub Pages) وليس من فتح الملف محلياً.', 'error', 5000);
+          showStatus('إزالة الخلفية تعمل من رابط الموقع (GitHub Pages) وليس من فتح الملف محلياً.', 'error', 5000);
         } else {
-          showStatus(`تعذر عزل الخلفية (${err.message || 'خطأ شبكة'}) — تأكد من الاتصال بالإنترنت.`, 'error', 4500);
+          showStatus(`تعذر إزالة الخلفية (${err.message || 'خطأ شبكة'}) — تأكد من الاتصال بالإنترنت.`, 'error', 4500);
         }
       } finally {
         removeBgBtn.disabled = false;
